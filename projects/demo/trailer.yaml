@@ -1,0 +1,28 @@
+title: Demo Trailer
+fps: 30
+music: { file: assets/music.wav, bpm: 120, volume: 0.7 }
+voice: { engine: kokoro, voice: am_michael, language: en }
+brand: { font: Oswald, color: "#ffd400", cta: PLAY FREE ON ROBLOX, url: roblox.com/games/demo }
+segments:
+  - id: hook
+    chapter: Intro
+    shots:
+      - { id: hook_a, length: 4b, label: "wide shot" }
+      - { id: hook_b, length: 4b, label: "clash" }
+    vo: { text: "They said no one could survive the arena.", at: 0.5 }
+    title: { text: "No one survives.", style: impact, at: 5b, length: 3b }
+    sfx: [{ file: assets/hit.wav, at: 5b, volume: 0.8 }]
+  - id: combat
+    chapter: Combat
+    transition: flash
+    shots:
+      - { id: combat_a, length: 8b, label: "combo chain" }
+      - { id: combat_b, length: 4b, label: "finisher" }
+    title: { kicker: "Feature 01", text: "Combat that rewards skill", style: feature, at: 0.3, length: 3 }
+    vo: { text: "Chain combos and punish every mistake.", at: 3 }
+  - id: cta
+    chapter: Play Now
+    shots:
+      - { id: cta_bg, length: 6 }
+    title: { style: cta, at: 0.3, length: 5.7 }
+    vo: { text: "Play free now, on Roblox.", at: 1 }

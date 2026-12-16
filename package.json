@@ -1,0 +1,24 @@
+{
+  "name": "trailer-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Roblox trailer studio: Eclipse Animator MCP + HyperFrames + voiceover in one pipeline",
+  "bin": {
+    "trailer": "bin/trailer.js"
+  },
+  "scripts": {
+    "studio": "node bin/trailer.js studio",
+    "test": "node --test test/*.test.js",
+    "setup": "uv venv .venv --python 3.12 -q && uv pip install --python .venv/bin/python kokoro-onnx soundfile && npx hyperframes browser ensure || true"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "gsap": "^3.15.1",
+    "hyperframes": "^0.10.46",
+    "yaml": "^2.9.1"
+  }
+}

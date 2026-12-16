@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+projects/*/.trailer/
+projects/*/out/
+studio.config.json
+# animation packs read from .rbxm files are usually paid assets: keep them local
+refs/
+.cache/
+.DS_Store

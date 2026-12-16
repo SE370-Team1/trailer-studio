@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trailer Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='6' fill='%23ffe27a'/%3E%3Crect y='5' width='16' height='6' fill='%23bcd5ff'/%3E%3Crect y='10' width='16' height='6' fill='%23ffc4d5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Bỏ qua đến nội dung</a>
+
+  <header class="bar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Trailer Studio</div>
+    <label class="proj"><span class="sr">Dự án</span><select id="project"></select></label>
+    <button id="newProject" class="ghost on-dark" type="button"><svg class="i"><use href="#i-plus"/></svg>Dự án mới</button>
+    <nav class="views" role="tablist" aria-label="Màn hình">
+      <button role="tab" id="tab-board" aria-controls="view-board" aria-selected="true" data-view="board">Bảng phân cảnh</button>
+      <button role="tab" id="tab-edit" aria-controls="view-edit" aria-selected="false" data-view="edit" tabindex="-1">Chỉnh tay</button>
+      <button role="tab" id="tab-library" aria-controls="view-library" aria-selected="false" data-view="library" tabindex="-1">Thư viện</button>
+      <button role="tab" id="tab-script" aria-controls="view-script" aria-selected="false" data-view="script" tabindex="-1">Kịch bản YAML</button>
+      <button role="tab" id="tab-connect" aria-controls="view-connect" aria-selected="false" data-view="connect" tabindex="-1">Kết nối</button>
+    </nav>
+    <div class="status" aria-live="polite">
+      <span id="studioPill" class="pill">Roblox: đang kiểm tra</span>
+      <span id="jobPill" class="pill">Rảnh</span>
+    </div>
+    <button id="buildAll" class="primary" type="button" aria-keyshortcuts="Control+Enter Meta+Enter">Build</button>
+    <button id="helpBtn" class="ghost on-dark icon-only" type="button" aria-label="Phím tắt" aria-keyshortcuts="?"><svg class="i"><use href="#i-keyboard"/></svg></button>
+  </header>
+
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <main id="main" tabindex="-1">
+    <section id="view-board" class="view board-view" role="tabpanel" aria-labelledby="tab-board">
+      <div class="board">
+        <div class="board-head">
+          <div>
+            <h1 id="title">…</h1>
+            <p id="meta" class="meta"></p>
+          </div>
+          <ul class="legend" aria-label="Màu dải">
+            <li><span class="sw s-yellow"></span>Mở đầu</li>
+            <li><span class="sw s-white"></span>Tiêu đề</li>
+            <li><span class="sw s-blue"></span>Cảnh dựng</li>
+            <li><span class="sw s-green"></span>Gameplay</li>
+            <li><span class="sw s-pink"></span>Cao trào</li>
+            <li><span class="sw s-orange"></span>Kêu gọi</li>
+          </ul>
+        </div>
+        <div id="ruler" class="ruler" aria-hidden="true"></div>
+        <div id="problems" class="problems"></div>
+        <ol id="strips" class="strips" aria-label="Các đoạn của trailer"></ol>
+      </div>
+      <aside class="side" aria-label="Chi tiết và build">
+        <div id="jobStrip" class="jobstrip" hidden>
+          <p id="jobLabel" class="joblabel"></p>
+          <ol id="jobSteps" class="chipsteps" aria-label="Các bước"></ol>
+          <div class="progress" role="progressbar" aria-label="Tiến độ bước hiện tại" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+        </div>
+        <section id="detail" class="panel detail" aria-labelledby="detailTitle"></section>
+        <section class="panel build" aria-labelledby="buildTitle">
+          <h2 id="buildTitle">Build</h2>
+          <ol id="steps" class="steps"></ol>
+          <div class="row wrap">
+            <label class="field inline">Chất lượng
+              <select id="quality">
+                <option value="draft">Nháp (nhanh)</option>
+                <option value="looks" selected>Xem thử</option>
+                <option value="delivery">Xuất bản YouTube</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="force"> Quay lại mọi cảnh</label>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+          <details class="logbox"><summary>Nhật ký</summary><pre id="log" class="log" tabindex="0"></pre></details>
+          <div id="output"></div>
+        </section>
+      </aside>
+    </section>
+
+    <section id="view-edit" class="view edit-view" role="tabpanel" aria-labelledby="tab-edit" hidden>
+      <div class="edit-bar">
+        <p id="editNote">Chỉnh timeline, chữ và hiệu ứng trong HyperFrames Studio. Các chỉnh sửa được giữ lại khi build lại.</p>
+        <div class="row">
+          <button id="editReload" class="ghost" type="button"><svg class="i"><use href="#i-refresh"/></svg>Tải lại</button>
+          <a id="editPopout" class="btn ghost" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-external"/></svg>Mở cửa sổ riêng</a>
+          <button id="editReset" class="ghost danger" type="button" hidden>Bỏ các chỉnh tay…</button>
+        </div>
+      </div>
+      <div id="editFrame" class="edit-frame"></div>
+    </section>
+
+    <section id="view-library" class="view library-view" role="tabpanel" aria-labelledby="tab-library" hidden>
+      <div class="subtabs" role="tablist" aria-label="Thư viện">
+        <button role="tab" id="lt-audio" aria-controls="lib-audio" aria-selected="true" data-lib="audio">Âm thanh</button>
+        <button role="tab" id="lt-anim" aria-controls="lib-anim" aria-selected="false" data-lib="anim" tabindex="-1">Animation R6</button>
+        <button role="tab" id="lt-music" aria-controls="lib-music" aria-selected="false" data-lib="music" tabindex="-1">Nhạc nền</button>
+      </div>
+      <div id="lib-audio" class="lib" role="tabpanel" aria-labelledby="lt-audio">
+        <div class="filters">
+          <label class="field grow"><span>Tìm</span><input id="audQ" type="search" placeholder="Lời thoại, loại tiếng…"></label>
+          <label class="field"><span>Nhóm</span><select id="audRole"><option value="">Tất cả</option><option value="sfx">Hiệu ứng (SFX)</option><option value="vo">Câu thoại</option><option value="vox">Tiếng hô, vocal</option><option value="music">Nhạc</option></select></label>
+          <label class="field"><span>Thêm vào đoạn</span><select id="audTarget"></select></label>
+          <label class="field"><span>Kiểu (SFX)</span><select id="audKind"><option value="">Tất cả</option><option value="hit">Đòn đánh</option><option value="boom">Tiếng nổ trầm</option><option value="whoosh">Vút</option><option value="riser">Dâng lên</option><option value="sting">Điểm nhấn</option><option value="ambience">Nền</option><option value="misc">Khác</option></select></label>
+        </div>
+        <p id="audSummary" class="meta"></p>
+        <div id="audList"></div>
+      </div>
+      <div id="lib-anim" class="lib" role="tabpanel" aria-labelledby="lt-anim" hidden>
+        <div class="filters">
+          <label class="field grow"><span>Tìm</span><input id="animQ" type="search" placeholder="slash, dash, block…"></label>
+          <label class="field"><span>Loại</span><select id="animTag"><option value="">Tất cả</option></select></label>
+          <label class="field"><span>Gói</span><select id="animPack"><option value="">Tất cả</option></select></label>
+          <label class="field"><span>Rig trong Roblox Studio</span><input id="animRig" value="Rig" autocomplete="off"></label>
+        </div>
+        <p id="animStyle" class="meta"></p>
+        <div id="animList"></div>
+      </div>
+      <div id="lib-music" class="lib" role="tabpanel" aria-labelledby="lt-music" hidden>
+        <div id="musicBrief"></div>
+      </div>
+      <audio id="player" preload="none"></audio>
+    </section>
+
+    <section id="view-script" class="view script-view" role="tabpanel" aria-labelledby="tab-script" hidden>
+      <div class="script-head">
+        <h2>trailer.yaml</h2>
+        <p class="meta">Dành cho người quen YAML. Đổi lời thoại và tiêu đề thì dùng Bảng phân cảnh.</p>
+        <div class="row"><span id="yamlState" class="meta" aria-live="polite"></span><button id="saveYaml" class="primary-2" type="button" aria-keyshortcuts="Control+S Meta+S">Lưu</button></div>
+      </div>
+      <label class="sr" for="yaml">Nội dung trailer.yaml</label>
+      <textarea id="yaml" spellcheck="false" aria-describedby="yamlHint"></textarea>
+      <p id="yamlHint" class="meta">Trong ô này phím Tab chèn 2 dấu cách. Bấm Esc để rời ô, rồi Tab như bình thường.</p>
+    </section>
+
+    <section id="view-connect" class="view connect-view" role="tabpanel" aria-labelledby="tab-connect" hidden>
+      <div class="panel">
+        <div class="row between"><h2>Roblox Studio</h2><button id="robloxRefresh" class="ghost" type="button"><svg class="i"><use href="#i-refresh"/></svg>Kiểm tra lại</button></div>
+        <div id="roblox"></div>
+      </div>
+      <div class="panel">
+        <div class="row between"><h2>Công cụ trên máy</h2><button id="doctorBtn" class="ghost" type="button">Chạy kiểm tra</button></div>
+        <div id="doctor"><p class="meta">Kiểm tra ffmpeg, HyperFrames, giọng Kokoro, Mimvox và Roblox Studio.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Phím tắt</h2>
+    <dl class="keys">
+      <dt><kbd>Alt</kbd> + <kbd>1</kbd>…<kbd>5</kbd></dt><dd>Đổi màn hình</dd>
+      <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Chọn đoạn trên bảng</dd>
+      <dt><kbd>Enter</kbd></dt><dd>Sửa đoạn đang chọn</dd>
+      <dt><kbd>⌘/Ctrl</kbd> + <kbd>S</kbd></dt><dd>Lưu</dd>
+      <dt><kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd></dt><dd>Build toàn bộ</dd>
+      <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Đoạn đầu, đoạn cuối</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Rời ô Kịch bản YAML (Tab trong ô chèn dấu cách)</dd>
+      <dt><kbd>?</kbd></dt><dd>Mở bảng này</dd>
+    </dl>
+    <form method="dialog"><button class="primary-2">Đóng</button></form>
+  </dialog>
+
+  <dialog id="newDlg" aria-labelledby="newTitle">
+    <form id="newForm" method="dialog">
+      <h2 id="newTitle">Dự án mới</h2>
+      <label class="field"><span>Tên thư mục</span><input id="newName" required pattern="[A-Za-z0-9_-]+" placeholder="vd: summer-update"></label>
+      <p class="meta">Chỉ dùng chữ không dấu, số, dấu - và _. Dự án bắt đầu từ mẫu trailer 3 phút.</p>
+      <p id="newErr" class="err" hidden></p>
+      <div class="row end"><button value="cancel" class="ghost" type="button" id="newCancel">Huỷ</button><button class="primary-2" type="submit">Tạo</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

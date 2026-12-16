@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T14:58:18.035Z",
+  "title": "Design System: Trailer Studio",
+  "extensions": {
+    "colorMeta": {
+      "board-slate": {
+        "role": "neutral",
+        "displayName": "Board Slate",
+        "canonical": "#1b2130",
+        "cssVariable": "--board",
+        "tonalRamp": [
+          "#20232d",
+          "#303a55",
+          "#445379",
+          "#586c9d",
+          "#7c8db6",
+          "#a4afcc",
+          "#cbd1e2",
+          "#f0f1f4"
+        ]
+      },
+      "board-slate-raised": {
+        "role": "neutral",
+        "displayName": "Raised Slate",
+        "canonical": "#273044",
+        "cssVariable": "--board-2",
+        "tonalRamp": [
+          "#20242c",
+          "#303b54",
+          "#455578",
+          "#596e9c",
+          "#7d8fb5",
+          "#a4b0cb",
+          "#cbd2e1",
+          "#f0f1f4"
+        ]
+      },
+      "board-line": {
+        "role": "neutral",
+        "displayName": "Slate Line",
+        "canonical": "#3a4560",
+        "cssVariable": "--board-line",
+        "tonalRamp": [
+          "#21242c",
+          "#323b53",
+          "#475576",
+          "#5c6e99",
+          "#808eb2",
+          "#a6b0c9",
+          "#ccd2e0",
+          "#f0f1f4"
+        ]
+      },
+      "board-ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "#f2f4f8",
+        "cssVariable": "--board-ink",
+        "tonalRamp": [
+          "#1f242d",
+          "#2e3c56",
+          "#42557b",
+          "#566e9f",
+          "#7a8fb8",
+          "#a2b0cd",
+          "#cad2e2",
+          "#f0f1f5"
+        ]
+      },
+      "board-muted": {
+        "role": "neutral",
+        "displayName": "Board Muted",
+        "canonical": "#b9c1d1",
+        "cssVariable": "--board-muted",
+        "tonalRamp": [
+          "#22252b",
+          "#353e50",
+          "#4b5872",
+          "#617294",
+          "#8492ae",
+          "#a9b3c6",
+          "#ced3df",
+          "#f1f2f4"
+        ]
+      },
+      "board-edge": {
+        "role": "neutral",
+        "displayName": "Board Edge",
+        "canonical": "#0d111a",
+        "tonalRamp": [
+          "#1f232e",
+          "#2c3a58",
+          "#3f527e",
+          "#526ba3",
+          "#778cbb",
+          "#a0aecf",
+          "#c9d1e4",
+          "#f0f1f5"
+        ]
+      },
+      "ground-cool": {
+        "role": "neutral",
+        "displayName": "Cool Ground",
+        "canonical": "#eef1f5",
+        "cssVariable": "--ground",
+        "tonalRamp": [
+          "#20252c",
+          "#314053",
+          "#465b77",
+          "#5b769a",
+          "#7f95b3",
+          "#a5b5ca",
+          "#ccd5e1",
+          "#f0f2f4"
+        ]
+      },
+      "panel-white": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "cssVariable": "--panel",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "line-soft": {
+        "role": "neutral",
+        "displayName": "Soft Line",
+        "canonical": "#d3d9e3",
+        "cssVariable": "--line",
+        "tonalRamp": [
+          "#21252b",
+          "#343f51",
+          "#495973",
+          "#5f7496",
+          "#8293b0",
+          "#a8b4c7",
+          "#cdd4df",
+          "#f1f2f4"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Line",
+        "canonical": "#767f90",
+        "cssVariable": "--line-strong",
+        "tonalRamp": [
+          "#242629",
+          "#3b4049",
+          "#545b68",
+          "#6e7687",
+          "#8e96a4",
+          "#b0b5bf",
+          "#d2d5da",
+          "#f1f2f3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#121722",
+        "cssVariable": "--ink",
+        "tonalRamp": [
+          "#1f242d",
+          "#2e3b57",
+          "#41537b",
+          "#556ca0",
+          "#7a8db8",
+          "#a2afce",
+          "#cad1e3",
+          "#f0f1f5"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#4a5466",
+        "cssVariable": "--muted",
+        "tonalRamp": [
+          "#23252a",
+          "#383f4d",
+          "#4f5a6d",
+          "#67758e",
+          "#8994a9",
+          "#acb4c3",
+          "#d0d4dd",
+          "#f1f2f3"
+        ]
+      },
+      "stock-yellow": {
+        "role": "tertiary",
+        "displayName": "Stock Yellow (Mở đầu)",
+        "canonical": "#ffe27a",
+        "cssVariable": "--s-yellow",
+        "tonalRamp": [
+          "#3d330f",
+          "#856800",
+          "#bd9400",
+          "#f5bf00",
+          "#ffd333",
+          "#ffe070",
+          "#ffedad",
+          "#faf7eb"
+        ]
+      },
+      "stock-white": {
+        "role": "tertiary",
+        "displayName": "Stock White (Tiêu đề)",
+        "canonical": "#ffffff",
+        "cssVariable": "--s-white",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "stock-blue": {
+        "role": "tertiary",
+        "displayName": "Stock Blue (Cảnh dựng)",
+        "canonical": "#bcd5ff",
+        "cssVariable": "--s-blue",
+        "tonalRamp": [
+          "#0f203d",
+          "#003185",
+          "#0046bd",
+          "#005bf5",
+          "#337fff",
+          "#70a5ff",
+          "#adccff",
+          "#ebf0fa"
+        ]
+      },
+      "stock-green": {
+        "role": "tertiary",
+        "displayName": "Stock Green (Gameplay)",
+        "canonical": "#b8e4c2",
+        "cssVariable": "--s-green",
+        "tonalRamp": [
+          "#1c3121",
+          "#256032",
+          "#348947",
+          "#43b15c",
+          "#6bc780",
+          "#98d8a6",
+          "#c4e9cc",
+          "#eff6f0"
+        ]
+      },
+      "stock-pink": {
+        "role": "tertiary",
+        "displayName": "Stock Pink (Cao trào)",
+        "canonical": "#ffc4d5",
+        "cssVariable": "--s-pink",
+        "tonalRamp": [
+          "#3d0f1d",
+          "#850026",
+          "#bd0036",
+          "#f50047",
+          "#ff336e",
+          "#ff7099",
+          "#ffadc5",
+          "#faebef"
+        ]
+      },
+      "stock-orange": {
+        "role": "tertiary",
+        "displayName": "Stock Orange (Kêu gọi)",
+        "canonical": "#ffd09c",
+        "cssVariable": "--s-orange",
+        "tonalRamp": [
+          "#3d270f",
+          "#854600",
+          "#bd6300",
+          "#f58100",
+          "#ff9e33",
+          "#ffbb70",
+          "#ffd8ad",
+          "#faf3eb"
+        ]
+      },
+      "build-yellow": {
+        "role": "primary",
+        "displayName": "Build Yellow",
+        "canonical": "#ffd23f",
+        "cssVariable": "--primary",
+        "tonalRamp": [
+          "#3d320f",
+          "#856600",
+          "#bd9000",
+          "#f5bb00",
+          "#ffcf33",
+          "#ffde70",
+          "#ffecad",
+          "#faf6eb"
+        ]
+      },
+      "build-yellow-hover": {
+        "role": "primary",
+        "displayName": "Build Yellow Hover",
+        "canonical": "#ffc107",
+        "cssVariable": "--primary-hover",
+        "tonalRamp": [
+          "#3d320f",
+          "#856300",
+          "#bd8e00",
+          "#f5b800",
+          "#ffcc33",
+          "#ffdb70",
+          "#ffebad",
+          "#faf6eb"
+        ]
+      },
+      "state-ok": {
+        "role": "state",
+        "displayName": "OK",
+        "canonical": "#17803d",
+        "cssVariable": "--ok",
+        "tonalRamp": [
+          "#163622",
+          "#147036",
+          "#1da04c",
+          "#25d063",
+          "#52e085",
+          "#86e9aa",
+          "#baf3ce",
+          "#edf8f1"
+        ]
+      },
+      "state-warn": {
+        "role": "state",
+        "displayName": "Warn",
+        "canonical": "#8f5400",
+        "cssVariable": "--warn",
+        "tonalRamp": [
+          "#3d2a0f",
+          "#854e00",
+          "#bd6f00",
+          "#f59000",
+          "#ffab33",
+          "#ffc470",
+          "#ffddad",
+          "#faf4eb"
+        ]
+      },
+      "state-bad": {
+        "role": "state",
+        "displayName": "Bad",
+        "canonical": "#c4291c",
+        "cssVariable": "--bad",
+        "tonalRamp": [
+          "#371815",
+          "#741811",
+          "#a52318",
+          "#d62d1f",
+          "#e6584c",
+          "#ed8a82",
+          "#f5bcb8",
+          "#f8eded"
+        ]
+      },
+      "state-info": {
+        "role": "state",
+        "displayName": "Info",
+        "canonical": "#1f5fd1",
+        "cssVariable": "--info",
+        "tonalRamp": [
+          "#152137",
+          "#113473",
+          "#184ba4",
+          "#2061d5",
+          "#4d84e5",
+          "#83a9ed",
+          "#b8cef4",
+          "#edf1f8"
+        ]
+      },
+      "state-ok-bg": {
+        "role": "state",
+        "displayName": "OK Wash",
+        "canonical": "#e6f4ea",
+        "cssVariable": "--ok-bg",
+        "tonalRamp": [
+          "#1d2f22",
+          "#295c37",
+          "#3a834f",
+          "#4baa66",
+          "#71c188",
+          "#9cd3ac",
+          "#c6e6cf",
+          "#eff5f1"
+        ]
+      },
+      "state-warn-bg": {
+        "role": "state",
+        "displayName": "Warn Wash",
+        "canonical": "#fff3dc",
+        "cssVariable": "--warn-bg",
+        "tonalRamp": [
+          "#3d2d0f",
+          "#855700",
+          "#bd7c00",
+          "#f5a100",
+          "#ffb933",
+          "#ffce70",
+          "#ffe3ad",
+          "#faf5eb"
+        ]
+      },
+      "state-bad-bg": {
+        "role": "state",
+        "displayName": "Bad Wash",
+        "canonical": "#fde8e6",
+        "cssVariable": "--bad-bg",
+        "tonalRamp": [
+          "#3a1613",
+          "#7b140a",
+          "#af1c0e",
+          "#e32412",
+          "#f05142",
+          "#f4857b",
+          "#f9b9b3",
+          "#f9edec"
+        ]
+      },
+      "focus-light": {
+        "role": "state",
+        "displayName": "Focus (light surfaces)",
+        "canonical": "#1f5fd1",
+        "cssVariable": "--focus",
+        "tonalRamp": [
+          "#152137",
+          "#113473",
+          "#184ba4",
+          "#2061d5",
+          "#4d84e5",
+          "#83a9ed",
+          "#b8cef4",
+          "#edf1f8"
+        ]
+      },
+      "focus-dark": {
+        "role": "state",
+        "displayName": "Focus (slate)",
+        "canonical": "#9cc0ff",
+        "cssVariable": "--focus-dark",
+        "tonalRamp": [
+          "#0f203d",
+          "#003085",
+          "#0045bd",
+          "#0059f5",
+          "#337dff",
+          "#70a4ff",
+          "#adcbff",
+          "#ebf0fa"
+        ]
+      },
+      "log-black": {
+        "role": "neutral",
+        "displayName": "Log Black",
+        "canonical": "#10141d",
+        "tonalRamp": [
+          "#20242d",
+          "#2f3b55",
+          "#43547a",
+          "#576d9e",
+          "#7c8eb6",
+          "#a3b0cc",
+          "#cad2e2",
+          "#f0f1f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Project title on the board; one per view."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings, detail segment id, empty-state headings."
+      },
+      "strip-name": {
+        "displayName": "Strip Name",
+        "purpose": "Segment id on a strip; h3 shares the size at 600."
+      },
+      "strip-number": {
+        "displayName": "Strip Number",
+        "purpose": "The 01/02/03 index cell on each strip."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Fields, cells, notes, voice lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, meta lines, marks and pills."
+      },
+      "strip-label": {
+        "displayName": "Strip Label",
+        "purpose": "Uppercase segment kind on a strip and chapter names on chapter bars only."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code, YAML editor, JSON, build log."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 18px 48px rgba(18, 23, 34, .28)",
+        "purpose": "Modal dialogs only; backdrop rgba(18, 23, 34, .45)."
+      },
+      {
+        "name": "strip-selected",
+        "value": "inset 0 0 0 3px #121722",
+        "purpose": "Selection ring on the current strip; not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "progress-fill",
+        "value": "width .2s ease-out",
+        "purpose": "Progress bars only."
+      },
+      {
+        "name": "press",
+        "value": "transform: translateY(1px)",
+        "purpose": "Button :active press, no transition."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { * { transition: none !important } }",
+        "purpose": "All transitions off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1100px",
+        "purpose": "max-width: side panel below board, strips become 3-row cards, pills wrap."
+      },
+      {
+        "name": "narrow",
+        "value": "640px",
+        "purpose": "max-width: tabs scroll on their own row, strips 2 columns, legend hidden, job chips 2 columns."
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-light",
+        "value": "3px solid #1f5fd1, offset 2px",
+        "purpose": "Keyboard focus on light surfaces."
+      },
+      {
+        "name": "focus-dark",
+        "value": "3px solid #9cc0ff, offset 2px",
+        "purpose": "Keyboard focus on the slate bar and on strips."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Build Button",
+      "kind": "button",
+      "refersTo": "button-build",
+      "description": "The one primary action per view: Build, or create/compose in empty states.",
+      "html": "<div class=\"ds-slate\"><button class=\"ds-btn ds-btn-build\">Build</button></div>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-slate{background:var(--board);padding:12px} .ds-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:var(--r);border:1px solid var(--line-strong);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;} .ds-btn-build{background:var(--primary);border-color:#121722;color:var(--ink);padding-inline:18px} .ds-btn-build:hover{background:var(--primary-hover)} .ds-btn-build:active{transform:translateY(1px)} .ds-btn-build:focus-visible{outline:3px solid var(--focus-dark);outline-offset:2px}"
+    },
+    {
+      "name": "Save Button",
+      "kind": "button",
+      "refersTo": "button-save",
+      "description": "Ink button for saving and confirming.",
+      "html": "<button class=\"ds-btn ds-btn-save\">Lưu đoạn này</button>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:var(--r);border:1px solid var(--line-strong);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;} .ds-btn-save{background:var(--ink);border-color:var(--ink);color:#fff} .ds-btn-save:hover{background:#2a3245;border-color:#2a3245} .ds-btn-save:active{transform:translateY(1px)} .ds-btn-save:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on white panels, with an SVG icon.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4\"/></svg>Quay lại đoạn này</button> <button class=\"ds-btn ds-btn-ghost ds-danger\">Bỏ</button>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:var(--r);border:1px solid var(--line-strong);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;} .ds-btn-ghost{background:transparent;color:var(--ink)} .ds-btn-ghost:hover{background:#f3f5f8;border-color:var(--ink)} .ds-btn-ghost:active{transform:translateY(1px)} .ds-btn-ghost:focus-visible{outline:3px solid var(--focus);outline-offset:2px} .ds-danger{color:var(--bad);border-color:#e3a49d} .ds-danger:hover{background:#fde8e6;border-color:var(--bad)} .ds-btn svg{width:18px;height:18px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label stacked over a 36px control with a #767f90 border.",
+      "html": "<label class=\"ds-field\"><span>Chữ trên màn hình</span><input value=\"No one survives.\"></label>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-field{display:flex;flex-direction:column;gap:4px;font-size:.8125rem;font-weight:600;color:var(--muted);max-width:360px} .ds-field input{font:inherit;font-size:.9375rem;font-weight:400;color:var(--ink);min-height:36px;border:1px solid var(--line-strong);border-radius:var(--r);background:#fff;padding:6px 10px} .ds-field input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "View Tabs",
+      "kind": "nav",
+      "refersTo": "view-tab-selected",
+      "description": "Tabs in the slate bar; the selected tab is a white paper tab.",
+      "html": "<nav class=\"ds-bar\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Bảng phân cảnh</button><button role=\"tab\" aria-selected=\"false\">Chỉnh tay</button><button role=\"tab\" aria-selected=\"false\">Thư viện</button></nav>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-bar{display:flex;gap:2px;background:var(--board);padding:10px 16px} .ds-bar button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:var(--r);border:1px solid var(--line-strong);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;padding-inline:10px;background:transparent;border-color:transparent;color:var(--board-muted)} .ds-bar button:hover{color:var(--board-ink);background:var(--board-2)} .ds-bar button[aria-selected=true]{color:var(--ink);background:#fff;border-color:#fff} .ds-bar button:focus-visible{outline:3px solid var(--focus-dark);outline-offset:2px}"
+    },
+    {
+      "name": "Strip",
+      "kind": "custom",
+      "refersTo": "strip",
+      "description": "Signature component: one segment as a stock-colour strip with kind, time, name, voice line and state marks.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-chapter\"><span>Combat</span><span class=\"ds-chmeta\">0:04 · 6s</span></div><button class=\"ds-strip ds-s-blue\" aria-current=\"true\"><span class=\"ds-num\">02</span><span class=\"ds-kind\">Cảnh dựng<small>0:04 · 6s</small></span><span class=\"ds-name\">combat</span><span class=\"ds-vo\">“Chain combos and punish every mistake.”</span><span class=\"ds-marks\"><span class=\"ds-editing\">Đang sửa</span><span class=\"ds-mk ds-ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Thoại</span><span class=\"ds-mk ds-warn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3 2 20h20L12 3z\"/><path d=\"M12 10v4\"/><path d=\"M12 17.5v.01\"/></svg>2 giữ chỗ</span></span></button><button class=\"ds-strip ds-s-orange\"><span class=\"ds-num\">03</span><span class=\"ds-kind\">Kêu gọi<small>0:10 · 6s</small></span><span class=\"ds-name\">cta</span><span class=\"ds-vo\">“Play free now, on Roblox.”</span><span class=\"ds-marks\"><span class=\"ds-mk ds-ok\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Thoại</span></span></button></div>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-board{background:var(--board);padding:8px;border-radius:var(--r);display:grid;gap:3px} .ds-chapter{background:#0d111a;color:#fff;font-size:.8125rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:3px;display:flex;justify-content:space-between} .ds-chmeta{font-weight:500;letter-spacing:0;text-transform:none;color:#d5dbe6} .ds-strip{width:100%;text-align:left;font:inherit;display:grid;grid-template-columns:52px 108px minmax(0,1fr) minmax(0,2fr) auto;align-items:center;gap:12px;min-height:58px;padding:8px 12px 8px 0;border:1px solid #0d111a;border-radius:2px;cursor:pointer;color:var(--ink)} .ds-strip:hover{background-image:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.28))} .ds-strip[aria-current=true]{box-shadow:inset 0 0 0 3px var(--ink)} .ds-strip:focus-visible{outline:3px solid var(--focus-dark);outline-offset:2px} .ds-s-blue{background:var(--s-blue)} .ds-s-orange{background:var(--s-orange)} .ds-num{align-self:stretch;display:grid;place-items:center;font-weight:800;font-size:1.25rem;border-right:1px dashed rgba(18,23,34,.45)} .ds-kind{font-size:.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em} .ds-kind small{display:block;text-transform:none;letter-spacing:0;font-weight:600;font-size:.8125rem;color:#2b3344} .ds-name{font-weight:700;font-size:1.0625rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .ds-vo{color:#1f2636;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical} .ds-marks{display:flex;gap:4px} .ds-mk,.ds-editing{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:.8125rem;font-weight:700} .ds-mk{background:rgba(255,255,255,.78);border:1px solid rgba(18,23,34,.35)} .ds-ok svg{color:var(--ok)} .ds-warn svg{color:var(--warn)} .ds-editing{background:var(--ink);color:#fff}"
+    },
+    {
+      "name": "Note",
+      "kind": "card",
+      "description": "Inline problem or info note on the board and in libraries.",
+      "html": "<div class=\"ds-note ds-warn\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3 2 20h20L12 3z\"/><path d=\"M12 10v4\"/><path d=\"M12 17.5v.01\"/></svg><span>Đoạn “combat” còn 2 cảnh giữ chỗ.</span></div><div class=\"ds-note ds-bad\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m9 9 6 6M15 9l-6 6\"/></svg><span><b>Lỗi trong kịch bản:</b> thiếu thời lượng.</span></div>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-note{display:flex;gap:8px;align-items:flex-start;padding:8px 12px;border-radius:var(--r);border:1px solid;margin-bottom:6px} .ds-note svg{width:18px;height:18px;margin-top:2px;flex:none} .ds-warn{background:#fff3dc;border-color:#ecd09a;color:#5e3a00} .ds-bad{background:#fde8e6;border-color:#efb7b0;color:#7d1c13}"
+    },
+    {
+      "name": "Step Row",
+      "kind": "custom",
+      "refersTo": "step-row",
+      "description": "A pipeline step with its state in words and a separate run button.",
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step ds-done\"><span class=\"ds-st\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Xong</span><span class=\"ds-sname\"><b>Giọng đọc</b><span class=\"ds-meta\">tạo lời thoại và mốc chữ</span></span><button class=\"ds-small\">Chạy</button></li><li class=\"ds-step ds-running\"><span class=\"ds-st\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4\"/></svg>Đang chạy</span><span class=\"ds-sname\"><b>Xuất video</b><span class=\"ds-meta\">MP4, chapter YouTube, phụ đề</span></span><button class=\"ds-small\">Chạy</button></li></ol>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-steps{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-width:420px} .ds-step{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 6px 5px 10px;border:1px solid var(--line);border-radius:var(--r)} .ds-st{display:inline-flex;align-items:center;gap:5px;font-size:.8125rem;font-weight:700;color:var(--muted)} .ds-sname{display:grid;min-width:0} .ds-meta{color:var(--muted);font-size:.8125rem} .ds-done .ds-st{color:var(--ok)} .ds-running{border-color:#b08a12;background:#fff8dc} .ds-running .ds-st{color:#6b5200} .ds-small{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:var(--r);border:1px solid var(--line-strong);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap;min-height:32px;padding:4px 10px;font-size:.8125rem;background:transparent;color:var(--ink)} .ds-small:hover{background:#f3f5f8;border-color:var(--ink)} .ds-small:focus-visible{outline:3px solid var(--focus);outline-offset:2px}"
+    },
+    {
+      "name": "Job Strip",
+      "kind": "custom",
+      "refersTo": "job-chip-running",
+      "description": "Sticky slate strip with step chips and progress while a build runs.",
+      "html": "<div class=\"ds-job\"><p class=\"ds-label\">Đang chạy: build demo</p><ol class=\"ds-chips\"><li class=\"ds-chip ds-done\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Kiểm tra</li><li class=\"ds-chip ds-done\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>Giọng đọc</li><li class=\"ds-chip ds-running\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4\"/></svg>Xuất video</li><li class=\"ds-chip\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg>Dựng</li></ol><div class=\"ds-progress\"><div style=\"width:40%\"></div></div></div>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-job{background:var(--board);color:var(--board-ink);padding:10px 16px 12px;display:grid;gap:8px;max-width:420px} .ds-label{margin:0;font-weight:700} .ds-chips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px} .ds-chip{display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:3px;font-size:.8125rem;font-weight:600;background:var(--board-2);color:var(--board-muted);border:1px solid var(--board-line)} .ds-running{background:var(--s-yellow);color:var(--ink);border-color:var(--s-yellow)} .ds-done{background:var(--s-green);color:var(--ink);border-color:var(--s-green)} .ds-progress{height:10px;background:var(--board-2);border:1px solid var(--board-line);border-radius:99px;overflow:hidden} .ds-progress div{height:100%;background:var(--s-yellow);transition:width .2s ease-out}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "description": "Header pills for Roblox connection and job state: dot plus words.",
+      "html": "<div class=\"ds-slate\"><span class=\"ds-pill ds-ok\">Roblox: đã kết nối</span> <span class=\"ds-pill ds-busy\">Đang chạy: build demo</span> <span class=\"ds-pill\">Rảnh</span></div>",
+      "css": ":host{--board:#1b2130;--board-2:#273044;--board-line:#3a4560;--board-ink:#f2f4f8;--board-muted:#b9c1d1;--ground:#eef1f5;--panel:#fff;--line:#d3d9e3;--line-strong:#767f90;--ink:#121722;--muted:#4a5466;--s-yellow:#ffe27a;--s-blue:#bcd5ff;--s-green:#b8e4c2;--s-pink:#ffc4d5;--s-orange:#ffd09c;--ok:#17803d;--warn:#8f5400;--bad:#c4291c;--info:#1f5fd1;--primary:#ffd23f;--primary-hover:#ffc107;--focus:#1f5fd1;--focus-dark:#9cc0ff;--r:6px;font-family:system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;color:var(--ink)} .ds-slate{background:var(--board);padding:12px;display:flex;gap:6px} .ds-pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:.8125rem;border:1px solid var(--board-line);color:var(--board-muted)} .ds-pill::before{content:\"\";width:8px;height:8px;border-radius:50%;background:currentColor} .ds-ok{color:#8ee0a6;border-color:#2f6b45} .ds-busy{color:var(--s-yellow);border-color:#7a6a2a}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Production Strip Board",
+    "overview": "The app is a film production strip board. A deep slate frame (the top bar, the board behind the strips, the job strip) holds paper-stock strips, one per trailer segment, in film order, each coloured by the kind of segment and carrying its own state in words. Black chapter bars cut the board the way day breaks cut a shooting schedule. Work happens beside the board on cool white panels: plain labelled fields, step rows, the latest render. The team scans the whole film in one look, opens a strip, edits it, presses Build, and watches the steps tick on the slate.\n\nIt is an Operate surface for a small team that includes non-technical teammates, so density is moderate, controls are 36px tall, every state is spelled out, and nothing decorates. It refuses the dark-grey NLE clone and the generic dashboard of cards: the board is a list of strips, not a grid of tiles, and the app is light around a slate spine rather than dark all over. The embedded HyperFrames Studio (\"Chỉnh tay\") is a third-party surface framed by a white edit bar; this system covers only that bar and frame.\n\nCopy is Vietnamese by design (\"Bảng phân cảnh\", \"Chỉnh tay\", \"Thư viện\", \"Kịch bản YAML\", \"Kết nối\", \"Build\").",
+    "keyCharacteristics": [
+      "Slate frame, paper-stock strips, black type on every strip colour.",
+      "Film order and proportional time: a ruler of strips sized by duration sits above the board.",
+      "State as words plus SVG glyph; green, amber and red only reinforce.",
+      "One system sans with tabular figures; mono only for code, YAML and the log.",
+      "Flat: borders and tone, no ambient shadows."
+    ],
+    "rules": [
+      {
+        "name": "The Paper Stock Rule",
+        "body": "The six stock colours name segment kinds, with the legend always on the board; on the slate they may also mark job state, but only beside a word and a glyph. They never fill buttons, panels or white-surface status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Ink Rule",
+        "body": "Every stock colour carries ink type (#121722) and a 1px board-edge (#0d111a) border; never white text on a strip.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Yellow Rule",
+        "body": "Build Yellow appears once per view, on the action that produces the video or creates the project. Saving is ink (\"Lưu\", \"Lưu đoạn này\", \"Tạo\", \"Đóng\" use the ink button).",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number that is a time, a duration or an index renders in tabular figures; mm:ss times use the \"0:04 · 6s\" pattern.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Board Rule",
+        "body": "No ambient shadows on strips, panels, tables or buttons; if something needs to separate, give it a border or the slate.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every segment on the board as a stock-colour strip in film order, with ink text and a 1px #0d111a edge.",
+      "Do spell out every state in Vietnamese words with an SVG glyph from the sprite (check, alert, x, dot, refresh); colour only reinforces.",
+      "Do keep selection and focus distinct: selection is the 3px inset ink ring plus \"Đang sửa\"; focus is a 3px outline, #1f5fd1 on light surfaces and #9cc0ff on the slate.",
+      "Do outline every input and button with #767f90 so controls hold 3:1 on white.",
+      "Do keep controls at 36px (32px for small row actions) and the 15px body size.",
+      "Do keep time and index figures tabular.",
+      "Do honour prefers-reduced-motion (transitions off) and forced colours (strips, swatches and ruler blocks keep their colours)."
+    ],
+    "donts": [
+      "Don't turn the app into a dark-grey NLE clone or a dashboard of cards; the board is a list of strips on slate.",
+      "Don't use stock colours for buttons, panels or status on white surfaces, and don't put white text on a strip.",
+      "Don't use Build Yellow for more than one action per view, or for saving.",
+      "Don't use colour as the only signal, and don't use Unicode or emoji glyphs for state.",
+      "Don't add shadows beyond the dialog.",
+      "Don't set uppercase tracked text anywhere except the strip kind label and the chapter bar; no eyebrows or kickers above headings.",
+      "Don't style the inside of the embedded HyperFrames Studio."
+    ]
+  }
+}

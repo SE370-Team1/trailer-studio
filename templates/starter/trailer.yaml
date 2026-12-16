@@ -1,0 +1,114 @@
+# Trailer spec. Times: 2.5 or "2.5s" = seconds, "8b" = 8 beats at music.bpm.
+# Run `trailer build` (or press Build in the studio) after each change; finished shots and voice lines are reused.
+title: My Roblox Game
+fps: 30
+size: [1920, 1080]
+
+# music:
+#   file: assets/music.mp3      # your licensed track
+#   bpm: 140                    # lets you write lengths in beats: "8b"
+#   offset: 0                   # seconds to skip at the start of the file
+#   volume: 0.8
+#   duck: true                  # lower the music under voice lines
+
+voice:
+  engine: kokoro                # kokoro (built in, ok for commercial use) | mimvox (your cloned voice) | say (macOS draft)
+  voice: am_michael             # kokoro: am_adam, am_michael, af_heart, bm_george...; mimvox: your voice's name
+  language: en
+  # engine: mimvox
+  # base_url: http://127.0.0.1:8765/v1
+  # voice: "My voice"
+
+capture:
+  mode: realtime                # realtime (screen recording while the scene plays) | frames (one screenshot per frame)
+  screen: "Capture screen 0"    # avfoundation screen name; run `trailer calibrate` to set crop
+  # crop: [x, y, width, height] # the Studio viewport, in screen pixels
+  motion_blur: false            # frames mode: shoot twice the frames and blend pairs
+
+brand:
+  font: Oswald
+  color: "#ffd400"
+  # logo: assets/logo.png
+  cta: PLAY FREE ON ROBLOX
+  url: roblox.com/games/your-game
+
+# Shot sources:
+#   scene: <name>   an Eclipse Animator scene (build it with Claude: "make scene hook_duel for the hook")
+#   file: <path>    a recording you already have (playtest capture, OBS); from: start time inside it
+#   placeholder     a coloured card, so the cut can be timed before the footage exists
+segments:
+  - id: hook
+    chapter: Intro
+    transition: cut
+    shots:
+      - { id: hook_wide, source: placeholder, label: "wide establishing", length: 5 }
+      - { id: hook_clash, source: placeholder, label: "first clash", length: 5 }
+      - { id: hook_slowmo, source: placeholder, label: "slow-mo hit", length: 5 }
+    vo:
+      text: "They said no one could survive the arena."
+      at: 1
+    title: { text: "No one survives.", style: impact, at: 11, length: 3.5 }
+
+  - id: title_card
+    chapter: false
+    transition: flash
+    shots:
+      - { id: title_bg, source: placeholder, label: "logo reveal", length: 8 }
+    title: { text: "My Roblox Game", style: impact, at: 0.5, length: 7 }
+
+  - id: combat
+    chapter: Combat
+    shots:
+      - { id: combat_1, source: placeholder, label: "combo chain", length: 8 }
+      - { id: combat_2, source: placeholder, label: "block and counter", length: 8 }
+      - { id: combat_3, source: placeholder, label: "finisher", length: 8 }
+    title: { kicker: "Feature 01", text: "Combat that rewards skill", style: feature, at: 0.5, length: 4 }
+    vo: { text: "Chain combos, read your enemy, and punish every mistake.", at: 5 }
+
+  - id: abilities
+    chapter: Abilities
+    shots:
+      - { id: abilities_1, source: placeholder, label: "ability showcase", length: 12 }
+      - { id: abilities_2, source: placeholder, label: "ultimate", length: 12 }
+    title: { kicker: "Feature 02", text: "Unlock 20+ abilities", style: feature, at: 0.5, length: 4 }
+    vo: { text: "Unlock more than twenty abilities and build a style that is yours.", at: 5 }
+
+  - id: world
+    chapter: The World
+    shots:
+      - { id: world_1, source: placeholder, label: "map flyover", length: 12 }
+      - { id: world_2, source: placeholder, label: "secret area", length: 12 }
+    title: { kicker: "Feature 03", text: "Explore a living world", style: feature, at: 0.5, length: 4 }
+    vo: { text: "Explore a world full of secrets, bosses and hidden loot.", at: 5 }
+
+  - id: progression
+    chapter: Progression
+    shots:
+      - { id: prog_1, source: placeholder, label: "level up", length: 12 }
+      - { id: prog_2, source: placeholder, label: "gear upgrade", length: 12 }
+    title: { kicker: "Feature 04", text: "Level up. Gear up.", style: feature, at: 0.5, length: 4 }
+    vo: { text: "Every fight makes you stronger.", at: 5 }
+
+  - id: squad
+    chapter: Play With Friends
+    shots:
+      - { id: squad_1, source: placeholder, label: "party of four", length: 12 }
+      - { id: squad_2, source: placeholder, label: "raid boss", length: 12 }
+    title: { kicker: "Feature 05", text: "Squad up with friends", style: feature, at: 0.5, length: 4 }
+    vo: { text: "Team up with your friends and take on raids together.", at: 5 }
+
+  - id: climax
+    chapter: Boss Fight
+    transition: flash
+    shots:
+      - { id: climax_1, source: placeholder, label: "boss intro", length: 7 }
+      - { id: climax_2, source: placeholder, label: "big clash", length: 8 }
+      - { id: climax_3, source: placeholder, label: "final blow", length: 7 }
+    vo: { text: "[shout] Are you ready?", at: 14 }
+
+  - id: cta
+    chapter: Play Now
+    shots:
+      - { id: cta_bg, source: placeholder, label: "hero pose", length: 15 }
+    title: { style: cta, at: 0.5, length: 14.5 }
+    vo: { text: "Play free now, on Roblox.", at: 2 }
