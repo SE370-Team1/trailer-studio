@@ -1,133 +1,247 @@
+<div align="center">
+
 # Trailer Studio
 
-Studio làm trailer cho game Roblox: viết kịch bản trong một file `trailer.yaml`, rồi bấm **Build** để có MP4 1080p cho YouTube, kèm chapter và phụ đề.
+Build Roblox game trailers from a single YAML file.
 
-```
-trailer.yaml ─► giọng đọc ─► quay shot ─► mix âm thanh ─► dựng HyperFrames ─► MP4 + chapters.txt + .srt
-               Kokoro/Mimvox  Eclipse scene    nhạc + thoại   titles, captions,
-               + Whisper      / file / giữ chỗ  + SFX, -14 LUFS  chuyển cảnh
-```
+![Node.js 22.19+](https://img.shields.io/badge/node-%E2%89%A5%2022.19-339933?logo=nodedotjs&logoColor=white)
+![macOS](https://img.shields.io/badge/platform-macOS-000000?logo=apple&logoColor=white)
 
-## Cài đặt
+[Quick start](#quick-start) · [The studio](#the-studio) · [CLI](#cli) · [trailer.yaml](#traileryaml-reference) · [Licenses](#licenses)
 
-```bash
-npm install
-npm run setup        # Python venv cho giọng Kokoro + trình duyệt render
-node bin/trailer.js doctor --project projects/demo
-```
+</div>
 
-Cần: Node ≥ 22.19, ffmpeg, uv (Python). Roblox Studio có plugin Eclipse Animator MCP và robloxstudio MCP (cấu hình lấy từ `~/.claude.json`).
+![The storyboard view, with the demo project open](docs/images/storyboard.png)
 
-## Dùng
+Write the script, shots and titles in `trailer.yaml`. Trailer Studio records the voice-over, captures your scenes from Roblox Studio, mixes the sound and renders a 1080p MP4. You also get YouTube chapters and an SRT subtitle file.
 
-```bash
-npm run studio                                   # mở http://localhost:4180
-node bin/trailer.js new projects/my-game         # dự án mới từ mẫu 3 phút
-node bin/trailer.js build --project projects/my-game --quality draft
-node bin/trailer.js capture hook --project projects/my-game     # chỉ quay lại đoạn hook
-node bin/trailer.js beats --project projects/my-game            # đo beat nhạc, cảnh báo cắt lệch beat
-node bin/trailer.js calibrate --project projects/my-game        # lấy toạ độ crop viewport Studio
-node bin/trailer.js build --project projects/my-game --reset    # dựng lại, bỏ mọi chỉnh tay trong HyperFrames Studio
-```
+Voice lines and shots are cached. Change one line of dialogue and only that line is spoken again; change one shot and only that shot is captured again.
 
-### Giao diện Studio
+## Features
 
-Mở `npm run studio`. Giao diện chia thành 5 màn hình (`Alt+1`…`Alt+5`, bấm `?` để xem phím tắt):
+- **Roblox capture.** Film Eclipse Animator scenes in real time or frame by frame, with a lighting preset per shot. Gameplay recordings work too, and placeholders stand in for footage you haven't shot yet.
+- **Voice and captions.** Generate speech with Kokoro, Mimvox or macOS `say`. Whisper times the captions word by word.
+- **Music-aware editing.** Set lengths in beats (`8b`) and get a warning when a cut lands off the beat. Music ducks under dialogue, and the mix is mastered to -14 LUFS.
+- **Hand edits that survive a rebuild.** Adjust the timeline in the embedded HyperFrames Studio. The next build keeps the files you changed.
+- **Searchable libraries.** Find a sound by its role or by the words spoken in it, and an R6 animation by its measured timing.
+- **Claude Code skills.** The repo includes skills for story, shots, animation, editing and review.
 
-- **Bảng phân cảnh**: mỗi đoạn là một dải màu theo vai trò (mở đầu, cảnh dựng, gameplay, cao trào, kêu gọi), có số thứ tự, thời điểm, lời thoại và trạng thái bằng chữ + biểu tượng. Chọn một dải để sửa lời thoại, chữ trên màn hình, nghe thử giọng, quay lại cảnh; bên dưới là các bước build, nhật ký, video mới nhất và chapter YouTube.
-- **Chỉnh tay**: HyperFrames Studio gốc (timeline, inspector, preview) nhúng ngay trong trang. Chỉnh sửa ở đây được giữ khi build lại: file đã chỉnh không bị ghi đè, bản mới được để ở `.trailer/compose-pending/`. Bấm "Bỏ các chỉnh tay" hoặc dùng `--reset` để dựng lại từ kịch bản.
-- **Thư viện**: âm thanh (nghe thử, xem đỉnh âm lượng, thêm vào dự án), animation R6 và yêu cầu nhạc nền (Suno / ACE-Step).
-- **Kịch bản YAML**: cho người quen YAML.
-- **Kết nối**: trạng thái Roblox Studio và kiểm tra công cụ.
+## How it works
 
-Khi Claude hay trình soạn thảo khác sửa `trailer.yaml`, trang hiện thông báo kèm danh sách đoạn đã đổi.
-
-API của Studio nằm dưới `/ts/api/`; các đường dẫn khác được chuyển tới HyperFrames Studio (cổng 4181, chỉ 127.0.0.1). HyperFrames Studio bật telemetry mặc định và có nút **Share** tải dự án lên dịch vụ của HeyGen: đừng bấm nút này với trailer chưa công bố.
-
-## Thư viện âm thanh
-
-```bash
-node bin/trailer.js audio import ~/Desktop/Assets/Audio         # đo, phân loại, chép lời (Whisper) mọi file
-node bin/trailer.js audio find "sever the barrier" --role vo    # tìm câu thoại theo lời
-node bin/trailer.js audio find --role sfx --kind hit            # tìm tiếng đòn đánh
-node bin/trailer.js audio use assets/sfx-... --project projects/my-game
+```mermaid
+flowchart LR
+    A[trailer.yaml] --> B[validate] --> C[voice] --> D[capture] --> E[mix] --> F[compose] --> G[render]
+    G --> H[MP4 + chapters + SRT]
 ```
 
-Thư viện lưu ở `refs/audio/` (không đưa lên git). Thư mục con được hiểu theo tên: `sfx`, `vo` (câu thoại), `vox` (tiếng hô), `music`/`show`/`bgm`.
-
-## Nhạc nền
-
-Mặc định là dàn nhạc và nhạc cụ thật; EDM, dubstep, synth lead và các tiếng điện tử khác bị loại trừ (`score.avoid`).
-
-```bash
-node bin/trailer.js music brief --project projects/my-game      # yêu cầu cho Suno, khớp mốc từng đoạn
-node bin/trailer.js music generate --project projects/my-game --takes 2   # ACE-Step 1.5 chạy trên máy
-```
-
-Suno chưa có API công khai, nên Studio soạn sẵn Style / Exclude / Lyrics để dán vào chế độ Custom. Dùng nhạc Suno cho bản phát hành cần gói trả phí. ACE-Step 1.5 (MIT) chạy cục bộ: `uv run acestep-api`, rồi đặt `score.engine: acestep`.
-
-## Thư viện animation tham khảo
-
-Đọc các gói R6 `.rbxm` (KeyframeSequence) thành một catalog có đo nhịp: thời gian lấy đà, khung đánh (hit), thời gian hồi, các đoạn giữ dáng và dải tốc độ. Cần `lune` (`rokit install`).
-
-```bash
-node bin/trailer.js anim import "~/Downloads/Soul Sword Combat Pack/R6/Soul Sword Combat Pack (R6).rbxm"
-node bin/trailer.js anim find slash --tag strike --max 1      # tìm clip
-node bin/trailer.js anim show soul-sword/lightattack1         # nhịp của một clip
-node bin/trailer.js anim style --tag strike                   # nhịp trung vị để căn animation mới
-node bin/trailer.js anim nearest my-clip.rbxm                 # clip mới có phải bản sao của clip tham khảo không
-node bin/trailer.js anim stage soul-sword/lightattack1 --rig Hero   # đưa clip vào Workspace.Hero.AnimSaves
-```
-
-Catalog nằm ở `refs/anim/` (có `CATALOG.md` để đọc). Thư mục này bị git bỏ qua vì gói animation là tài sản trả phí. Tab **Hoạt ảnh** trong studio cũng tìm được clip. Cách làm animation theo skill `trailer-animation` lấy từ game-dev-studio: người dùng giữ key pose và câu chuyện, agent lo nhịp, nhịp đo từ dữ liệu, làm nhiều take rồi chọn bằng mắt, và tự kiểm tra trước khi đưa cho người xem.
-
-Mỗi bước có cache: sửa một shot thì chỉ shot đó bị quay lại, sửa một câu thoại thì chỉ câu đó được đọc lại.
-
-Với Claude Code: mở thư mục này và nói "làm trailer cho game của tôi". Các skill trong `.claude/skills/` (`roblox-trailer`, `trailer-story`, `trailer-shots`, `trailer-edit`, `trailer-review`) hướng dẫn Claude viết kịch bản, dựng scene bằng Eclipse MCP, căn nhịp và kiểm tra trước khi giao.
-
-## trailer.yaml
-
-Xem `templates/starter/trailer.yaml` (khung 3 phút: hook → title → 5 tính năng → cao trào → CTA). Thời gian: `2.5` = giây, `"8b"` = 8 beat theo `music.bpm`.
-
-| Trường | Ý nghĩa |
+| Step | What it does |
 |---|---|
-| `segments[].shots[]` | `source: scene` (Eclipse scene, `capture: realtime` hoặc `frames`), `file` (bản ghi gameplay), `placeholder`, `black` |
-| `segments[].lighting`, `shots[].lighting` | tên preset ánh sáng (chữ, số, `_`, `-`). Trước khi quay một shot `scene`, capture chép `ServerStorage.TrailerLighting.<tên>` vào Lighting: attribute của preset là thuộc tính Lighting (ClockTime, Ambient…), con của nó là Sky, Atmosphere và hiệu ứng hậu kỳ. Shot không ghi thì dùng preset của đoạn; dùng khi một cảnh Eclipse đi qua nhiều bối cảnh. |
-| `segments[].vo` | câu thoại, `at` = thời điểm trong đoạn |
-| `segments[].title` | `impact`, `feature` (kicker + tiêu đề), `cta`; kiểu trailer điện ảnh: `card` (chữ + `sub`, phóng chậm), `slam` (chữ to đập lên hình), `chapter` (vạch kẻ hai bên, `sub`, `echo: true` hoặc `echo: "1 DAY"` để vẽ chữ viền khổng lồ phía sau), `logo` (`brand.logo` hoặc `title` của trailer, thêm `sub`) |
-| `segments[].transition` | `cut` (mặc định), `flash`, `white` (mở đoạn từ trắng), `fade` (mở từ đen) |
-| `segments[].out` | `white` hoặc `black`: cuối đoạn sáng dần thành trắng hoặc tối dần |
-| `brand.display` | font cho chữ `card`, `slam`, `chapter`, `logo` (mặc định `League Gothic`; phải là font có sẵn của HyperFrames) |
-| `segments[].sfx` | hiệu ứng âm thanh `{ file, at, volume }` |
-| `chapter` | tên chapter YouTube (`false` = gộp vào chapter trước) |
+| `validate` | Checks the spec, chapter lengths, voice timing and off-beat cuts |
+| `voice` | Generates each line and its word timings |
+| `capture` | Records Roblox scenes and prepares gameplay files and placeholders |
+| `mix` | Combines music, dialogue and sound effects |
+| `compose` | Builds the HyperFrames composition: titles, captions and transitions |
+| `render` | Writes the video, chapters and subtitles to `out/` |
 
-## Giọng đọc
+## Requirements
 
-| Engine | Giấy phép | Ghi chú |
+- macOS (real-time capture uses AVFoundation)
+- Node.js 22.19 or newer
+- [ffmpeg](https://ffmpeg.org/)
+- [uv](https://docs.astral.sh/uv/), for the Kokoro voice
+
+To capture scenes, you also need Roblox Studio with the Eclipse Animator and robloxstudio MCP servers. Trailer Studio reads their configuration from `studio.config.json`, then from `~/.claude.json`. Without them, you can still build with gameplay files and placeholders.
+
+Importing `.rbxm` animation packs needs [Lune](https://github.com/lune-org/lune). Run `rokit install` to get the pinned version.
+
+## Quick start
+
+```bash
+git clone https://github.com/SE370-Team1/trailer-studio.git
+cd trailer-studio
+npm install
+npm run setup
+node bin/trailer.js new projects/my-game
+node bin/trailer.js doctor --project projects/my-game
+node bin/trailer.js build --project projects/my-game --quality draft
+```
+
+`npm run setup` installs the Kokoro voice and the browser used for rendering. `doctor` reports anything missing; a failed Roblox Studio check is fine until you capture a scene.
+
+The new project is a three-minute template made of placeholders, so you can watch the pacing before filming anything. The finished video is in `projects/my-game/out/`.
+
+To work in the browser instead, run:
+
+```bash
+npm run studio
+```
+
+## The studio
+
+The studio opens at `http://localhost:4180`. Its interface is in Vietnamese. Switch views with `Alt+1` to `Alt+5`, or press `?` for all shortcuts.
+
+| View | Use it to |
+|---|---|
+| **Bảng phân cảnh** (Storyboard) | Edit dialogue and titles, preview voices, recapture shots and run builds |
+| **Chỉnh tay** (Hand edit) | Work on the timeline in HyperFrames Studio |
+| **Thư viện** (Library) | Browse sounds and R6 animations, and prepare music briefs |
+| **Kịch bản YAML** (YAML script) | Edit `trailer.yaml` directly |
+| **Kết nối** (Connections) | Check Roblox Studio and the local tools |
+
+If another editor or Claude Code changes `trailer.yaml`, the page lists the segments that changed.
+
+When a hand-edited file would be overwritten, the build keeps your version and puts the new one in `.trailer/compose-pending/`. Pass `--reset` to discard hand edits and compose from the script again.
+
+> [!WARNING]
+> HyperFrames Studio has telemetry on by default, and its **Share** button uploads the project to HeyGen. Don't use that button with an unreleased trailer.
+
+## CLI
+
+Run commands from the repository root. Add `--project <dir>` to choose a project; the default is the current folder.
+
+| Command | Description |
+|---|---|
+| `node bin/trailer.js new <folder>` | Create a project from the template |
+| `node bin/trailer.js build` | Run every step |
+| `node bin/trailer.js build --until compose` | Stop after a given step |
+| `node bin/trailer.js build --quality draft` | Choose `draft`, `looks` (default) or `delivery` |
+| `node bin/trailer.js capture <id...>` | Capture specific shots or segments |
+| `node bin/trailer.js beats` | Detect beats in the music |
+| `node bin/trailer.js calibrate` | Grab a frame for setting `capture.crop` |
+| `node bin/trailer.js doctor` | Check tools and connections |
+| `node bin/trailer.js help` | Show every command and option |
+
+Use `--force` to capture shots again even when nothing changed.
+
+### Sound library
+
+```bash
+node bin/trailer.js audio import ~/Sounds
+node bin/trailer.js audio find "sever the barrier" --role vo
+node bin/trailer.js audio find --role sfx --kind hit
+node bin/trailer.js audio use <sound-id> --project projects/my-game
+```
+
+Import measures each file and transcribes speech with Whisper. Subfolder names set the role: `sfx`, `vo` for dialogue, `vox` for vocal efforts, and `music`, `show` or `bgm` for music.
+
+### Music
+
+```bash
+node bin/trailer.js music brief --project projects/my-game
+node bin/trailer.js music generate --project projects/my-game --takes 2
+```
+
+`brief` writes a Suno prompt timed to your segments, ready to paste into Custom mode. `generate` renders takes with a local ACE-Step 1.5 server; start it with `uv run acestep-api` and set `score.engine: acestep`.
+
+The default style is orchestral and acoustic. Change it with `score.style` and `score.avoid`.
+
+### Animation references
+
+```bash
+node bin/trailer.js anim import "path/to/pack.rbxm"
+node bin/trailer.js anim find slash --tag strike --max 1
+node bin/trailer.js anim show <clip-id>
+node bin/trailer.js anim style --tag strike
+node bin/trailer.js anim nearest my-clip.rbxm
+node bin/trailer.js anim stage <clip-id> --rig Hero
+```
+
+The catalog measures each R6 clip's wind-up, hit, recovery and holds. `style` gives median timings for pacing a new animation. `nearest` flags a clip that is too close to a reference, and `stage` copies clips into a rig's `AnimSaves` in Roblox Studio.
+
+## trailer.yaml reference
+
+```yaml
+title: My Roblox Game
+fps: 30
+voice: { engine: kokoro, voice: am_michael }
+brand: { color: "#ffd400", cta: PLAY FREE ON ROBLOX }
+
+segments:
+  - id: hook
+    chapter: Intro
+    shots:
+      - { id: hook_wide, source: placeholder, label: "wide shot", length: 5 }
+      - { id: hook_clash, source: placeholder, label: "clash", length: 5 }
+    vo: { text: "They said no one could survive the arena.", at: 0.5 }
+    title: { text: "No one survives.", style: impact, at: 5, length: 3 }
+```
+
+Write times in seconds (`2.5` or `"2.5s"`) or in beats (`"8b"`). Beats need `music.bpm`. The full three-minute example is [`templates/starter/trailer.yaml`](templates/starter/trailer.yaml).
+
+| Field | Values |
+|---|---|
+| `segments[].chapter` | YouTube chapter name. `false` keeps the segment in the previous chapter. |
+| `segments[].shots[].source` | `scene`, `file`, `placeholder` or `black` |
+| `segments[].shots[].capture` | `realtime` (default) or `frames`, for scenes |
+| `segments[].lighting`, `shots[].lighting` | Name of a lighting preset. A shot overrides its segment. |
+| `segments[].vo` | Dialogue `text` and its start time, `at`. `voice` and `speed` override the project settings. |
+| `segments[].title.style` | `impact`, `feature`, `cta`, `card`, `slam`, `chapter` or `logo` |
+| `segments[].title` | `text`, `kicker`, `sub`, `place`, `at` and `length`. `echo` draws large outlined text behind a `chapter` title. |
+| `segments[].transition` | `cut` (default), `flash`, `white` or `fade` (from black) |
+| `segments[].out` | `white` or `black`, to fade out at the end of a segment |
+| `segments[].sfx[]` | `{ file, at, volume }` |
+| `music` | `{ file, bpm, offset, volume, duck }` |
+| `brand.font`, `brand.display` | Fonts bundled with HyperFrames. `display` is used for `card`, `slam`, `chapter` and `logo` titles. |
+
+### Lighting presets
+
+Store presets in `ServerStorage.TrailerLighting.<name>`. Their attributes set Lighting properties such as `ClockTime` and `Ambient`; their children can be a Sky, an Atmosphere or post-processing effects. Trailer Studio applies the preset before it captures the scene.
+
+### Voices
+
+| Engine | Use | License |
 |---|---|---|
-| `kokoro` (mặc định) | Apache-2.0 | dùng thương mại được; không có tiếng Việt |
-| `mimvox` | **PolyForm Noncommercial**, model CC BY-NC | giọng clone của bạn, 70 ngôn ngữ; bật Settings > API trong app; trailer quảng bá game cần giấy phép thương mại từ tác giả |
-| `say` | macOS | giọng nháp |
+| `kokoro` | Default. Commercial use is allowed. No Vietnamese. | Apache-2.0 |
+| `mimvox` | A cloned voice, in 70 languages. Turn on **Settings > API** in the app. | PolyForm Noncommercial; OmniVoice weights are CC BY-NC 4.0 |
+| `say` | Quick drafts with macOS voices | Part of macOS |
 
-Phụ đề lấy mốc thời gian từng chữ bằng Whisper (whisper.cpp qua `hyperframes transcribe`, MIT).
+Clone only your own voice or one whose owner has given permission. Promoting a commercial game with Mimvox needs a separate license from its author.
 
-## Thành phần và giấy phép
+## Using Claude Code
 
-| Thành phần | Giấy phép | Vai trò |
+Open the repository in Claude Code and ask it to make a trailer for your game. Start with the `roblox-trailer` skill; it covers the whole workflow and points to the others in `.claude/skills/`.
+
+## Development
+
+```bash
+npm test
+```
+
+The code is plain Node.js ESM with no build step.
+
+| Path | Contents |
+|---|---|
+| `bin/` | Command-line entry point |
+| `src/` | Pipeline and local server |
+| `ui/` | Studio interface |
+| `templates/` | Starter project |
+| `test/` | Automated tests |
+| `projects/<name>/.trailer/` | Generated working files, ignored by Git |
+| `projects/<name>/out/` | Finished videos, ignored by Git |
+| `refs/` | Local sound and animation catalogs, ignored by Git |
+
+The server listens only on `127.0.0.1`. Its API is under `/ts/api/`; other requests go to HyperFrames Studio on the next port (4181 by default).
+
+Never commit paid animation packs or licensed sounds. `refs/` is ignored, but sounds copied into a project's `assets/` folder are not.
+
+## Licenses
+
+This repository doesn't have a license file yet. The tools it works with have their own terms:
+
+| Component | License | Role |
 |---|---|---|
-| HyperFrames | Apache-2.0 | dựng và render HTML thành video |
-| Eclipse Animator MCP | MIT | animation R6, scene, camera trong Roblox Studio |
-| robloxstudio MCP | MIT | chụp viewport |
-| GSAP | free license (bundled) | chuyển động chữ |
-| Whisper | MIT | mốc thời gian phụ đề |
-| Kokoro-82M | Apache-2.0 | giọng đọc |
-| Mimvox | PolyForm Noncommercial | giọng clone (tuỳ chọn) |
-| lune | MPL-2.0 | đọc file .rbxm |
-| game-dev-studio | MIT | phương pháp làm animation (tham khảo, không chép code) |
-| impeccable | Apache-2.0 | skill thiết kế giao diện Studio |
-| ACE-Step 1.5 | MIT | tạo nhạc trên máy (tuỳ chọn) |
-| Suno | điều khoản Suno | tạo nhạc qua web; bản phát hành cần gói trả phí |
+| HyperFrames | Apache-2.0 | Composition and rendering |
+| Eclipse Animator MCP | MIT | R6 animation, scenes and cameras |
+| robloxstudio MCP | MIT | Viewport capture |
+| GSAP | GSAP standard license | Title motion |
+| Whisper | MIT | Transcription and caption timing |
+| Kokoro-82M | Apache-2.0 | Voice-over |
+| Mimvox | PolyForm Noncommercial | Optional cloned voice |
+| Lune | MPL-2.0 | Reading `.rbxm` files |
+| ACE-Step 1.5 | MIT | Optional local music generation |
+| Suno | Suno's terms | Optional web music generation; releases need a paid plan |
+| impeccable | Apache-2.0 | Interface design skill |
 
-Các gói animation BuiltByBit và thư viện âm thanh là tài sản có bản quyền của bạn: chỉ đọc ở máy, không đưa lên git hay chia sẻ.
+## Acknowledgements
 
-Không dùng Remotion làm renderer: HyperFrames đã làm phần đó, còn Remotion yêu cầu giấy phép công ty khi tổ chức có từ 4 người trở lên. Ý tưởng về nhịp dựng và âm thanh lấy từ video-shotcraft (Apache-2.0) và skill motion-design của LottieFiles (MIT).
+The animation method draws on game-dev-studio (MIT). Ideas about editing rhythm and sound came from video-shotcraft (Apache-2.0) and the LottieFiles motion-design skill (MIT).
