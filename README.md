@@ -13,16 +13,18 @@ Build Roblox game trailers from a single YAML file.
 
 ![The storyboard view, with the demo project open](docs/images/storyboard.png)
 
-Write the script, shots and titles in `trailer.yaml`. Trailer Studio records the voice-over, captures your scenes from Roblox Studio, mixes the sound and renders a 1080p MP4. You also get YouTube chapters and an SRT subtitle file.
+Write the script, shots and titles in `trailer.yaml`. Trailer Studio records the voice-over, captures your scenes from Roblox Studio, writes an orchestral score to the cut, and lays everything out on a timeline you can edit. When you are happy, export a 1080p MP4 with YouTube chapters and an SRT subtitle file.
 
 Voice lines and shots are cached. Change one line of dialogue and only that line is spoken again; change one shot and only that shot is captured again.
 
 ## Features
 
 - **Roblox capture.** Film Eclipse Animator scenes in real time or frame by frame, with a lighting preset per shot. Gameplay recordings work too, and placeholders stand in for footage you haven't shot yet.
+- **Any length, any genre.** Ask for 20 seconds or 5 minutes. The planner builds the arc in whole beats, and the genre brings title fonts, colour, a film look and the mood of the music.
+- **Recorded orchestra.** The score and the impacts, risers and whooshes are played by recorded instruments (CC0), not synthesised.
 - **Voice and captions.** Generate speech with Kokoro, Mimvox or macOS `say`. Whisper times the captions word by word.
-- **Music-aware editing.** Set lengths in beats (`8b`) and get a warning when a cut lands off the beat. Music ducks under dialogue, and the mix is mastered to -14 LUFS.
-- **Hand edits that survive a rebuild.** Adjust the timeline in the embedded HyperFrames Studio. The next build keeps the files you changed.
+- **Music-aware editing.** Set lengths in beats (`8b`) and get a warning when a cut lands off the beat. Music ducks under dialogue, and the export is mastered to -14 LUFS without squashing the quiet parts.
+- **Hand edits that survive a rebuild.** Every shot, title, sound and caption is its own clip in the embedded HyperFrames Studio. The next build keeps the clips you moved, trimmed or deleted.
 - **Searchable libraries.** Find a sound by its role or by the words spoken in it, and an R6 animation by its measured timing.
 - **Claude Code skills.** The repo includes skills for story, shots, animation, editing and review.
 
@@ -30,8 +32,8 @@ Voice lines and shots are cached. Change one line of dialogue and only that line
 
 ```mermaid
 flowchart LR
-    A[trailer.yaml] --> B[validate] --> C[voice] --> D[capture] --> E[mix] --> F[compose] --> G[render]
-    G --> H[MP4 + chapters + SRT]
+    A[trailer.yaml] --> B[validate] --> C[voice] --> D[capture] --> E[sound] --> F[compose] --> T[your timeline]
+    T -- export --> H[MP4 + chapters + SRT]
 ```
 
 | Step | What it does |
@@ -39,9 +41,9 @@ flowchart LR
 | `validate` | Checks the spec, chapter lengths, voice timing and off-beat cuts |
 | `voice` | Generates each line and its word timings |
 | `capture` | Records Roblox scenes and prepares gameplay files and placeholders |
-| `mix` | Combines music, dialogue and sound effects |
-| `compose` | Builds the HyperFrames composition: titles, captions and transitions |
-| `render` | Writes the video, chapters and subtitles to `out/` |
+| `sound` | Writes the orchestral score to the cut, or finds the beats in your own music |
+| `compose` | Lays out the timeline: one clip per shot, title, caption, voice line, sound and the music |
+| `export` | Not part of a build. Renders the timeline as it stands to `out/`, next to earlier exports |
 
 ## Requirements
 
@@ -61,14 +63,16 @@ git clone https://github.com/SE370-Team1/trailer-studio.git
 cd trailer-studio
 npm install
 npm run setup
-node bin/trailer.js new projects/my-game
+node bin/trailer.js sfx setup
+node bin/trailer.js new projects/my-game --length 45 --genre rpg --title "My Game"
 node bin/trailer.js doctor --project projects/my-game
-node bin/trailer.js build --project projects/my-game --quality draft
+node bin/trailer.js build --project projects/my-game
+node bin/trailer.js export --project projects/my-game --quality draft
 ```
 
-`npm run setup` installs the Kokoro voice and the browser used for rendering. `doctor` reports anything missing; a failed Roblox Studio check is fine until you capture a scene.
+`npm run setup` installs the Kokoro voice and the browser used for rendering. `sfx setup` downloads the orchestra recordings once (about 1.4 GB, 600 MB kept). `doctor` reports anything missing; a failed Roblox Studio check is fine until you capture a scene.
 
-The new project is a three-minute template made of placeholders, so you can watch the pacing before filming anything. The finished video is in `projects/my-game/out/`.
+The new project is a first cut made of placeholders that say what to film, so you can watch the pacing before filming anything. The finished video is in `projects/my-game/out/`.
 
 To work in the browser instead, run:
 
@@ -82,15 +86,15 @@ The studio opens at `http://localhost:4180`. Its interface is in Vietnamese. Swi
 
 | View | Use it to |
 |---|---|
-| **Bảng phân cảnh** (Storyboard) | Edit dialogue and titles, preview voices, recapture shots and run builds |
-| **Chỉnh tay** (Hand edit) | Work on the timeline in HyperFrames Studio |
+| **Bảng phân cảnh** (Storyboard) | Edit dialogue and titles, preview voices, recapture shots, choose the film's style and run builds |
+| **Chỉnh sửa** (Edit) | Work on the timeline in HyperFrames Studio, then **Xuất video…** (Export) |
 | **Thư viện** (Library) | Browse sounds and R6 animations, and prepare music briefs |
 | **Kịch bản YAML** (YAML script) | Edit `trailer.yaml` directly |
 | **Kết nối** (Connections) | Check Roblox Studio and the local tools |
 
 If another editor or Claude Code changes `trailer.yaml`, the page lists the segments that changed.
 
-When a hand-edited file would be overwritten, the build keeps your version and puts the new one in `.trailer/compose-pending/`. Pass `--reset` to discard hand edits and compose from the script again.
+A clip you moved keeps its distance from where the script puts it, and a clip you deleted stays deleted. When a title or caption file you edited would be overwritten, the build keeps your version and puts the new one in `.trailer/compose-pending/`. Projects built before the clip timeline are laid out again, and their earlier version is kept in `.trailer/hf-old-*`. Pass `--reset` to discard hand edits and compose from the script again.
 
 > [!WARNING]
 > HyperFrames Studio has telemetry on by default, and its **Share** button uploads the project to HeyGen. Don't use that button with an unreleased trailer.
@@ -101,10 +105,11 @@ Run commands from the repository root. Add `--project <dir>` to choose a project
 
 | Command | Description |
 |---|---|
-| `node bin/trailer.js new <folder>` | Create a project from the template |
-| `node bin/trailer.js build` | Run every step |
-| `node bin/trailer.js build --until compose` | Stop after a given step |
-| `node bin/trailer.js build --quality draft` | Choose `draft`, `looks` (default) or `delivery` |
+| `node bin/trailer.js new <folder> --length 1:30 --genre horror` | Plan a first cut of any length from 8 seconds |
+| `node bin/trailer.js genres`, `fonts` | List genres and title fonts |
+| `node bin/trailer.js build` | Run every step, up to the timeline |
+| `node bin/trailer.js export --quality draft` | Make the video: `draft`, `looks` (default) or `delivery` |
+| `node bin/trailer.js export --max-mb 20` | Keep the file under a size |
 | `node bin/trailer.js capture <id...>` | Capture specific shots or segments |
 | `node bin/trailer.js beats` | Detect beats in the music |
 | `node bin/trailer.js calibrate` | Grab a frame for setting `capture.crop` |
@@ -125,6 +130,14 @@ node bin/trailer.js audio use <sound-id> --project projects/my-game
 Import measures each file and transcribes speech with Whisper. Subfolder names set the role: `sfx`, `vo` for dialogue, `vox` for vocal efforts, and `music`, `show` or `bgm` for music.
 
 ### Music
+
+`score: { engine: orchestra }` is the default for new projects: each build writes music that follows the cut. Shape it with `mood` (`lament`, `dread`, `warm`), `segments[].music` and `segments[].energy`; a different `seed` gives a different tune. The score is also written as `.trailer/audio/score.mid`, to rework in GarageBand or another DAW.
+
+GarageBand's loops and sound effects can be used only inside GarageBand (Apple's licence), so they come in as a bounce: `trailer garageband` writes `.trailer/garageband/guide.wav` (the film's voice, music and effects), `score.mid` and `cues.md` (cuts, titles and lines in seconds and bars). Lay loops in GarageBand against the guide, mute it, export a WAV of the whole film and add it to `trailer.yaml` as `stems: [{ file: assets/garageband/sfx.wav, volume: 1 }]`. A stem plays from the first frame on its own track.
+
+`node bin/trailer.js sfx kit` renders the matching sound effects; use them as `sfx: [{ kit: impact-grand, at: 4b }]`.
+
+To make music elsewhere instead:
 
 ```bash
 node bin/trailer.js music brief --project projects/my-game
@@ -166,22 +179,27 @@ segments:
     title: { text: "No one survives.", style: impact, at: 5, length: 3 }
 ```
 
-Write times in seconds (`2.5` or `"2.5s"`) or in beats (`"8b"`). Beats need `music.bpm`. The full three-minute example is [`templates/starter/trailer.yaml`](templates/starter/trailer.yaml).
+Write times in seconds (`2.5` or `"2.5s"`) or in beats (`"8b"`). Beats need `music.bpm` or `score.bpm`. A full three-minute example is [`templates/starter/trailer.yaml`](templates/starter/trailer.yaml).
 
 | Field | Values |
 |---|---|
+| `length` | The length you want. It is checked, and never re-cuts the film. |
+| `genre`, `look`, `letterbox` | See `trailer genres`. `look` also works on a segment or shot. `letterbox: 2.39` adds cinema bars. |
+| `score` | `{ engine: orchestra, mood, key, bpm, battle, seed }`, or `suno` / `acestep` |
+| `segments[].music`, `energy` | What the orchestra plays: `lament`, `build`, `drive`, `climax`, `breath`, `resolve`; energy 0 to 1 |
+| `shots[].silence` | `true` stops the music for that shot |
 | `segments[].chapter` | YouTube chapter name. `false` keeps the segment in the previous chapter. |
 | `segments[].shots[].source` | `scene`, `file`, `placeholder` or `black` |
 | `segments[].shots[].capture` | `realtime` (default) or `frames`, for scenes |
 | `segments[].lighting`, `shots[].lighting` | Name of a lighting preset. A shot overrides its segment. |
 | `segments[].vo` | Dialogue `text` and its start time, `at`. `voice` and `speed` override the project settings. |
-| `segments[].title.style` | `impact`, `feature`, `cta`, `card`, `slam`, `chapter` or `logo` |
-| `segments[].title` | `text`, `kicker`, `sub`, `place`, `at` and `length`. `echo` draws large outlined text behind a `chapter` title. |
+| `segments[].title.style` | `impact`, `feature`, `cta`, `card`, `slam`, `chapter`, `logo` or `type` (typed out letter by letter) |
+| `segments[].title` | `text`, `kicker`, `sub`, `place`, `at` and `length`. `echo` draws large outlined text behind a `chapter` title, and `font` overrides the film's font. Use `titles: [...]` for several. |
 | `segments[].transition` | `cut` (default), `flash`, `white` or `fade` (from black) |
 | `segments[].out` | `white` or `black`, to fade out at the end of a segment |
-| `segments[].sfx[]` | `{ file, at, volume }` |
+| `segments[].sfx[]` | `{ kit, at, volume }` or `{ file, at, volume, align }`. `align: hit` puts the loudest moment on `at`; kit sounds do this already. |
 | `music` | `{ file, bpm, offset, volume, duck }` |
-| `brand.font`, `brand.display` | Fonts bundled with HyperFrames. `display` is used for `card`, `slam`, `chapter` and `logo` titles. |
+| `brand.font`, `brand.display` | Any font from `trailer fonts`. `display` is for titles, `font` for small text and captions. The fonts cover Latin letters, not Vietnamese. |
 
 ### Lighting presets
 
@@ -214,7 +232,9 @@ The code is plain Node.js ESM with no build step.
 | `bin/` | Command-line entry point |
 | `src/` | Pipeline and local server |
 | `ui/` | Studio interface |
-| `templates/` | Starter project |
+| `fonts/` | Title fonts and their licences |
+| `tools/orchestra.py` | Renders the score and the sound kit |
+| `templates/` | Three-minute example |
 | `test/` | Automated tests |
 | `projects/<name>/.trailer/` | Generated working files, ignored by Git |
 | `projects/<name>/out/` | Finished videos, ignored by Git |
@@ -233,6 +253,8 @@ This repository doesn't have a license file yet. The tools it works with have th
 | HyperFrames | Apache-2.0 | Composition and rendering |
 | Eclipse Animator MCP | MIT | R6 animation, scenes and cameras |
 | robloxstudio MCP | MIT | Viewport capture |
+| VSCO 2 CE, VCSL | CC0 | Recorded instruments for the score and effects |
+| Title fonts in `fonts/` | OFL-1.1 or Apache-2.0, see `fonts/licenses/` | Titles |
 | GSAP | GSAP standard license | Title motion |
 | Whisper | MIT | Transcription and caption timing |
 | Kokoro-82M | Apache-2.0 | Voice-over |
@@ -245,3 +267,58 @@ This repository doesn't have a license file yet. The tools it works with have th
 ## Acknowledgements
 
 The animation method draws on game-dev-studio (MIT). Ideas about editing rhythm and sound came from video-shotcraft (Apache-2.0) and the LottieFiles motion-design skill (MIT).
+
+## Gameplay trailer delivery
+
+```sh
+node bin/trailer.js new projects/gameplay-cut --preset gameplay --title "My Roblox Game"
+node bin/trailer.js assets --project projects/gameplay-cut
+node bin/trailer.js release --project projects/gameplay-cut --max-mb 20
+```
+
+Follow the generated `SHOTLIST.md`: a three-second hook, a readable gameplay
+exchange and a payoff, then the title and CTA. The asset inventory tells you
+which shots or audio cues use each file. The release command refuses missing
+files and placeholders, then verifies the MP4's format, dimensions, frame rate,
+runtime and optional decimal-MB limit before putting it in `out/`.
+
+Use `release --timeline` to render the current edited timeline without
+rebuilding, or `release --capture-scenes` when you want to allow live Studio
+capture. To check an existing MP4 without rendering it, use
+`trailer inspect <file> --max-mb 20`. For original music and stems, see the
+[GarageBand workflow and local MCP setup](docs/garageband-mcp.md).
+
+### Three-minute Roblox RPG cut
+
+```sh
+node bin/trailer.js new projects/my-rpg --preset rpg-3min --title "My RPG"
+node bin/trailer.js animatic --project projects/my-rpg
+node bin/trailer.js assets --project projects/my-rpg
+```
+
+The three-minute preset holds a full gameplay exchange, gives a discovery room
+to register, then pays off the opening choice. The animatic is a silent 720p
+timing preview; it does not use gameplay. It needs FFmpeg and
+`rsvg-convert` (Homebrew: `brew install librsvg`). The preset's `SHOTLIST.md`
+explains what to record. The GarageBand guide includes the seven act cues;
+replace the timing cards with your own footage and approved sound before release.
+
+### Studio bumper
+
+```sh
+node bin/trailer.js bumper --studio-name "Sussy Studio" --project projects/my-rpg
+```
+
+Creates a three-second picture-only 1080p intro and editable HyperFrames source
+inside the project. Add GarageBand foley separately. See [the studio bumper skill](skills/studio-bumper/SKILL.md)
+for placement and sound timing.
+
+### GarageBand-only sound workflow
+
+The opener is silent until you add your own recorded foley. `trailer garageband`
+writes a guide and exact sound cues; `garageband foley` positions a short WAV, and
+`garageband stems` imports aligned WAVs into separately editable HyperFrames
+lanes. Use `trailer review` to generate a local take-comparison board.
+`trailer release --garageband-only --require-stems Bass,Percussion` checks video
+inputs and authored WAVs before building. It checks the files, not how the audio
+was authored; keep a source record for any third-party material.

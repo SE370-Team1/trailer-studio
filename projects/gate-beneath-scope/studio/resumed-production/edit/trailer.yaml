@@ -1,0 +1,593 @@
+{
+  "title": "The Gate Beneath | The Route Was Below",
+  "length": "3:00",
+  "fps": 30,
+  "size": [
+    1920,
+    804
+  ],
+  "captions": false,
+  "segments": [
+    {
+      "id": "picture",
+      "chapter": false,
+      "shots": [
+        {
+          "id": "main-leave",
+          "file": "assets/picture/MAIN-02-WestwardApproach-bbbd616bd082.mp4",
+          "length": 3.166666667,
+          "label": "Walk west · the lamps fall behind",
+          "frame_y": 0.5,
+          "from": 4.033333333
+        },
+        {
+          "id": "main-plant",
+          "file": "assets/picture/MAIN-02-WestwardApproach-bbbd616bd082.mp4",
+          "length": 4.833333333,
+          "label": "Approach the west bank",
+          "frame_y": 0.5,
+          "from": 11.9
+        },
+        {
+          "id": "main-ridge",
+          "file": "assets/picture/MAIN-01-SpawnAndRidge-b66fcf314154.mp4",
+          "length": 1.833333333,
+          "label": "An eyeline over the railing",
+          "frame_y": 0.5,
+          "from": 22.6
+        },
+        {
+          "id": "main-down",
+          "file": "assets/picture/MAIN-02-WestwardApproach-bbbd616bd082.mp4",
+          "length": 2.533333333,
+          "label": "Commit to the downhill path",
+          "frame_y": 0.5,
+          "from": 27.3
+        },
+        {
+          "id": "main-front",
+          "file": "assets/picture/MAIN-03-DescentAndLookBack-d92df6e0aa1b.mp4",
+          "length": 4.966666667,
+          "label": "The figure approaches from the high ground",
+          "frame_y": 0.5,
+          "from": 0.666666667
+        },
+        {
+          "id": "main-ravine",
+          "file": "assets/picture/MAIN-03-DescentAndLookBack-d92df6e0aa1b.mp4",
+          "length": 6.666666667,
+          "label": "The lower route · a jump among the trees",
+          "frame_y": 0.5,
+          "from": 9.1
+        },
+        {
+          "id": "canon-farm",
+          "file": "assets/picture/v1-d534efeb460b.mp4",
+          "length": 5.2,
+          "label": "Earlier · village in daylight",
+          "frame_y": 0.6,
+          "from": 0.5
+        },
+        {
+          "id": "canon-water",
+          "file": "assets/picture/v3-3e25641cddbc.mp4",
+          "length": 5.8,
+          "label": "Departure · water beyond the roofs",
+          "frame_y": 0.6,
+          "from": 0.7
+        },
+        {
+          "id": "canon-airship",
+          "file": "assets/picture/sh1-66902200cbb4.mp4",
+          "length": 6.4,
+          "label": "Crossing · blue rigging and hull",
+          "frame_y": 0.5,
+          "from": 0.4
+        },
+        {
+          "id": "canon-deck",
+          "file": "assets/picture/sh2-f9f492366c45.mp4",
+          "length": 6.9,
+          "label": "Crossing · from the deck, the island moves",
+          "frame_y": 0.45,
+          "from": 0.4
+        },
+        {
+          "id": "canon-dusk",
+          "file": "assets/picture/v5-41b190280571.mp4",
+          "length": 6.4,
+          "label": "At dusk · towers above the treeline",
+          "frame_y": 0.45,
+          "from": 0.466666667
+        },
+        {
+          "id": "main-grove",
+          "file": "assets/picture/MAIN-04-ShorelineRun-3e1e19f42cd7.mp4",
+          "length": 3.2,
+          "label": "Under the amber trees",
+          "frame_y": 0.5,
+          "from": 3.0
+        },
+        {
+          "id": "main-rocks",
+          "file": "assets/picture/MAIN-04-ShorelineRun-3e1e19f42cd7.mp4",
+          "length": 2.1,
+          "label": "Crossing the grey rock",
+          "frame_y": 0.5,
+          "from": 9.633333333
+        },
+        {
+          "id": "canon-count",
+          "file": "assets/picture-reframes/canon-count-1883ba6b66dc.mp4",
+          "length": 3.6,
+          "label": "A lesson hidden in a letter · the Brute’s count",
+          "frame_y": 0.5,
+          "from": 3.666666667
+        },
+        {
+          "id": "canon-brute-tell",
+          "file": "assets/picture/k1-bc0c706a4aaf.mp4",
+          "length": 3.8,
+          "label": "The encounter · a Brute readies its arm",
+          "frame_y": 0.57,
+          "from": 0.7
+        },
+        {
+          "id": "canon-brute-response",
+          "file": "assets/picture/k4-bf81f07e7704.mp4",
+          "length": 5.4,
+          "label": "The answer · the player shifts and takes a swing",
+          "frame_y": 0.6,
+          "from": 0.533333333
+        },
+        {
+          "id": "canon-brute-follow",
+          "file": "assets/picture/k5-caddbdf4b6a6.mp4",
+          "length": 2.733333333,
+          "label": "A lower line · waist-level response",
+          "frame_y": 0.57,
+          "from": 1.0
+        },
+        {
+          "id": "canon-launch",
+          "file": "assets/picture/f1-95d96c94811a.mp4",
+          "length": 2.466666667,
+          "label": "Thrown upward · a real launch",
+          "frame_y": 0.55,
+          "from": 1.633333333
+        },
+        {
+          "id": "canon-raiders",
+          "file": "assets/picture/m2-0421e8eab5fc.mp4",
+          "length": 2.9,
+          "label": "The odds change · Raiders approach in depth",
+          "frame_y": 0.56,
+          "from": 1.333333333
+        },
+        {
+          "id": "canon-counter",
+          "file": "assets/picture/f2-6e86498ba58f.mp4",
+          "length": 1.1,
+          "label": "The player answers with an arc",
+          "frame_y": 0.55,
+          "from": 3.633333333
+        },
+        {
+          "id": "canon-soul",
+          "file": "assets/picture/s7-e08927a8d09b.mp4",
+          "length": 3.666666667,
+          "label": "An answer in the air · the native soul departs",
+          "frame_y": 0.58,
+          "from": 2.0
+        },
+        {
+          "id": "canon-threshold",
+          "file": "assets/picture/g6-fd00178fbc56.mp4",
+          "length": 3.7,
+          "label": "The threshold · the real gate opens beside the player",
+          "frame_y": 0.5,
+          "from": 0.666666667
+        },
+        {
+          "id": "main-gate-run",
+          "file": "assets/picture/MAIN-06-GateApproach-41213f1be315.mp4",
+          "length": 4.6,
+          "label": "Town road · the real gate approach",
+          "frame_y": 0.5,
+          "from": 0.466666667
+        },
+        {
+          "id": "main-gate-destination",
+          "file": "assets/picture/MAIN-06-GateApproach-41213f1be315.mp4",
+          "length": 1.6,
+          "label": "The actual destination · stone underfoot",
+          "frame_y": 0.5,
+          "from": 22.0
+        },
+        {
+          "id": "main-stone-entry",
+          "file": "assets/picture/MAIN-07-GateInterior-b27159f3bb48.mp4",
+          "length": 2.8,
+          "label": "Fresh Graveyard · dark stone and sparks",
+          "frame_y": 0.5,
+          "from": 0.533333333
+        },
+        {
+          "id": "main-enter-graveyard",
+          "file": "assets/picture/MAIN-07-GateInterior-b27159f3bb48.mp4",
+          "length": 2.5,
+          "label": "Enter the graveyard",
+          "frame_y": 0.5,
+          "from": 7.7
+        },
+        {
+          "id": "main-ready",
+          "file": "assets/picture/MAIN-07-GateInterior-b27159f3bb48.mp4",
+          "length": 1.5,
+          "label": "A blade at the ready",
+          "frame_y": 0.5,
+          "from": 17.033333333
+        },
+        {
+          "id": "main-arch-reveal",
+          "file": "assets/picture/MAIN-08-GraveGatePassage-cb9baaae622f.mp4",
+          "length": 4.7,
+          "label": "The cemetery arch comes into view",
+          "frame_y": 0.5,
+          "from": 13.133333333
+        },
+        {
+          "id": "main-up-stairs",
+          "file": "assets/picture/MAIN-08-GraveGatePassage-cb9baaae622f.mp4",
+          "length": 4.533333333,
+          "label": "At the stairs · approach",
+          "frame_y": 0.5,
+          "from": 18.333333333
+        },
+        {
+          "id": "main-stair-to-torch",
+          "file": "assets/picture/MAIN-09-BarrowEntry-4d821a2e5b64.mp4",
+          "length": 2.366666667,
+          "label": "The stairs narrow",
+          "frame_y": 0.5,
+          "from": 0.333333333
+        },
+        {
+          "id": "main-torch-passage",
+          "file": "assets/picture/MAIN-09-BarrowEntry-4d821a2e5b64.mp4",
+          "length": 2.966666667,
+          "label": "Between the lamps",
+          "frame_y": 0.5,
+          "from": 3.066666667
+        },
+        {
+          "id": "main-pass-through",
+          "file": "assets/picture/MAIN-09-BarrowEntry-4d821a2e5b64.mp4",
+          "length": 4.1,
+          "label": "Through the second arch",
+          "frame_y": 0.5,
+          "from": 8.433333333
+        },
+        {
+          "id": "main-draw-ready",
+          "file": "assets/picture/MAIN-09-BarrowEntry-4d821a2e5b64.mp4",
+          "length": 4.933333333,
+          "label": "Movement between the tombs",
+          "frame_y": 0.5,
+          "from": 13.133333333
+        },
+        {
+          "id": "main-barrow",
+          "file": "assets/picture/MAIN-09-BarrowEntry-4d821a2e5b64.mp4",
+          "length": 3.833333333,
+          "label": "The size of the barrow",
+          "frame_y": 0.5,
+          "from": 21.866666667
+        },
+        {
+          "id": "main-hurt-capsule",
+          "file": "assets/picture/MAIN-10-HurtVolumeClean-c0f998cd75b8.mp4",
+          "length": 2.266666667,
+          "label": "The player’s vulnerable space · a measured hurt capsule",
+          "frame_y": 0.5,
+          "from": 0.7
+        },
+        {
+          "id": "main-step-back",
+          "file": "assets/picture/MAIN-07-GateInterior-b27159f3bb48.mp4",
+          "length": 2.333333333,
+          "label": "The blade falls still in the stone court",
+          "frame_y": 0.5,
+          "from": 4.033333333
+        },
+        {
+          "id": "main-lake",
+          "file": "assets/picture/MAIN-04-ShorelineRun-3e1e19f42cd7.mp4",
+          "length": 3.7,
+          "label": "The trees part; lower water is visible",
+          "frame_y": 0.5,
+          "from": 17.833333333
+        },
+        {
+          "id": "main-shore-line",
+          "file": "assets/picture/MAIN-04-ShorelineRun-3e1e19f42cd7.mp4",
+          "length": 2.3,
+          "label": "A pause at the lower water",
+          "frame_y": 0.5,
+          "from": 22.466666667
+        },
+        {
+          "id": "canon-below",
+          "file": "assets/picture/v2-46719fad08c0.mp4",
+          "length": 6.166666667,
+          "label": "The view changes · islands from underneath",
+          "frame_y": 0.5,
+          "from": 0.5
+        },
+        {
+          "id": "main-shore-shoulder",
+          "file": "assets/picture/MAIN-03-DescentAndLookBack-d92df6e0aa1b.mp4",
+          "length": 1.133333333,
+          "label": "The shore · a shoulder in the foreground",
+          "frame_y": 0.5,
+          "from": 18.033333333
+        },
+        {
+          "id": "main-bank",
+          "file": "assets/picture/MAIN-05-RoadToLakeWatch-50e9e1d9a9ff.mp4",
+          "length": 1.6,
+          "label": "Across from the citadel · the last lip of land",
+          "frame_y": 0.5,
+          "from": 0.533333333
+        },
+        {
+          "id": "main-court",
+          "file": "assets/picture/MAIN-11-GraveyardEncounter-98edc816ec4d.mp4",
+          "length": 1.9,
+          "label": "Return to the court · an opponent is within reach",
+          "frame_y": 0.5,
+          "from": 0.333333333
+        },
+        {
+          "id": "main-approach-opponent",
+          "file": "assets/picture/MAIN-11-GraveyardEncounter-98edc816ec4d.mp4",
+          "length": 3.033333333,
+          "label": "Closing distance",
+          "frame_y": 0.5,
+          "from": 2.333333333
+        },
+        {
+          "id": "main-exchange",
+          "file": "assets/picture/MAIN-11-GraveyardEncounter-98edc816ec4d.mp4",
+          "length": 4.3,
+          "label": "The exchange · both actors in motion",
+          "frame_y": 0.5,
+          "from": 8.833333333
+        },
+        {
+          "id": "main-recovery",
+          "file": "assets/picture/MAIN-11-GraveyardEncounter-98edc816ec4d.mp4",
+          "length": 3.5,
+          "label": "The result stays in frame",
+          "frame_y": 0.5,
+          "from": 14.533333333
+        },
+        {
+          "id": "main-last-exchange",
+          "file": "assets/picture/MAIN-12-RaiderExchange-95ec16b0d562.mp4",
+          "length": 8.133333333,
+          "label": "The Raider · stand your ground",
+          "frame_y": 0.5,
+          "from": 10.4
+        },
+        {
+          "id": "main-citadel-release",
+          "file": "assets/picture/MAIN-13-CitadelRelease-7d3f7a540ebd.mp4",
+          "length": 3.833333333,
+          "label": "Release · the distant citadel over rooftops and water",
+          "frame_y": 0.5,
+          "from": 3.2
+        },
+        {
+          "id": "canon-night-title",
+          "file": "assets/picture/v6-8a0bec70708e.mp4",
+          "length": 6.0,
+          "label": "The Gate Beneath · title over the dark citadel",
+          "frame_y": 0.48,
+          "from": 0.666666667
+        }
+      ]
+    }
+  ],
+  "stems": [
+    {
+      "name": "Steinway",
+      "file": "assets/sound/opening-01-1bf2b3b70307.wav",
+      "at": 0,
+      "offset": 0,
+      "duration": 47.551474,
+      "volume": 0.645654229,
+      "role": "music"
+    },
+    {
+      "name": "Flute",
+      "file": "assets/sound/opening-02-d130d6d7f4aa.wav",
+      "at": 0,
+      "offset": 0,
+      "duration": 47.551474,
+      "volume": 0.512861384,
+      "role": "music"
+    },
+    {
+      "name": "Cajon",
+      "file": "assets/sound/opening-03-4f67aae4503a.wav",
+      "at": 0,
+      "offset": 0,
+      "duration": 47.551474,
+      "volume": 0.2089296131,
+      "role": "music"
+    },
+    {
+      "name": "Native piano phrases",
+      "file": "assets/sound-regions/piano-phrase-01-ca9ece138c65.wav",
+      "at": 61.1,
+      "offset": 0,
+      "duration": 4.1,
+      "volume": 0.4120975191,
+      "role": "music"
+    },
+    {
+      "name": "Native piano phrases",
+      "file": "assets/sound-regions/piano-phrase-02-5aa4f652d985.wav",
+      "at": 85.5,
+      "offset": 0,
+      "duration": 4.5,
+      "volume": 0.4120975191,
+      "role": "music"
+    },
+    {
+      "name": "Native piano phrases",
+      "file": "assets/sound-regions/piano-phrase-03-2b849098b506.wav",
+      "at": 115.2,
+      "offset": 0,
+      "duration": 3.8,
+      "volume": 0.4120975191,
+      "role": "music"
+    },
+    {
+      "name": "Native piano phrases",
+      "file": "assets/sound-regions/piano-phrase-04-9b18f1fc3660.wav",
+      "at": 128.4,
+      "offset": 0,
+      "duration": 6.2,
+      "volume": 0.4120975191,
+      "role": "music"
+    },
+    {
+      "name": "Native piano phrases",
+      "file": "assets/sound-regions/piano-phrase-05-16c9e397edab.wav",
+      "at": 144.6,
+      "offset": 0,
+      "duration": 5.8,
+      "volume": 0.4120975191,
+      "role": "music"
+    },
+    {
+      "name": "Native piano phrases",
+      "file": "assets/sound-regions/piano-phrase-06-46a69c24aff4.wav",
+      "at": 173.25,
+      "offset": 0,
+      "duration": 6.5,
+      "volume": 0.4120975191,
+      "role": "music"
+    },
+    {
+      "name": "Native bowed strings",
+      "file": "assets/sound-regions/bowed-phrase-01-8663f1a7061d.wav",
+      "at": 49.2,
+      "offset": 0,
+      "duration": 6,
+      "volume": 0.2754228703,
+      "role": "music"
+    },
+    {
+      "name": "Native bowed strings",
+      "file": "assets/sound-regions/bowed-phrase-02-2d04ab0b02de.wav",
+      "at": 73.8,
+      "offset": 0,
+      "duration": 4.3,
+      "volume": 0.2754228703,
+      "role": "music"
+    },
+    {
+      "name": "Native bowed strings",
+      "file": "assets/sound-regions/bowed-phrase-03-c1beb92f34b7.wav",
+      "at": 100.2,
+      "offset": 0,
+      "duration": 6,
+      "volume": 0.2754228703,
+      "role": "music"
+    },
+    {
+      "name": "Native bowed strings",
+      "file": "assets/sound-regions/bowed-phrase-04-532067883dde.wav",
+      "at": 135.3,
+      "offset": 0,
+      "duration": 6.5,
+      "volume": 0.2754228703,
+      "role": "music"
+    },
+    {
+      "name": "Native bowed strings",
+      "file": "assets/sound-regions/bowed-phrase-05-e85cd214fd35.wav",
+      "at": 157.4,
+      "offset": 0,
+      "duration": 8.8,
+      "volume": 0.2754228703,
+      "role": "music"
+    },
+    {
+      "name": "Exterior · field air",
+      "file": "assets/sound-regions/opening-approach-air-b882116c5989.wav",
+      "at": 0,
+      "offset": 0,
+      "duration": 24.0,
+      "volume": 0.2754228703,
+      "role": "ambience"
+    },
+    {
+      "name": "Exterior · near foliage",
+      "file": "assets/sound-regions/foreground-ravine-leaves-26a4c692d4e9.wav",
+      "at": 17.933333,
+      "offset": 0,
+      "duration": 5.866667,
+      "volume": 0.3467368505,
+      "role": "ambience"
+    },
+    {
+      "name": "Exterior · field air",
+      "file": "assets/sound-regions/village-wind-continuity-abaeaff5f11d.wav",
+      "at": 24.0,
+      "offset": 0,
+      "duration": 11.0,
+      "volume": 0.5370317964,
+      "role": "ambience"
+    },
+    {
+      "name": "Exterior · field air",
+      "file": "assets/sound-regions/crossing-high-air-3a5d74761c51.wav",
+      "at": 35.0,
+      "offset": 0,
+      "duration": 13.3,
+      "volume": 0.2454708916,
+      "role": "ambience"
+    },
+    {
+      "name": "Exterior · field air",
+      "file": "assets/sound-regions/forest-on-arrival-73f86f9f2297.wav",
+      "at": 48.3,
+      "offset": 0,
+      "duration": 11.7,
+      "volume": 0.3467368505,
+      "role": "ambience"
+    },
+    {
+      "name": "Exterior · field air",
+      "file": "assets/sound-regions/shoreline-into-world-reveal-4b24c1ca2f11.wav",
+      "at": 134.4,
+      "offset": 0,
+      "duration": 12.166667,
+      "volume": 0.7328245331,
+      "role": "ambience"
+    },
+    {
+      "name": "Exterior · field air",
+      "file": "assets/sound-regions/distant-title-air-b44363536b28.wav",
+      "at": 174.0,
+      "offset": 0,
+      "duration": 6.0,
+      "volume": 0.1737800829,
+      "role": "ambience"
+    }
+  ]
+}

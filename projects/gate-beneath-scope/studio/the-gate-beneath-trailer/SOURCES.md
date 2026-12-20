@@ -1,0 +1,3 @@
+# Picture and sound sources
+Fresh local Windfall opening, playtest of live 254c552d1 visual capture copy v4 only. Soul Sword Claymore light swing and an actual incoming hit rendered with the MMA response. No outgoing hit is claimed. The archived middle/end are genuine in-engine shots from earlier live builds, including four previously unused angles. Ultimate R6 is in the local animation set, but not verified on-screen in this cut.
+Two original GarageBand stems start at 00:03, each 177s. Field wind and blade air are verified CC0 recordings; no invented contact. Original picture cut, game branch, and GarageBand sessions remain untouched. No publication.

@@ -12,18 +12,35 @@ const exists = f => access(f).then(() => true, () => false)
 const encode = ['-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-g', '30', '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
 const fit = p => `scale=${p.width}:${p.height}:force_original_aspect_ratio=decrease,pad=${p.width}:${p.height}:(ow-iw)/2:(oh-ih)/2,setsar=1`
 
+// Footage keeps this much extra at both ends, so a cut can be slid or lengthened on the timeline.
+// Explicit scope reframing keeps the original footage file instead of baking a crop into it.
+export const fileFrameFilter = (p, shot) => {
+  if (shot.frameY == null) return fit(p)
+  if (!Number.isFinite(shot.frameY) || shot.frameY < 0 || shot.frameY > 1) throw new Error('frame_y must be between 0 and 1')
+  return `scale=${p.width}:${p.height}:force_original_aspect_ratio=increase:force_divisible_by=2,crop=${p.width}:${p.height}:(iw-ow)/2:(ih-oh)*${shot.frameY},setsar=1`
+}
+
+export const HANDLE = 2
+
 async function shotKey(p, shot) {
   const parts = [shot.source, shot.scene, shot.file, shot.from, shot.rate, shot.length, shot.capture, shot.color, p.fps, p.width, p.height]
   if (shot.source === 'scene') parts.push(p.capture.crop, p.capture.motion_blur, p.capture.screen)
   if (shot.source === 'scene' && shot.lighting) parts.push(shot.lighting)
   if (shot.source === 'file') {
     const s = await stat(path.resolve(p.dir, shot.file)).catch(() => null)
-    parts.push(s?.size, s?.mtimeMs)
+    parts.push(s?.size, s?.mtimeMs, 'handles', HANDLE)
+    if (shot.frameY != null) parts.push('frameY', shot.frameY)
   }
   return createHash('sha1').update(JSON.stringify(parts)).digest('hex').slice(0, 16)
 }
 
 export const shotFile = (p, shot) => path.join(paths(p).shots, `${shot.id}.mp4`)
+
+// Where the shot starts inside its file, and its speed (footage only; everything else is cut to length).
+export async function shotMedia(p, shot) {
+  const m = await readFile(shotFile(p, shot).replace(/\.mp4$/, '.json'), 'utf8').then(JSON.parse, () => ({}))
+  return { in: m.in ?? 0, rate: m.rate ?? 1 }
+}
 
 export async function shotState(p) {
   const out = {}
@@ -51,12 +68,13 @@ export async function captureAll(p, { only, force = false, log = () => {}, progr
     }
     log(`shot ${shot.id} (${i + 1}/${shots.length}): ${shot.source}${shot.source === 'scene' ? ' / ' + shot.capture : ''}, ${shot.length}s`)
     progress({ step: 'capture', shot: shot.id, index: i, total: shots.length })
+    let extra = {}
     if (shot.source === 'placeholder') await placeholder(p, shot, file, log)
     else if (shot.source === 'black') await solid(p, shot, file, log, 'black')
-    else if (shot.source === 'file') await fromFile(p, shot, file, log)
+    else if (shot.source === 'file') extra = await fromFile(p, shot, file, log)
     else if (shot.capture === 'frames') await framesCapture(p, shot, file, log, progress)
     else await realtimeCapture(p, shot, file, log)
-    await writeFile(meta, JSON.stringify({ key, at: new Date().toISOString() }))
+    await writeFile(meta, JSON.stringify({ key, at: new Date().toISOString(), ...extra }))
   }
 }
 
@@ -87,8 +105,16 @@ function hslHex(hsl) {
 async function fromFile(p, shot, file, log) {
   const src = path.resolve(p.dir, shot.file)
   if (!(await exists(src))) throw new Error(`shot ${shot.id}: file not found: ${src}`)
-  const speed = shot.rate !== 1 ? `setpts=PTS/${shot.rate},` : ''
-  await run('ffmpeg', ['-y', '-v', 'error', '-ss', String(shot.from), '-i', src, '-vf', `${speed}${fit(p)},fps=${p.fps}`, ...encode, '-t', String(shot.length), file], { log })
+  // Kept at the footage's own speed and frame rate (up to 60): the timeline sets the speed, so slow motion stays smooth and editable.
+  const { out } = await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=avg_frame_rate:format=duration', '-of', 'json', src], { quiet: true })
+  const info = JSON.parse(out)
+  const [a, b] = (info.streams?.[0]?.avg_frame_rate ?? '30/1').split('/').map(Number)
+  const fps = Math.min(60, Math.max(p.fps, Math.round((a / (b || 1)) || p.fps)))
+  const inAt = Math.min(HANDLE, shot.from)
+  const start = shot.from - inAt
+  const length = Math.min(shot.from + shot.length * shot.rate + HANDLE, Number(info.format?.duration) || Infinity) - start
+  await run('ffmpeg', ['-y', '-v', 'error', '-ss', String(start), '-i', src, '-vf', `${fileFrameFilter(p, shot)},fps=${fps}`, ...encode, '-t', length.toFixed(3), file], { log })
+  return { in: +inAt.toFixed(3), rate: shot.rate }
 }
 
 // Per-shot lighting: copy ServerStorage.TrailerLighting.<name> onto Lighting before the scene plays.

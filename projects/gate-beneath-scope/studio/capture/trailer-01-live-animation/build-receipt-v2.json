@@ -1,0 +1,19 @@
+{
+  "base_commit": "254c552d1",
+  "base_sha256": "98f3c1b308183d810e9bf65ac15e0d2d242aa9966a5f61cad6f7dc23d20f8263",
+  "capture_sha256": "9323a6444e46cf65ce6404086392f11b5bf895595ee2624ad0d255bfd21e678f",
+  "only_changed_chunk": {
+    "type": "PROP",
+    "class": "ModuleScript",
+    "property": "Source",
+    "index": 189
+  },
+  "checked_unchanged_chunks": 366,
+  "optional_billboard_attribute": "Trailer01HideBillboards",
+  "module_original_sha256": "a2adacdd63302038f914f3962690840c6f1625b64571918301d028ae4fcfc21c",
+  "module_capture_sha256": "f3df5cf2fbd429a3e7d4a54d0bacfd34110376f2bc6cbe840147593c53e14790",
+  "patched_module_bytes": 188782,
+  "inputs": "14 selected sequences, locally sampled from three supplied R6 packs",
+  "scope": "local Studio placeId=0, local R6 player, listed moves only",
+  "verification": "binary/source validation only; real in-Studio footage not tested by builder"
+}

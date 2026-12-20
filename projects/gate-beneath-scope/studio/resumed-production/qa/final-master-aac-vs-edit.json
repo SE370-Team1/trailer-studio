@@ -1,0 +1,54 @@
+{
+  "mono_compare_hz": 8000,
+  "compared_windows": [
+    {
+      "s": [
+        0,
+        25
+      ],
+      "wave_corr": 1.0,
+      "same_band_gain_db": -0.0
+    },
+    {
+      "s": [
+        25,
+        60
+      ],
+      "wave_corr": 1.0,
+      "same_band_gain_db": -0.0
+    },
+    {
+      "s": [
+        60,
+        93
+      ],
+      "wave_corr": 1.0,
+      "same_band_gain_db": -0.0
+    },
+    {
+      "s": [
+        93,
+        127
+      ],
+      "wave_corr": 1.0,
+      "same_band_gain_db": -0.0
+    },
+    {
+      "s": [
+        128,
+        155
+      ],
+      "wave_corr": 1.0,
+      "same_band_gain_db": -0.01
+    },
+    {
+      "s": [
+        156,
+        180
+      ],
+      "wave_corr": 1.0,
+      "same_band_gain_db": -0.01
+    }
+  ],
+  "notes": "AAC resampling/encoding is expected not to null; comparison uses original clock, no alignment adjustment."
+}

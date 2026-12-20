@@ -1,0 +1,137 @@
+{
+  "filename": "verified-picture-180.mp4",
+  "sha256": "54a1479df45c3372e6b8bbca017dc81c0052ca24efd7ccaad6ff3f2ca61bae57",
+  "wanted_seconds": "180",
+  "picture_frames": 4684,
+  "size": [
+    1920,
+    804
+  ],
+  "timestamps_offgrid_total": 0,
+  "first_offgrid": [],
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "rate": "48000",
+    "start": "0.000000",
+    "duration": "180.000000",
+    "levels": {
+      "input_i": "-17.60",
+      "input_tp": "-2.30",
+      "input_lra": "17.30"
+    }
+  },
+  "technical_checks": {
+    "1920x804 square pixels": true,
+    "30fps": true,
+    "frame count": false,
+    "contiguous presentation times starting zero": true,
+    "exact picture duration": false,
+    "container duration within one frame": true,
+    "compatible h264 yuv420p": true,
+    "AAC stereo and covers picture": true,
+    "audible finite programme": true,
+    "true peak below digital full scale": true,
+    "full picture decodes": true
+  },
+  "technical_pass": false,
+  "needs_visual_review_for_black_or_freeze": [
+    "lavfi.freezedetect.freeze_start: 5.366667",
+    "lavfi.freezedetect.freeze_duration: 2.633333",
+    "lavfi.freezedetect.freeze_end: 8",
+    "lavfi.freezedetect.freeze_start: 38.133333",
+    "lavfi.freezedetect.freeze_duration: 1.6",
+    "lavfi.freezedetect.freeze_end: 39.733333",
+    "lavfi.freezedetect.freeze_start: 105.933333",
+    "lavfi.freezedetect.freeze_duration: 2.266667",
+    "lavfi.freezedetect.freeze_end: 108.2"
+  ],
+  "needs_audio_review_for_silence": [
+    [
+      "start",
+      "59.628187"
+    ],
+    [
+      "end",
+      "61.74675"
+    ],
+    [
+      "start",
+      "63.953229"
+    ],
+    [
+      "end",
+      "74.376271"
+    ],
+    [
+      "start",
+      "76.510771"
+    ],
+    [
+      "end",
+      "86.073396"
+    ],
+    [
+      "start",
+      "88.322458"
+    ],
+    [
+      "end",
+      "100.767229"
+    ],
+    [
+      "start",
+      "104.141729"
+    ],
+    [
+      "end",
+      "115.288146"
+    ],
+    [
+      "start",
+      "117.32"
+    ],
+    [
+      "end",
+      "128.864833"
+    ],
+    [
+      "start",
+      "148.85625"
+    ],
+    [
+      "end",
+      "158.218729"
+    ],
+    [
+      "start",
+      "164.018667"
+    ],
+    [
+      "end",
+      "173.756229"
+    ]
+  ],
+  "advisories": [],
+  "contact_sheet_timecodes_seconds": [
+    0.433,
+    1.1,
+    3.4,
+    6.3,
+    10.8,
+    16.0,
+    22.9,
+    36.0,
+    70.0,
+    95.0,
+    117.0,
+    129.933,
+    130.533,
+    130.667,
+    131.167,
+    131.233,
+    131.533,
+    147.0
+  ],
+  "editorial_status": "NOT AUTOMATED: human/model picture inspection and source/rights reconciliation still required."
+}

@@ -1,0 +1,3 @@
+file 'assets/shots/v4-windfall-approach.mp4'
+file 'assets/shots/v4-soul-sword-swing.mp4'
+file 'assets/shots/v4-mma-hit-and-recovery.mp4'

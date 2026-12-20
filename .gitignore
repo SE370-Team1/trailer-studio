@@ -6,4 +6,31 @@ studio.config.json
 # animation packs read from .rbxm files are usually paid assets: keep them local
 refs/
 .cache/
+__pycache__/
 .DS_Store
+
+# Media, renders and Studio places stay on the machine that made them: they are large
+# (GitHub refuses files over 100 MB) and the .rbxl/.rbxm files can hold the paid anim packs.
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxl.lock
+*.rbxlx.lock
+*.band/
+*.blend
+*.mbtree
+*.log
+*.bak
+projects/**/*.mp4
+projects/**/*.mov
+projects/**/*.wav
+projects/**/*.mp3
+projects/**/*.m4a
+projects/**/*.ogg
+projects/**/*.png
+projects/**/*.jpg
+projects/**/*.glb
+projects/**/.hyperframes/
+music/*.wav
+music/*.mp3
+/REFERENCE

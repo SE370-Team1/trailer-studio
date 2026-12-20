@@ -1,0 +1,197 @@
+{
+  "frames_by_acquisition": {
+    "unmodified-canonical-local": 3233,
+    "unmodified-canonical-local (older build)": 2167
+  },
+  "fresh_studio_viewports": {
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-02-WestwardApproach.mp4": {
+      "matches_raw": true,
+      "capture_sha": "5ecf738d33fef5c8f023c693ac4863a636c00538eb2a76b43085f853855ba62c",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000011"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-01-SpawnAndRidge.mp4": {
+      "matches_raw": true,
+      "capture_sha": "e196937a65c32137d43f5aa13eedaa98ffe694d75326be4e8c54cb80a8826caf",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000010"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-03-DescentAndLookBack.mp4": {
+      "matches_raw": true,
+      "capture_sha": "1b800bf2cf73c504dca88bd919c4b251e43c58298a4fde487e17b73df8cb843d",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000012"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-04-ShorelineRun.mp4": {
+      "matches_raw": true,
+      "capture_sha": "d9d76ad6331d640cab59081a67f7b30bf40c0d27576ffb42c87a3298b062790f",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000013"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-06-GateApproach.mp4": {
+      "matches_raw": true,
+      "capture_sha": "87d3633c05c961a5748cd69ff99300ea37caba774924a3690c4bfc11e793a3d4",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000015"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-07-GateInterior.mp4": {
+      "matches_raw": true,
+      "capture_sha": "42d98f0648660ac692e14e9650378f6bbf9f9144caae9d012213a5d2a42907bc",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000016"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-08-GraveGatePassage.mp4": {
+      "matches_raw": true,
+      "capture_sha": "3a37c7a2eec5f17aa1beec1904ec549eb646dcf2ea0ea6b0a86376abdecfd17f",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000017"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-09-BarrowEntry.mp4": {
+      "matches_raw": true,
+      "capture_sha": "d915b08b63e53bac99067d47e1344a9ca5e8b5629b740e1e8fcbb2523fe3e3e8",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000019"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-10-HurtVolumeClean.mp4": {
+      "matches_raw": true,
+      "capture_sha": "0fdfaf2b88e93ef82ce5869894e31c89d4a0d3e8c7b9767c9051249bf3153570",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000020"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-05-RoadToLakeWatch.mp4": {
+      "matches_raw": true,
+      "capture_sha": "12873ff3f8881ad9aa15354cb3cf50632a404b547a7762975685eb23f05de32f",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000014"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-11-GraveyardEncounter.mp4": {
+      "matches_raw": true,
+      "capture_sha": "2085813d45b1e79ec4c13899b3d7eadd2156b3e99608f00d2848785b3c4213d5",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000021"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-12-RaiderExchange.mp4": {
+      "matches_raw": true,
+      "capture_sha": "3f1214063e68bdeaf533ed4870d00c03ebab5bbc6dc08267bd20c0a3a51fad8d",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000031"
+    },
+    "gate-beneath-scope/studio/resumed-production/main-capture/MAIN-13-CitadelRelease.mp4": {
+      "matches_raw": true,
+      "capture_sha": "ede0b947ed66327b33ce490226cc366ec3725d6c59bb02f043cc16609dd9c370",
+      "runtime_main_repo": "SE370-Team1/game/game.project.json",
+      "place_id": 0,
+      "revision": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+      "device_recording_id": "wob-79286000032"
+    }
+  },
+  "chronology_supplement": {
+    "the-gate-beneath-story/footage/v1.mp4": {
+      "archive_sha": "19e6a1cefd86fd27ad51d7b22875b59da74f8d565619daf1bd6be34fc0ceb402",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/v3.mp4": {
+      "archive_sha": "5eb7f57cfbb397d29ca18cd594cbba4957e82d4f90eef48deb5e9d38d417ed56",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/sh1.mp4": {
+      "archive_sha": "894e62799059e83b761174bc1701db5f0a6cd1b7717da97f0f53d31de6e295a5",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/sh2.mp4": {
+      "archive_sha": "e8b805b50942690ecf73d452c084416495cc1d83e140bbb5b8df49a05ee955ca",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/v5.mp4": {
+      "archive_sha": "b9bf8510cf5dd986483b7cadd27e43de8bcfc4c40a5f9b8c9bed0a71965999d9",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/p2.mp4": {
+      "archive_sha": "c39d4ef2a860f27592507e0db1d71451044d595fd9b0f04d52c0d7981fd5c14f",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/k1.mp4": {
+      "archive_sha": "c03f87c6f5d30429496103b3f8d385b17c01ad65cba0bc55ed361c63cb5797dc",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/k4.mp4": {
+      "archive_sha": "5c2d34acbae82161fb8d740a3edb6d8646b813d6ca3194d10c390b7a3e19bb66",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/k5.mp4": {
+      "archive_sha": "49f7c14e35b6983056db7e269ef462ae8d5122fd504e8a09fa87af613bd3adf7",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/f1.mp4": {
+      "archive_sha": "e53efab03fb58754e6efd1e9d75f1585c1af41add1070b01481a7fb30d47ea1a",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/m2.mp4": {
+      "archive_sha": "8e6623e8cccbd9fd05ad7a1be7d493f9f6dc97490883ec07153cefe6002f1960",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/f2.mp4": {
+      "archive_sha": "c79db5eaba92568ea1be1d0e684ad1ae62ec9edaf8313fcfb857b189223ad386",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/s7.mp4": {
+      "archive_sha": "66bcf5b5ee360ea5effb5cfa48427e2fb4aa63f02369a55a974f001deb6caf01",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/g6.mp4": {
+      "archive_sha": "058a60f1373e32fc6acbb533ca658626df0ed0e65bfcad766872e42c18df9bc4",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/v2.mp4": {
+      "archive_sha": "79ebac47c1f0e60f1235d94f009839970a8476f22b162842d9cba38133a90054",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    },
+    "the-gate-beneath-story/footage/v6.mp4": {
+      "archive_sha": "574e7fe94caf973581d431d025c67430619103bc280b89fcd766ed936d01c4d0",
+      "receipt": "Dec 16 15:10\u201315:45 Studio build/trailer-151042.rbxl, project:game; original shot batch the-gate-beneath-story/trailer.yaml identifies canonical game.project.json and git f432abc0e. Local capture, PlaceId=0; no published session is claimed.",
+      "mode": "unmodified-canonical-local (older build)"
+    }
+  },
+  "all_fresh_files_match": true,
+  "picture_holes": [],
+  "frames": 5400
+}

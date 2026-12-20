@@ -1,0 +1,34 @@
+{
+  "base_sha256": "266eede912a352c9875fa589dbf055cbe440c98def2651519d470105eaec6969",
+  "output_sha256": "96e9153cee112dbd581be54473dff1f44cd9853065dfd26bb21bd68949e2db29",
+  "base_game_commit": "254c552d1",
+  "appearance_source_sha256": {
+    "src/shared/Config/Blocky.luau": "d067f524d5c820218ff1aaa997ba62acbb2151f31726495c28dae8ceb757f3d3",
+    "src/shared/Modules/Blocky/init.luau": "e37660919d078f31400e244c5bf9514a56d4b00bcc14991bf35bdaa94710ca5a",
+    "src/features/Starter/Server/System.luau": "65ab5e358fe8ecd3ab19b89c888bf631ed7f44137f9625fd02c4236c5312c8d3",
+    "src/features/Pose/Client/Copy.luau": "486badc82025cdda5d8b374b785b3044550fbfd1ef78c7c3b0c1819275b15938"
+  },
+  "mechanical_template_sha256": "8d04fa1f56970fa725bbbacdc5e15ab1881cf8a99f6e944c1340715709ad9b46",
+  "scene": "The Route Was Below - R6 Rehearsal",
+  "scenes_preserved": [
+    "The Route Was Below"
+  ],
+  "fixture": "source-derived neutral R6 reconstruction, no captured outfit",
+  "neutral_slate_proxy": true,
+  "studio_played": false,
+  "paused_review": [
+    5.8,
+    10.2,
+    13.5,
+    19.2
+  ],
+  "scene_seconds": 24,
+  "shot_starts": [
+    0,
+    4,
+    8,
+    12,
+    17
+  ],
+  "body_frames": 721
+}

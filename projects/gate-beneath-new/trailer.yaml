@@ -1,0 +1,142 @@
+# THE GATE BENEATH - new 3:00 trailer (2026-12-18).
+# Brief: no old cutscenes or footage (everything filmed fresh in the live build), no armor on anyone,
+# only finished models on screen (unfinished monsters, NPCs and props stay out of frame).
+# Story and words: the team docs (docs/features/story: the Opening, Grandpa, the S gate).
+# Music: assets/score.wav = music/the-gate-beneath.py, the game's own theme on the CC0 orchestra
+# with the game's combat and airship sounds as accents. 80 bpm, 4/4: 1b = 0.75 s, one bar = 4b = 3 s.
+# Every segment below starts on a section of the score; keep segment lengths when swapping shots.
+title: THE GATE BENEATH
+length: 3:00
+fps: 30
+size: [1920, 1080]
+captions: false
+
+music:
+  file: assets/score.wav
+  volume: 1
+  bpm: 80
+  offset: 0
+
+brand:
+  font: Montserrat
+  display: EB Garamond
+  display_file: assets/fonts/Merriweather-Regular.ttf   # the game's own title font
+  display_scale: 0.62
+  sub_scale: 1.5
+  color: "#ff8fb0"
+
+segments:
+  - id: studio
+    chapter: false
+    shots:
+      - { id: studio_bumper, file: assets/branding/sussy-studio-opener.mp4, length: 4b, label: "Sussy Studio bumper (picture only)" }
+
+  - id: gate
+    chapter: "The first gate"
+    cue: "Score bars 1-5: low horn names the gate (D-A-Bb). Hit at 0:18."
+    shots:
+      - { id: gate_1, source: placeholder, length: 8b, label: "Slow push-in on a closed gate in the dark, no one in frame" }
+      - { id: gate_2, source: placeholder, length: 4b, label: "Gate surface cracks / light leaks" }
+      - { id: gate_3, source: placeholder, length: 8b, label: "The gate tears open toward camera (lands the 0:18 hit on the cut after)" }
+    title: { text: "THE FIRST GATE WAS TORN OPEN", style: card, at: 1.5, length: 3.5, place: top }
+
+  - id: grandpa
+    chapter: "Grandpa"
+    cue: "Bars 6-13: Grandpa's theme on solo cello, harp. No drums."
+    transition: fade
+    shots:
+      - { id: grandpa_1, source: placeholder, length: 8b, label: "Citadel at dusk, wide, empty sky to hold a title" }
+      - { id: grandpa_2, source: placeholder, length: 8b, label: "Grandpa notebook on a table / the hero reading it" }
+      - { id: grandpa_3, source: placeholder, length: 8b, label: "Hero (no armor) at base camp, the former students around him" }
+      - { id: grandpa_4, source: placeholder, length: 8b, label: "Hero alone facing a gate, back to camera" }
+    titles:
+      - { text: "IT DRAINED THE FIGHTING ARTS OUT OF EVERYONE", style: card, at: 1, length: 3.5, place: top }
+      - { text: "GRANDPA PUSHED HIS POWER TO YOU", style: card, at: 13, length: 3.5, place: top }
+
+  - id: steal
+    chapter: "Steal their moves"
+    cue: "Bars 14-21: strings start to cut; game blade sounds land on beat 4 of every second bar."
+    transition: flash
+    shots:
+      - { id: steal_1, source: placeholder, length: 4b, label: "Finished monster winds up its signature attack (clear telegraph)" }
+      - { id: steal_2, source: placeholder, length: 4b, label: "Hero dodges, counters" }
+      - { id: steal_3, source: placeholder, length: 4b, label: "Soul rip: the move leaves the monster" }
+      - { id: steal_4, source: placeholder, length: 4b, label: "Hero performs the stolen move on another monster" }
+      - { id: steal_5, source: placeholder, length: 4b, label: "Second finished monster, different move" }
+      - { id: steal_6, source: placeholder, length: 4b, label: "Steal again, close-up on the hero" }
+      - { id: steal_7, source: placeholder, length: 4b, label: "Hero chains two stolen moves" }
+      - { id: steal_8, source: placeholder, length: 4b, label: "Launch / ground slam, ends on impact" }
+    titles:
+      - { text: "TAKE THEIR MOVES", style: feature, at: 2, length: 2.5, place: top }
+      - { text: "KEEP THEM", style: feature, at: 14, length: 2, place: top }
+
+  - id: sky
+    chapter: "Follow his trail"
+    cue: "Bars 22-29: airship lifts (game ShipTakeoff at 1:06), the key opens into F major."
+    shots:
+      - { id: sky_1, source: placeholder, length: 8b, label: "Airship takes off from the island" }
+      - { id: sky_2, source: placeholder, length: 8b, label: "Airship over the clouds, wide" }
+      - { id: sky_3, source: placeholder, length: 8b, label: "Windfall seen from below" }
+      - { id: sky_4, source: placeholder, length: 8b, label: "Hero lands on a new island (game MoveLandHeavy at 1:29.6)" }
+    titles:
+      - { text: "FOLLOW HIS TRAIL", style: feature, at: 2, length: 3 }
+      - { text: "WINDFALL", style: card, at: 13, length: 3.5, place: top, sub: "Seen from below" }
+
+  - id: gates
+    chapter: "Gates everywhere"
+    cue: "Bars 30-37: dread; ground breaks at 1:36 (fissure), 1:42 (shockwave), 1:48 (slam)."
+    transition: flash
+    shots:
+      - { id: gates_1, source: placeholder, length: 8b, label: "Several gates open across a landscape" }
+      - { id: gates_2, source: placeholder, length: 8b, label: "Fissure attack cracks the ground (hit at the start of this shot)" }
+      - { id: gates_3, source: placeholder, length: 8b, label: "Shockwave hits the hero, he skids back" }
+      - { id: gates_4, source: placeholder, length: 8b, label: "Big finished monster slams; hold on the dust" }
+    title: { text: "GATES ARE EVERYWHERE", style: feature, at: 2, length: 3, place: top }
+
+  - id: breath
+    chapter: false
+    shots:
+      - { id: breath_1, source: black, length: 4b }
+
+  - id: climax
+    chapter: "Tear the arts back"
+    cue: "Bars 39-49: full orchestra, booms at 1:57, 2:09, 2:21; stolen hits on beat 3."
+    out: white
+    shots:
+      - { id: climax_1, source: placeholder, length: 4b, label: "The S gate, huge, the hero tiny in front" }
+      - { id: climax_2, source: placeholder, length: 4b, label: "Hero charges in" }
+      - { id: climax_3, source: placeholder, length: 2b, label: "Stolen move 1" }
+      - { id: climax_4, source: placeholder, length: 2b, label: "Stolen move 2" }
+      - { id: climax_5, source: placeholder, length: 2b, label: "Monster reacts" }
+      - { id: climax_6, source: placeholder, length: 2b, label: "Stolen move 3" }
+      - { id: climax_7, source: placeholder, length: 4b, label: "Soul rip in slow motion" }
+      - { id: climax_8, source: placeholder, length: 4b, label: "Hero mid-air, lit by the gate" }
+      - { id: climax_9, source: placeholder, length: 2b, label: "Hit" }
+      - { id: climax_10, source: placeholder, length: 2b, label: "Hit" }
+      - { id: climax_11, source: placeholder, length: 2b, label: "Hit" }
+      - { id: climax_12, source: placeholder, length: 2b, label: "Hit" }
+      - { id: climax_13, source: placeholder, length: 4b, label: "Behind the S gate: a silhouette (Grandpa only if his model is finished, else light only)" }
+      - { id: climax_14, source: placeholder, length: 4b, label: "Hero runs into the gate light" }
+      - { id: climax_15, source: placeholder, length: 4b, label: "The light swallows the frame (white)" }
+    titles:
+      - { text: "GRANDPA IS ALIVE", style: card, at: 3, length: 2.6, place: top }
+      - { text: "BEHIND THE S GATE", style: card, at: 21, length: 2.6, place: top }
+      - { text: "TEAR THE ARTS BACK", style: card, at: 27, length: 3, place: top }
+
+  - id: hold
+    chapter: false
+    shots:
+      - { id: hold_1, source: black, length: 4b, label: "held breath before the name" }
+
+  - id: logo
+    chapter: "The Gate Beneath"
+    transition: white
+    shots:
+      - { id: logo_1, source: placeholder, length: 20b, label: "The S gate opening, slow; title over it (D major lands at 2:39)" }
+    title: { text: "THE GATE BENEATH", style: logo, at: 0.3, length: 13, sub: "Chapter 1 · Grandpa’s disappearance" }
+
+  - id: echo
+    chapter: false
+    out: black
+    shots:
+      - { id: echo_1, source: placeholder, length: 16b, label: "Grandpa notebook closes; cello alone, the gate shuts again" }

@@ -1,0 +1,150 @@
+{
+  "claim": "Archived local main game.project.json footage, 2026-12-16, git f432abc0ea (40 commits behind current local live). PlaceId=0. Not claimed footage from a published server. No freestyle, bespoke stage, altered renderer or unrelated movie.",
+  "evidence": [
+    "~/dev/se370/game/docs/places.md",
+    "~/dev/se370/lanes/trailer-footage/build/studio-slot.json",
+    "~/dev/trailer-studio/projects/the-gate-beneath-story/trailer.yaml",
+    "Studio log 0.750.0.7502041_20261216T081043Z_Studio_39860_last.log: local file trailer-151042.rbxl. 15:10 load, 15:45 close ICT. STORY source MP4 birth time 15:40:45-15:43:19 ICT."
+  ],
+  "selection": [
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/v1.mp4",
+      "sha256": "19e6a1cefd86fd27ad51d7b22875b59da74f8d565619daf1bd6be34fc0ceb402",
+      "from": 0.5,
+      "until": 5.8,
+      "desc": "village roofs",
+      "kind": "landscape"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/v3.mp4",
+      "sha256": "5eb7f57cfbb397d29ca18cd594cbba4957e82d4f90eef48deb5e9d38d417ed56",
+      "from": 0.65,
+      "until": 6.6,
+      "desc": "lake and mountains",
+      "kind": "landscape"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/v2.mp4",
+      "sha256": "79ebac47c1f0e60f1235d94f009839970a8476f22b162842d9cba38133a90054",
+      "from": 0.5,
+      "until": 6.75,
+      "desc": "windward island underside",
+      "kind": "landscape"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/v5.mp4",
+      "sha256": "b9bf8510cf5dd986483b7cadd27e43de8bcfc4c40a5f9b8c9bed0a71965999d9",
+      "from": 0.45,
+      "until": 6.9,
+      "desc": "dusk spires",
+      "kind": "landscape"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/v6.mp4",
+      "sha256": "574e7fe94caf973581d431d025c67430619103bc280b89fcd766ed936d01c4d0",
+      "from": 0.55,
+      "until": 6.85,
+      "desc": "night spires",
+      "kind": "landscape"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/sh1.mp4",
+      "sha256": "894e62799059e83b761174bc1701db5f0a6cd1b7717da97f0f53d31de6e295a5",
+      "from": 0.4,
+      "until": 6.85,
+      "desc": "airship profile",
+      "kind": "native travel"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/sh2.mp4",
+      "sha256": "e8b805b50942690ecf73d452c084416495cc1d83e140bbb5b8df49a05ee955ca",
+      "from": 0.4,
+      "until": 7.35,
+      "desc": "from the ship deck",
+      "kind": "native travel"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/p4.mp4",
+      "sha256": "2d0e60edaaeddca7f12e60694b20e7cf646d5d65ecb3a930a255505123b0c635",
+      "from": 3.7,
+      "until": 7.0,
+      "desc": "west ledge entry",
+      "kind": "in-game notebook"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/p2.mp4",
+      "sha256": "c39d4ef2a860f27592507e0db1d71451044d595fd9b0f04d52c0d7981fd5c14f",
+      "from": 3.6,
+      "until": 7.3,
+      "desc": "Brute count entry",
+      "kind": "in-game notebook"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/s7.mp4",
+      "sha256": "66bcf5b5ee360ea5effb5cfa48427e2fb4aa63f02369a55a974f001deb6caf01",
+      "from": 2.0,
+      "until": 5.65,
+      "desc": "native soul release",
+      "kind": "native mechanic; crew specifically says as the game plays it"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/g6.mp4",
+      "sha256": "058a60f1373e32fc6acbb533ca658626df0ed0e65bfcad766872e42c18df9bc4",
+      "from": 0.65,
+      "until": 4.35,
+      "desc": "S Gate lights up",
+      "kind": "native mechanic, encounter staging"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/k4.mp4",
+      "sha256": "5c2d34acbae82161fb8d740a3edb6d8646b813d6ca3194d10c390b7a3e19bb66",
+      "from": 0.55,
+      "until": 5.95,
+      "desc": "sword strike on Brute",
+      "kind": "gameplay dev-staged at native site; no claim of outgoing damage"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/k1.mp4",
+      "sha256": "c03f87c6f5d30429496103b3f8d385b17c01ad65cba0bc55ed361c63cb5797dc",
+      "from": 0.7,
+      "until": 4.5,
+      "desc": "Brute haymaker",
+      "kind": "gameplay dev-staged at native site"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/m2.mp4",
+      "sha256": "8e6623e8cccbd9fd05ad7a1be7d493f9f6dc97490883ec07153cefe6002f1960",
+      "from": 1.35,
+      "until": 4.25,
+      "desc": "red Raiders closing",
+      "kind": "gameplay dev-staged at native site"
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/k5.mp4",
+      "sha256": "49f7c14e35b6983056db7e269ef462ae8d5122fd504e8a09fa87af613bd3adf7",
+      "from": 0.97,
+      "until": 3.8,
+      "desc": "Native Brute and hero, distinct waist-level fissure approach/low recovery; original YAML identifies this as fissure, but damage not claimed.",
+      "kind": "earlier native encounter",
+      "provenance": "Original STORY shot table names the raw file and action. Editor independently reviewed each 3 fps contact sheet, source visual class, and range Dec 18. Same verified archive session listed above."
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/f1.mp4",
+      "sha256": "e53efab03fb58754e6efd1e9d75f1585c1af41add1070b01481a7fb30d47ea1a",
+      "from": 1.62,
+      "until": 4.15,
+      "desc": "Actual game slashes and opponent launch outside; native yellow action telegraph, not displayed as custom player hitbox.",
+      "kind": "earlier native encounter",
+      "provenance": "Original STORY shot table names the raw file and action. Editor independently reviewed each 3 fps contact sheet, source visual class, and range Dec 18. Same verified archive session listed above."
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/the-gate-beneath-story/footage/f2.mp4",
+      "sha256": "c79db5eaba92568ea1be1d0e684ad1ae62ec9edaf8313fcfb857b189223ad386",
+      "from": 3.57,
+      "until": 4.78,
+      "desc": "Sharp blade arc in native open field with opponent, distinctive side angle; no separate damage claim.",
+      "kind": "earlier native encounter",
+      "provenance": "Original STORY shot table names the raw file and action. Editor independently reviewed each 3 fps contact sheet, source visual class, and range Dec 18. Same verified archive session listed above."
+    }
+  ]
+}

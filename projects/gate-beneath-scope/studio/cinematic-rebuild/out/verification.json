@@ -1,0 +1,48 @@
+{
+  "live_commit": "254c552d1",
+  "base_sha256": "98f3c1b308183d810e9bf65ac15e0d2d242aa9966a5f61cad6f7dc23d20f8263",
+  "runtime_take_source_sha256": "14bae2c7655240d48a0bf9a00bce075f1c6a4d991164025f89df8b8752d3e4bc",
+  "canonical_field_sha256": "4c43e492e24e8b8acf58f9f9f7eb4563b9a08295ef25ad2b30668e7ed10692eb",
+  "native_smooth_grid_sha256": "d2fb3b01e04e741c11a64316003777450892296a0ede6e47bfeb5487e6250a4b",
+  "native_chunks": 1040,
+  "native_voxels": 34078720,
+  "world_marker": "Workspace.Islands … DockLedge; X=-684, Z=240",
+  "edited_game_repo": false,
+  "approximation": "three offline occupancy-derived blocking-height estimates; ledge 289.55 from native Studio log",
+  "mark_targets": {
+    "approach": [
+      -654,
+      296.61176470588236,
+      242
+    ],
+    "stop": [
+      -665,
+      293.5686274509804,
+      241.7
+    ],
+    "step": [
+      -669,
+      292.5960784313726,
+      241.55
+    ],
+    "ledge": [
+      -684,
+      289.55,
+      240
+    ]
+  },
+  "eclipse_camera_cut_frames_30fps": [
+    0,
+    120,
+    240,
+    360,
+    510
+  ],
+  "scene_seconds": 24,
+  "embedded_actor": false,
+  "embedded_tile": false,
+  "must_bind_in_edit_mode": [
+    "actual R6 actor with clothing/appearance",
+    "original slate tile, if a real asset is available"
+  ]
+}

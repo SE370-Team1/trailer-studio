@@ -12,7 +12,7 @@ A small Roblox game team making trailers for their own R6 game. The developer se
 
 ## Product Purpose
 
-Trailer Studio turns a trailer plan into a finished YouTube video (16:9, about 3 minutes): script and voice-over, footage captured from Roblox Studio (Eclipse Animator scenes, gameplay files), music and sound, titles and captions, rendered with HyperFrames to MP4 plus YouTube chapters and subtitles. Success: the team goes from idea to an uploadable trailer in one place, can fix any part by hand, and every rebuild keeps what they fixed.
+Trailer Studio turns a trailer plan into a finished YouTube video (16:9, any length the team asks for): script and voice-over, footage captured from Roblox Studio (Eclipse Animator scenes, gameplay files), music and sound, titles and captions, rendered with HyperFrames to MP4 plus YouTube chapters and subtitles. Success: the team goes from idea to an uploadable trailer in one place, can fix any part by hand, and every rebuild keeps what they fixed.
 
 ## Positioning
 
@@ -21,17 +21,17 @@ A trailer pipeline made for Roblox games: it drives Roblox Studio through the Ec
 ## Operating Context
 
 Runs locally on a Mac (127.0.0.1 only) next to Roblox Studio and Claude Code. Jobs, all frequent and equally important:
-- edit the script (segments, voice lines, titles) and run Build, then watch the render;
-- edit by hand in HyperFrames Studio (timeline, text, effects), embedded in the app;
+- edit the script (segments, voice lines, titles) and run Build, which lays the film out on the timeline;
+- edit by hand in HyperFrames Studio (timeline, text, effects), embedded in the app, then export the video when happy;
 - pick resources from the libraries: R6 animation clips, SFX, voice lines, vocal efforts, music;
 - follow what Claude is doing, review and correct its results.
 
 ## Capabilities and Constraints
 
-- Pipeline steps: validate, voice, capture, mix, compose, render; cached by content; one job at a time; live log over SSE.
+- Pipeline steps: validate, voice, capture, sound, compose; export is separate and started by the user; cached by content; one job at a time; live log over SSE.
 - Source of truth is `projects/<name>/trailer.yaml`; generated files live in `.trailer/` and `out/`. HyperFrames Studio edits are kept across rebuilds unless reset.
 - Libraries: `refs/anim` (R6 KeyframeSequences from paid .rbxm packs; never shared), `refs/audio` (the team's sound folder, measured and transcribed).
-- Music: Suno brief (manual paste) or a local ACE-Step server; acoustic/orchestral by default, electronic sounds kept rare.
+- Music: the studio's recorded orchestra (CC0) writes a score to the cut; or a Suno brief (manual paste) or a local ACE-Step server; acoustic/orchestral by default, electronic sounds kept rare.
 - Voice engines: Kokoro (default, commercial OK), Mimvox (non-commercial licence), macOS say.
 - Plain HTML/CSS/JS, no build step, served by `src/server.js`.
 

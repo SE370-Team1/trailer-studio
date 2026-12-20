@@ -1,0 +1,10 @@
+{
+  "candidate": "opening-review-v2-snapshot.mp4",
+  "window_s": 25,
+  "half_second_sequence_matches_candidate_then_reference": {
+    "reused-footage-opening.mp4": [],
+    "the-gate-beneath-illustrated-opening.mp4": [],
+    "the-gate-beneath-native-windfall-rough-review.mp4": []
+  },
+  "interpretation": "Review evidence, do not infer originality or rights from no match."
+}

@@ -3,6 +3,7 @@ import path from 'node:path'
 import { run, HF_BIN, STUDIO_ROOT } from './exec.js'
 import * as roblox from './roblox.js'
 import { loadProject } from './spec.js'
+import * as orchestra from './orchestra.js'
 
 const ok = (name, detail) => ({ name, ok: true, detail })
 const bad = (name, detail) => ({ name, ok: false, detail })
@@ -23,6 +24,8 @@ export async function doctor(dir) {
   } catch {
     checks.push(bad('kokoro voice', 'run: npm run setup'))
   }
+  const kit = Object.keys(await orchestra.kitSounds()).length
+  checks.push((await orchestra.installed()) && kit ? ok('orchestra', `recorded instruments ready, ${kit} trailer sounds`) : bad('orchestra', 'run: node bin/trailer.js sfx setup (about 1.4 GB to download)'))
   let p = null
   try { p = await loadProject(dir) } catch {}
   const voice = p?.voice

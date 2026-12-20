@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import path from 'node:path'
-import { cp, access } from 'node:fs/promises'
+import { access, cp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { build, runStep, STEPS } from '../src/pipeline.js'
 import { loadProject } from '../src/spec.js'
 import { calibrate } from '../src/capture.js'
@@ -10,6 +10,17 @@ import { STUDIO_ROOT } from '../src/exec.js'
 import * as anim from '../src/anim.js'
 import * as sound from '../src/sound.js'
 import * as music from '../src/music.js'
+import * as orchestra from '../src/orchestra.js'
+import { tonic, renderScore } from '../src/score.js'
+import { createProject } from '../src/plan.js'
+import { GENRES } from '../src/genres.js'
+import { VENDORED } from '../src/fonts.js'
+import { importGarageband, importGaragebandBatch, placeGaragebandFoley } from '../src/garageband-import.js'
+import { garagebandKit } from '../src/garageband.js'
+import { readVoices } from '../src/voice.js'
+import { assetInventory, releaseIssues, verifyVideo } from '../src/delivery.js'
+import { createAnimatic } from '../src/animatic.js'
+import { renderBumper } from '../src/bumper.js'
 
 const argv = process.argv.slice(2)
 const flags = {}
@@ -28,8 +39,18 @@ const log = line => console.log(line)
 const HELP = `trailer — Roblox trailer studio
 
   trailer studio [--port 4180] [--projects ./projects]   open the studio in your browser
-  trailer new <folder>                                   start a project from the template
-  trailer build [--until <step>] [--quality draft|looks|delivery]
+  trailer new <folder> [--length 45|1:30] [--genre rpg] [--title "My Game"]   plan a first cut of any length
+  trailer new <folder> --preset gameplay|rpg-3min [--title "My Game"]  capture-ready trailer
+  trailer bumper --studio-name "Sussy Studio" --project <dir>  render a reusable studio intro
+  trailer animatic                                       make a timing-only MP4 from the shot list
+  trailer assets [--json]                                 inventory referenced local files
+  trailer review                                         write a local shot review board
+  trailer release [--timeline] [--capture-scenes] [--max-mb 20]  check, build and verify a delivery MP4
+                  [--garageband-only] [--require-stems Bass,Percussion]   validate authored audio before build
+  trailer inspect <video.mp4> [--max-mb 20]                check an existing export
+  trailer genres | trailer fonts [--genre horror]        what each genre brings; the title fonts
+  trailer build [--until <step>]                         everything up to the editable timeline (no video is made)
+  trailer export [--quality draft|looks|delivery] [--max-mb 20]   make the MP4 from the timeline as it stands
   trailer <step> [shot or segment ids...]                one step: ${STEPS.join(', ')}
   trailer beats                                          detect the music's beats; warns about off-beat cuts
   trailer calibrate                                      grab one screen frame to set capture.crop
@@ -38,6 +59,14 @@ const HELP = `trailer — Roblox trailer studio
   trailer audio import <folder> [--name <lib>] [--no-whisper] [--lang en]   measure a sound folder (SFX/VO/VOX/music)
   trailer audio find [words] [--role sfx|vo|vox|music] [--kind hit|boom|whoosh|riser|sting|ambience] [--max 2]
   trailer audio use <id> --project <dir>                 copy a sound into the project's assets, print the yaml line
+  trailer sfx setup                                      install the recorded orchestra (CC0, about 1.4 GB to download) and its sound kit
+  trailer sfx kit [--key Dm]                             render the kit again, in the key of your score
+  trailer score                                          write this film's music again; also makes score.mid for GarageBand
+  trailer garageband [--replace-music]                   guide.wav, cue sheet, and optional MIDI for GarageBand
+  trailer garageband import <assets/bounce.wav> [--role music|stem] [--apply]  validate, then use your WAV
+  trailer garageband stems <stems.json> [--apply]        batch import named full-length WAV bounces
+  trailer garageband foley <assets/cue.wav> --at 1.32 [--apply]  place a short recorded cue
+
   trailer music brief                                    write .trailer/music-brief.md: Suno prompt timed to the segments
   trailer music generate [--takes 2]                     render the score with a local ACE-Step server (score.engine: acestep)
 
@@ -134,11 +163,70 @@ try {
     case 'help':
       console.log(HELP)
       break
+    case 'genres':
+      for (const [k, g] of Object.entries(GENRES)) console.log(`${k.padEnd(14)} ${g.display} + ${g.font}, look ${g.look}, ${g.mood} music at ${g.bpm} bpm`)
+      break
+    case 'fonts':
+      for (const f of VENDORED.filter(f => !flags.genre || f.genres.includes(flags.genre))) console.log(`${f.family.padEnd(24)} ${f.genres.join(', ').padEnd(26)} ${f.license}`)
+      break
+    case 'sfx': {
+      if (rest[0] === 'setup') await orchestra.setup({ log })
+      else if (rest[0] !== 'kit') throw new Error('trailer sfx setup|kit')
+      const kit = await orchestra.buildKit({ key: tonic(flags.key), log })
+      await sound.importLibrary(orchestra.KIT, { name: 'orchestra', transcribe: false, log })
+      for (const [k, s] of Object.entries(kit)) console.log(`${k.padEnd(16)} ${s.kind.padEnd(9)} ${s.text}`)
+      break
+    }
+    case 'score': {
+      const p = await loadProject(dir)
+      if (p.score?.engine !== 'orchestra') throw new Error('set score: { engine: orchestra } in trailer.yaml first')
+      const f = await renderScore(p, { log, force: true })
+      console.log(`✓ ${f}\n  open ${f.replace(/wav$/, 'mid')} in GarageBand to play the same notes with its instruments`)
+      break
+    }
+    case 'garageband': {
+      if (rest[0] === 'foley') {
+        if (!rest[1] || flags.at === undefined || flags.at === true || (flags.apply !== undefined && flags.apply !== true)) throw new Error('trailer garageband foley <assets/cue.wav> --at <seconds> [--apply]')
+        log(JSON.stringify(await placeGaragebandFoley(dir, rest[1], { at: Number(flags.at), apply: !!flags.apply }), null, 2))
+        break
+      }
+      if (rest[0] === 'stems') {
+        if (!rest[1] || (flags.apply !== undefined && flags.apply !== true)) throw new Error('trailer garageband stems <stems.json> [--apply]')
+        const list = JSON.parse(await readFile(path.resolve(rest[1]), 'utf8'))
+        log(JSON.stringify(await importGaragebandBatch(dir, list, { apply: !!flags.apply }), null, 2))
+        break
+      }
+      if (rest[0] === 'import') {
+        if (flags.apply !== undefined && flags.apply !== true) throw new Error('use --apply as a switch')
+        const result = await importGarageband(dir, rest[1], { role: flags.role, apply: !!flags.apply })
+        log(JSON.stringify(result, null, 2))
+        break
+      }
+      if (rest.length) throw new Error('trailer garageband [import <assets/bounce.wav>]')
+      const p = await loadProject(dir)
+      if (p.errors.length) throw new Error(p.errors.join('\n'))
+      const r = await garagebandKit(p, await readVoices(p), { log, replaceMusic: !!flags['replace-music'] })
+      console.log(`✓ ${r.dir}\n  guide.wav${r.midi ? ', score.mid' : ''}, cues.md: open cues.md for the steps. Export a WAV under assets/, then run:\n  trailer garageband import <assets/bounce.wav> --apply`)
+      break
+    }
     case 'new': {
       const target = path.resolve(rest[0] ?? 'my-trailer')
       if (await access(target).then(() => true, () => false)) throw new Error(`${target} already exists`)
-      await cp(path.join(STUDIO_ROOT, 'templates', 'starter'), target, { recursive: true })
-      console.log(`✓ ${target}\n  edit trailer.yaml, then: trailer build --project ${path.relative(process.cwd(), target) || '.'}`)
+      if (flags.preset !== undefined) {
+        if (!['gameplay', 'rpg-3min'].includes(flags.preset) || flags.length !== undefined || flags.genre !== undefined) throw new Error('choose a fixed preset: gameplay (30s) or rpg-3min (3:00); omit --length and --genre')
+        const from = path.join(STUDIO_ROOT, 'templates', flags.preset)
+        const title = typeof flags.title === 'string' ? flags.title : 'My Roblox Game'
+        await mkdir(target)
+        await cp(path.join(from, 'SHOTLIST.md'), path.join(target, 'SHOTLIST.md'))
+        await mkdir(path.join(target, 'assets', 'footage'), { recursive: true })
+        const yaml = await readFile(path.join(from, 'trailer.yaml'), 'utf8')
+        await writeFile(path.join(target, 'trailer.yaml'), yaml.replace(/^title:.*$/m, () => `title: ${JSON.stringify(title)}`), { flag: 'wx' })
+        console.log(`✓ ${target}: ${flags.preset === 'rpg-3min' ? '3:00 RPG' : '30s gameplay'} cut; follow SHOTLIST.md, then run trailer release`)
+        break
+      }
+      const kit = Object.keys(await orchestra.kitSounds()).length > 0
+      const p = await createProject(target, { seconds: flags.length ?? 60, genre: flags.genre ?? 'cinematic', title: typeof flags.title === 'string' ? flags.title : 'My Game', kit })
+      console.log(`✓ ${target}: ${p.duration}s, ${p.segments.length} segments, ${p.genre}${kit ? '' : '\n  sound effects are left out until you run: trailer sfx setup'}\n  edit trailer.yaml, then: trailer build --project ${path.relative(process.cwd(), target) || '.'}`)
       break
     }
     case 'studio': {
@@ -146,8 +234,71 @@ try {
       await startServer({ port: Number(flags.port ?? 4180), projectsRoot: path.resolve(flags.projects ?? path.join(STUDIO_ROOT, 'projects')), open: !flags['no-open'] })
       break
     }
+    case 'review': {
+      const { writeShotReview } = await import('../src/shot-review.js')
+      const p = await loadProject(dir)
+      if (p.errors.length) throw new Error(p.errors.join('\n'))
+      log(`✓ ${await writeShotReview(p)}`)
+      break
+    }
+    case 'assets':
+    case 'release': {
+      const p = await loadProject(dir)
+      if (p.errors.length) throw new Error(p.errors.join('\n'))
+      const inventory = await assetInventory(p)
+      if (cmd === 'assets') {
+        if (flags.json) console.log(JSON.stringify(inventory, null, 2))
+        else for (const a of inventory) log(`${a.ready ? '✓' : '✗'} ${a.file} [${a.roles.join(', ')}] ← ${a.usedBy.join(', ')}`)
+        if (inventory.some(a => !a.ready)) process.exitCode = 1
+        break
+      }
+      const maxMB = flags['max-mb'] === undefined ? undefined : Number(flags['max-mb'])
+      if (flags['max-mb'] === true || (maxMB !== undefined && !(maxMB >= 2 && maxMB <= 4000))) throw new Error('use --max-mb with a number from 2 to 4000')
+      const issues = releaseIssues(p, inventory, { allowScenes: !!flags['capture-scenes'], useTimeline: !!flags.timeline })
+      if (issues.length) throw new Error(issues.join('\n'))
+      if (flags['garageband-only'] || flags['require-stems'] !== undefined) {
+        if (flags.timeline) throw new Error('GarageBand-only release needs a fresh build to validate the actual audio sources; omit --timeline')
+        if (flags['require-stems'] === true) throw new Error('provide the required names separated by commas')
+        const { audioPreflight } = await import('../src/audio-preflight.js')
+        const requiredStems = typeof flags['require-stems'] === 'string' ? flags['require-stems'].split(',').map(x => x.trim()).filter(Boolean) : []
+        const audio = await audioPreflight(p, { enabled: true, requiredStems })
+        for (const warning of audio.warnings) log(`! ${warning}`)
+        if (audio.errors.length) throw new Error(audio.errors.join('\n'))
+        log('✓ Authored WAV audio preflight passed')
+      }
+      if (!flags.timeline) await build(dir, { log })
+      await runStep('export', dir, { p, log, quality: 'delivery', maxMB, strict: true })
+      break
+    }
+    case 'bumper': {
+      if (typeof flags['studio-name'] !== 'string') throw new Error('pass --studio-name "Your Studio"')
+      const p = await loadProject(dir)
+      if (p.errors.length) throw new Error(p.errors.join('\n'))
+      const { file, duration } = await renderBumper(flags['studio-name'], p.dir, { log })
+      log(`✓ ${file} (${duration}s)\n  Picture only. Add your GarageBand foley as a separate layer.`)
+      break
+    }
+    case 'animatic': {
+      const p = await loadProject(dir)
+      if (p.errors.length) throw new Error(p.errors.join('\n'))
+      log(`✓ ${await createAnimatic(p, { log })}`)
+      break
+    }
+    case 'inspect': {
+      if (!rest[0]) throw new Error('trailer inspect <video.mp4>')
+      const maxMB = flags['max-mb'] === undefined ? undefined : Number(flags['max-mb'])
+      if (flags['max-mb'] === true || (maxMB !== undefined && !(maxMB >= 2 && maxMB <= 4000))) throw new Error('use --max-mb with a number from 2 to 4000')
+      const result = await verifyVideo(rest[0], { maxMB })
+      log(`${result.width}×${result.height} · ${result.fps} fps · ${result.duration.toFixed(2)}s · ${(result.bytes / 1e6).toFixed(2)} MB · audio: ${result.audio ?? 'none'}`)
+      if (result.errors.length) throw new Error(result.errors.join('\n'))
+      break
+    }
     case 'build':
-      await build(dir, { log, until: flags.until, quality: flags.quality, force: !!flags.force, reset: !!flags.reset })
+      await build(dir, { log, until: flags.until, force: !!flags.force, reset: !!flags.reset })
+      console.log('✓ the timeline is ready. Open it with "trailer studio" (tab Chỉnh sửa), then export with "trailer export".')
+      break
+    case 'export':
+      await runStep('export', dir, { log, quality: flags.quality, maxMB: num(flags['max-mb']) })
       break
     case 'calibrate': {
       const r = await calibrate(await loadProject(dir), log)

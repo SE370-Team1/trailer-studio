@@ -1,0 +1,37 @@
+{
+  "Gateward_Cuirass.glb": {
+    "sha256": "6f6e381f043c8ebcdf974cb4e32ba46971fd14a5e360073ae3c7d61fd909321b",
+    "triangles": 7996,
+    "meshes": 57,
+    "materials": [
+      "05 Oxhide | dark cordovan",
+      "02 Scraped | brushed pewter",
+      "01 Basalt | blue gunmetal",
+      "03 Old brass | gatekeeper mark",
+      "04 Tempered | dark underplate",
+      "06 Brass | polished edges"
+    ],
+    "gltf_xyz_dimensions": [
+      2.16,
+      1.991,
+      1.568
+    ]
+  },
+  "Gateward_Sallet.glb": {
+    "sha256": "ae79e0c8ad848d683e77b2efffe2c4560a25ae7584dcd9435fba9be4daa0d3d6",
+    "triangles": 6498,
+    "meshes": 18,
+    "materials": [
+      "04 Tempered | dark underplate",
+      "01 Basalt | blue gunmetal",
+      "06 Brass | polished edges",
+      "03 Old brass | gatekeeper mark",
+      "02 Scraped | brushed pewter"
+    ],
+    "gltf_xyz_dimensions": [
+      2.085,
+      1.38,
+      1.649
+    ]
+  }
+}

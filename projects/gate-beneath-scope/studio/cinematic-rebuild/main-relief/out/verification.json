@@ -1,0 +1,43 @@
+{
+  "baseline_sha256": "266eede912a352c9875fa589dbf055cbe440c98def2651519d470105eaec6969",
+  "source_R6_reconstruction_sha256": "96e9153cee112dbd581be54473dff1f44cd9853065dfd26bb21bd68949e2db29",
+  "scene_sha256": "2108dd74b56a11260590cb042f06cb8a7e07b3a03e623bbb8809b4a69fcf43c7",
+  "se370_live_commit": "254c552d1",
+  "native_terrain_source_sha256": "4c43e492e24e8b8acf58f9f9f7eb4563b9a08295ef25ad2b30668e7ed10692eb",
+  "scene_name": "Landing Stitch and The Count - MainRelief",
+  "native_marker": "Workspace.Islands.Markers.MainRelief",
+  "native_marker_center": [
+    -584,
+    314,
+    160
+  ],
+  "native_author_floor_reference": [
+    -584,
+    304,
+    160
+  ],
+  "native_voxel_ground_estimate": 302.49411764705883,
+  "visible_geography_landmark": "Workspace.Hub.HubTower (not the relief)",
+  "timing_seconds": 34,
+  "trailer_range_seconds": [
+    24,
+    58
+  ],
+  "cut_in_local_seconds": [
+    0,
+    2.8,
+    10.1,
+    16,
+    21.3,
+    28.2
+  ],
+  "prop_art": "Neutral fabric and folded-paper motion proxies only; no canonical detailed asset or graphics",
+  "studio_played": false,
+  "team_edited": false,
+  "unverified": [
+    "Studio sculpted Terrain foot contact",
+    "face/render fidelity",
+    "authentic prop models",
+    "2.39 capture"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "timeline_file": "studio/resumed-production/edit/index.html",
+  "render": "studio/resumed-production/sound/picture-mix-180.wav",
+  "project_sources_sha256_valid": true,
+  "source_files": 8,
+  "clips": 21,
+  "editable_lane_count": 7,
+  "lanes": {
+    "8": [
+      "cue-opening-01"
+    ],
+    "9": [
+      "cue-opening-02"
+    ],
+    "10": [
+      "cue-opening-03"
+    ],
+    "11": [
+      "cue-piano-phrase-01",
+      "cue-piano-phrase-02",
+      "cue-piano-phrase-03",
+      "cue-piano-phrase-04",
+      "cue-piano-phrase-05",
+      "cue-piano-phrase-06"
+    ],
+    "12": [
+      "cue-bowed-phrase-01",
+      "cue-bowed-phrase-02",
+      "cue-bowed-phrase-03",
+      "cue-bowed-phrase-04",
+      "cue-bowed-phrase-05"
+    ],
+    "13": [
+      "cue-opening-approach-air",
+      "cue-village-wind-continuity",
+      "cue-crossing-high-air",
+      "cue-forest-on-arrival",
+      "cue-shoreline-into-world-reveal",
+      "cue-distant-title-air"
+    ],
+    "14": [
+      "cue-foreground-ravine-leaves"
+    ]
+  },
+  "sample_frames_hz_channels_bytes": [
+    8640000,
+    48000,
+    2,
+    3
+  ],
+  "integrated_lufs": "-17.60",
+  "true_peak_dbtp": "-2.28",
+  "residual_to_master_db": -123.59,
+  "residual_peak_dbfs": -132.45,
+  "meaning": "Cancel file render against timeline clips with their actual start/offset/gain at 48 kHz. Any new timeline change invalidates this receipt.",
+  "technical_pass": true
+}

@@ -1,0 +1,30 @@
+title: "My Roblox Game"
+fps: 30
+size: [1920, 1080]
+captions: false
+brand:
+  color: "#ffb065"
+  cta: PLAY ON ROBLOX
+segments:
+  - id: hook
+    chapter: Hook
+    shots:
+      - { id: hook_gameplay, file: assets/footage/hook.mp4, length: 3, label: "Open on a decision or a near miss; no logo yet" }
+  - id: place
+    chapter: false
+    shots:
+      - { id: world_wide, file: assets/footage/world.mp4, length: 5, label: "Show where the player is going and what is in their way" }
+  - id: proof
+    chapter: Gameplay
+    shots:
+      - { id: read, file: assets/footage/gameplay.mp4, length: 6, label: "Keep the tell, the player's input and the result in one shot" }
+      - { id: response, file: assets/footage/gameplay.mp4, from: 6, length: 5, label: "Show a second decision with a different result" }
+  - id: payoff
+    chapter: false
+    shots:
+      - { id: result, file: assets/footage/payoff.mp4, length: 7, label: "Hold the payoff long enough to read it at phone size" }
+  - id: play
+    chapter: Play
+    shots:
+      - { id: end_card, source: black, length: 4 }
+    title: { style: cta, at: 0, length: 4 }

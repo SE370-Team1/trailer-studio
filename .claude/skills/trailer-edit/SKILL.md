@@ -21,7 +21,7 @@ Alternate energy inside the features: a fast montage chapter, then a calmer one 
 
 ## Cutting rules
 
-1. **Cuts land on beats.** Write shot lengths in beats (`4b`, `2b`); set `music.offset` so 0:00 is a beat (`trailer beats` tells you). `validate` warns about any cut more than 3 frames off a detected beat — the threshold where viewers feel it.
+1. **Cuts land on beats.** Write shot lengths in beats (`4b`, `2b`); set `music.offset` so 0:00 is a beat (`trailer beats` tells you). Planned projects with the orchestra score are already on the beat: keep whole beats when re-timing. `validate` warns about any cut more than 3 frames off a detected beat — the threshold where viewers feel it.
 2. **The beat sets timing, not amplitude.** Full-frame accents (flash, shake, impact frame, crash zoom) are big slams: **≤ 3 in the whole film**, on the strongest hits, ≥ 16 beats apart. Other beats get plain cuts.
 3. **Slow is safer than fast.** Every piece of feedback in the source projects asked for more time, never less. Give a hero action ≥ 3 s; let a landed title or key image sit still ≥ 1 s; after a burst of fast cuts, hold twice as long as usual.
 4. **Speed comes from acceleration, not constant speed.** Montage cuts that tighten (2b → 1b → ½b) build; even spacing plateaus.
@@ -62,12 +62,18 @@ Nothing in the black: it is a breath, not another card. Duck the music to silenc
 ## Sound
 
 - **Bed first**: music sets the energy shape; voice sits on top (Studio ducks the music automatically under voice).
-- **SFX on actions the music doesn't cover**: whoosh on fast camera moves, impact on contacts and title hits, riser into the climax (riser → impact → short shimmer is the dependable phrase). Add them as `sfx: [{ file, at, volume }]` per segment; they mix above the ducked music.
+- **SFX on actions the music doesn't cover**: whoosh on fast camera moves, impact on contacts and title hits, riser into the climax (riser → impact → short shimmer is the dependable phrase). Add them per segment as `sfx: [{ kit: rise-grief, at: 8b, volume: 0.7 }]` (recorded-orchestra kit; `at` is the moment it peaks) or `{ file, at, volume }`. Each one is its own clip on the timeline.
 - Don't put an impact on every kick drum; the music already has it.
 - Leave 0.3–0.5 s of near-silence before the biggest hit: contrast makes it land.
 - Use only sounds you have rights to (CC0 from Freesound, your own Roblox audio, or a licensed library); keep a credits file in the project's `assets/`.
 
 ### Sound palette: organic first
+
+Sound is the user's top priority: mournful and grand, like people playing in a hall, never like a machine. The default is the studio's own orchestra: real recordings (VSCO 2 CE and VCSL, both CC0; `trailer sfx setup` once), no synthesis.
+- **Score**: `score.engine: orchestra` writes music to the cut each build. Lament (solo cello, piano, low strings) → build → drive → a breath of silence → climax (brass, drums, gong) → resolve. Shape it with `segments[].music` and `energy`; keep the hook quiet (≤ 0.35) or the climax has nowhere to go. It is rebuilt when the cut changes; `score.mid` can be opened in GarageBand to re-orchestrate by hand.
+- **Kit** (`trailer sfx kit` lists and renders it): impact-*, braam-*, hit-final, rise-*, whoosh-*, cry-*, stab-*, bell-toll, drone-*. The kit is in D minor: re-render with `--key` for another key; keep chordal ones (braam-grief, rise-grief, hit-final) out of major-key scores.
+- **GarageBand's loops, effects and instruments** may only be used inside GarageBand, to make the user's own soundtrack (Apple's licence, "Digital Materials"). Never sample them into the kit, catalogue them or copy a loop file out (`trailer audio import` refuses Apple Loops folders). The route that is allowed: `trailer garageband --project <dir>` writes `.trailer/garageband/guide.wav` (voice, music and studio SFX on the cut), `score.mid` and `cues.md` (every cut, title, line and silence in seconds and bar.beat at the film's bpm). The user lays loops/effects in GarageBand ("Transition Effects", "Cinematic Transition", "Jam Pack Symphony Orchestra"), mutes the guide and exports a WAV of the whole film; it comes back as `stems: [{ file: assets/garageband/sfx.wav, volume: 1, offset: 0 }]`, played from 0, never ducked or cut. Re-run `trailer garageband` after a re-cut; the old stem is left out of the guide. Music made there works as `music.file` too.
+- You cannot hear. Measure (loudness per section, range, peaks) and ask the user to listen.
 
 The team wants trailers that do not sound like stock EDM. Default to acoustic and physical sounds; electronic textures are a rare accent, not the bed.
 
@@ -77,7 +83,7 @@ The team wants trailers that do not sound like stock EDM. Default to acoustic an
 - **Voice lines from the library** are real recordings and usually beat TTS for battle cries; use TTS for narration.
 - **Music**: `node bin/trailer.js music brief --project <dir>` writes `.trailer/music-brief.md` with a Style, an Exclude list and bracketed section tags timed to the segments (from `segments[].cue` or the segment's place in the film). Paste it into Suno Custom mode with Instrumental on, make several takes and pick by ear against the section times. Release use needs a paid Suno plan and the official download. With a local ACE-Step 1.5 server (MIT) set `score.engine: acestep` and run `music generate --takes 2`. Then set `music.file` (and `bpm`) and run `trailer beats`.
 - Keep `score.avoid` on unless the user asks for an electronic style; tune `score.style` and `score.mood` per game instead.
-- Master: Studio normalises the mix to -14 LUFS for YouTube; check SFX peaks after a render (trailer-review).
+- Master: export brings the film to -14 LUFS with one steady gain and a -1 dB ceiling, so quiet stays quiet; check SFX peaks after a render (trailer-review).
 
 ## When a cut feels wrong
 

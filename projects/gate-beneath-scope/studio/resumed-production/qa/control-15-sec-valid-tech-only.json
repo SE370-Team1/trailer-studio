@@ -1,0 +1,72 @@
+{
+  "filename": "the-gate-beneath-native-windfall-rough-review.mp4",
+  "sha256": "550a6ade9b45f6a44057c236ecad2f1a318bbe623ce4370d25bb5c1c51ba6788",
+  "wanted_seconds": "15",
+  "picture_frames": 450,
+  "size": [
+    1920,
+    804
+  ],
+  "timestamps_offgrid_total": 0,
+  "first_offgrid": [],
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "rate": "44100",
+    "start": "0.000000",
+    "duration": "15.000000",
+    "levels": {
+      "input_i": "-22.63",
+      "input_tp": "-9.14",
+      "input_lra": "9.00"
+    }
+  },
+  "technical_checks": {
+    "1920x804 square pixels": true,
+    "30fps": true,
+    "frame count": true,
+    "contiguous presentation times starting zero": true,
+    "exact picture duration": true,
+    "container duration within one frame": true,
+    "compatible h264 yuv420p": true,
+    "AAC stereo and covers picture": true,
+    "audible finite programme": true,
+    "true peak below digital full scale": true,
+    "full picture decodes": true
+  },
+  "technical_pass": true,
+  "needs_visual_review_for_black_or_freeze": [
+    "lavfi.freezedetect.freeze_start: 1.4",
+    "lavfi.freezedetect.freeze_duration: 2.833333",
+    "lavfi.freezedetect.freeze_end: 4.233333"
+  ],
+  "needs_audio_review_for_silence": [
+    [
+      "start",
+      "0"
+    ],
+    [
+      "end",
+      "3.088186"
+    ],
+    [
+      "start",
+      "5.113946"
+    ],
+    [
+      "end",
+      "9.137823"
+    ],
+    [
+      "start",
+      "11.251406"
+    ],
+    [
+      "end",
+      "15"
+    ]
+  ],
+  "advisories": [],
+  "contact_sheet_timecodes_seconds": [],
+  "editorial_status": "NOT AUTOMATED: human/model picture inspection and source/rights reconciliation still required."
+}

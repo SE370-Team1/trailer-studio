@@ -1,0 +1,5 @@
+[
+  { "name": "Piano", "file": "audio/acted-opening/stems/01-piano.wav", "role": "music", "at": 0, "from": 0, "duration": 47.551, "gainDb": -1.6 },
+  { "name": "Flute", "file": "audio/acted-opening/stems/02-flute.wav", "role": "music", "at": 0, "from": 0, "duration": 47.551, "gainDb": -3.6 },
+  { "name": "Cajón", "file": "audio/acted-opening/stems/03-cajon-aligned.wav", "role": "music", "at": 0, "from": 0, "duration": 47.551, "gainDb": -11.4 }
+]

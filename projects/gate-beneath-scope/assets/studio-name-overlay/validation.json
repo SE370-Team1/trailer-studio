@@ -1,0 +1,16 @@
+{
+  "dimensions": [1920, 804],
+  "fps": 30,
+  "frames": 45,
+  "duration_seconds": 1.5,
+  "audio_streams": 0,
+  "codec": "ProRes 4444 (straight alpha)",
+  "alpha_max_frames_0_24_44": [0, 255, 45],
+  "alpha_outside_ink_at_hold": 0,
+  "nested_composition_lint_errors": 0,
+  "nested_composition_lint_warnings": 0,
+  "nested_composition_stage_identical_before_after": true,
+  "nested_composition_pixels_changed_during_hold": 20779,
+  "footage_proof": "Existing in-game capture, assets/footage/story-v5.mp4",
+  "shared_trailer_timeline_edited": false
+}

@@ -1,11 +1,17 @@
 import http from 'node:http'
 import { createReadStream } from 'node:fs'
-import { readFile, writeFile, readdir, stat, access, cp, realpath, rename } from 'node:fs/promises'
+import { readFile, writeFile, readdir, stat, access, realpath, rename } from 'node:fs/promises'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { STUDIO_ROOT, HF_BIN } from './exec.js'
-import { parseProject } from './spec.js'
+import { parseProject, clock, SCORE_FILE } from './spec.js'
 import { build, runStep, projectStatus, STEPS } from './pipeline.js'
+import { createProject } from './plan.js'
+import { GENRES } from './genres.js'
+import { LOOKS } from './looks.js'
+import { FONTS_DIR, VENDORED, BUNDLED_FONTS } from './fonts.js'
+import { QUALITIES } from './export.js'
+import * as orchestra from './orchestra.js'
 import { paths } from './paths.js'
 import { speak } from './voice.js'
 import { doctor } from './doctor.js'
@@ -16,7 +22,7 @@ import * as music from './music.js'
 import { watch } from 'node:fs'
 import YAML from 'yaml'
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.flac': 'audio/flac', '.m4a': 'audio/mp4', '.aif': 'audio/aiff', '.aiff': 'audio/aiff', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.srt': 'text/plain; charset=utf-8' }
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.flac': 'audio/flac', '.m4a': 'audio/mp4', '.aif': 'audio/aiff', '.aiff': 'audio/aiff', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.srt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.mid': 'audio/midi' }
 const exists = f => access(f).then(() => true, () => false)
 
 export async function startServer({ port = 4180, projectsRoot, open = true } = {}) {
@@ -193,9 +199,45 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
     'POST /ts/api/projects': async (q, b) => {
       const dir = projectDir(b.name)
       if (await exists(dir)) throw Object.assign(new Error('a project with that name exists'), { status: 409 })
-      await cp(path.join(STUDIO_ROOT, 'templates', 'starter'), dir, { recursive: true })
-      return { created: b.name }
+      const bad = message => Object.assign(new Error(message), { status: 400 })
+      if (b.genre != null && !GENRES[b.genre]) throw bad('unknown genre')
+      let seconds = 60
+      try { if (b.length != null && b.length !== '') seconds = clock(b.length) } catch (e) { throw bad(e.message) }
+      const kit = Object.keys(await orchestra.kitSounds()).length > 0
+      const p = await createProject(dir, { title: String(b.title || b.name).slice(0, 80), seconds, genre: b.genre ?? 'cinematic', kit }).catch(e => { throw bad(e.message) })
+      return { created: b.name, duration: p.duration }
     },
+    // What a film can look and sound like: genres with their defaults, colour looks, title fonts.
+    'GET /ts/api/style': async () => ({
+      genres: Object.entries(GENRES).map(([id, g]) => ({ id, label: g.label, display: g.display, font: g.font, alts: g.alts, color: g.color, look: g.look, letterbox: g.letterbox ?? false })),
+      looks: Object.entries(LOOKS).map(([id, l]) => ({ id, label: l.label })),
+      fonts: [...VENDORED.map(f => ({ family: f.family, genres: f.genres, caps: f.caps, url: '/ts/fonts/' + encodeURIComponent(f.file) })), ...BUNDLED_FONTS.map(family => ({ family, genres: [], caps: true, url: null }))],
+      orchestra: !!(await orchestra.installed()) && Object.keys(await orchestra.kitSounds()).length > 0,
+    }),
+    'PUT /ts/api/style': async (q, b) => editYaml(b.p, doc => {
+      // New top-level keys go above the segments, where a person would look for them.
+      const set = (key, value) => {
+        if (doc.has(key)) { doc.set(key, value); return }
+        const items = doc.contents.items, at = items.findIndex(x => String(x.key?.value ?? x.key) === 'segments')
+        items.splice(at < 0 ? items.length : at, 0, doc.createPair(key, value))
+      }
+      const g = GENRES[b.genre]
+      if ('genre' in b) { if (!g) throw Object.assign(new Error('unknown genre'), { status: 400 }); set('genre', b.genre) }
+      if ('length' in b) { if (b.length) set('length', clock(b.length)); else doc.delete('length') }
+      if ('look' in b) set('look', String(b.look))
+      if ('letterbox' in b) set('letterbox', b.letterbox ? Number(b.letterbox) : false)
+      const brand = Object.entries({ display: b.display, font: b.font, color: b.color }).filter(([, v]) => v)
+      if (brand.length && !YAML.isMap(doc.get('brand', true))) set('brand', doc.createNode({}))
+      for (const [k, v] of brand) doc.setIn(['brand', k], String(v))
+      const own = doc.getIn(['score', 'engine']) === 'orchestra'
+      if (b.orchestra || (g && own)) {
+        const genre = g ?? GENRES[doc.get('genre')] ?? GENRES.cinematic
+        set('score', doc.createNode({ engine: 'orchestra', mood: genre.mood, key: genre.mood === 'warm' ? 'D' : genre.key, bpm: doc.getIn(['score', 'bpm']) ?? doc.getIn(['music', 'bpm']) ?? genre.bpm, // kept: lengths may be written in beats
+           ...(genre.battle ? { battle: true } : {}), seed: Number(doc.getIn(['score', 'seed'])) || 0 }, { flow: true }))
+        if (b.orchestra) doc.deleteIn(['music', 'file'])
+      }
+      if ('seed' in b) doc.setIn(['score', 'seed'], Math.trunc(Number(b.seed)))
+    }),
     'GET /ts/api/project': async q => {
       const s = await projectStatus(projectDir(q.get('p')))
       const target = await yamlPath(q.get('p'))
@@ -218,7 +260,7 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
       if ('title' in b) setText('title', b.title, 'kicker' in b ? { kicker: b.kicker } : {})
       if ('sfx' in b) {
         if (!Array.isArray(b.sfx)) throw Object.assign(new Error('sfx must be a list'), { status: 400 })
-        const list = b.sfx.map(f => ({ file: String(f.file), at: Number(f.at) || 0, ...(f.volume != null && f.volume !== 1 ? { volume: Number(f.volume) } : {}) }))
+        const list = b.sfx.map(f => ({ ...(f.kit ? { kit: String(f.kit), ...(f.align && f.align !== 'hit' ? { align: String(f.align) } : {}) } : { file: String(f.file), ...(f.align && f.align !== 'start' ? { align: String(f.align) } : {}) }), at: Number(f.at) || 0, ...(f.volume != null && f.volume !== 1 ? { volume: Number(f.volume) } : {}) }))
         if (list.length) seg.set('sfx', doc.createNode(list, { flow: false })); else seg.delete('sfx')
       }
     }),
@@ -261,7 +303,7 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
     'GET /ts/api/music': async q => {
       const p = parseProject(await readFile(await yamlPath(q.get('p')), 'utf8'), projectDir(q.get('p')))
       if (p.errors.length) throw Object.assign(new Error(p.errors[0]), { status: 400 })
-      return { brief: music.brief(p), markdown: music.briefMarkdown(p), engine: p.score?.engine ?? 'suno' }
+      return { brief: music.brief(p), markdown: music.briefMarkdown(p), engine: p.score?.engine ?? 'suno', seed: p.score?.seed ?? 6, file: p.music?.generated ? null : p.music?.file ?? null, written: await exists(path.join(p.dir, SCORE_FILE)), orchestra: !!(await orchestra.installed()) }
     },
     'POST /ts/api/music/generate': async (q, b) => {
       const dir = projectDir(b.p)
@@ -278,7 +320,13 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
     },
     'POST /ts/api/run': async (q, b) => {
       const dir = projectDir(b.p)
-      const opts = { quality: b.quality ?? 'looks', force: !!b.force, only: b.only ?? [], reset: b.reset === true }
+      if (b.step === 'export') {
+        // The timeline as it stands becomes a video. Nothing is rebuilt first, so hand edits are exactly what comes out.
+        const quality = b.quality ?? 'looks', maxMB = b.maxMB == null || b.maxMB === '' ? undefined : Number(b.maxMB)
+        if (!QUALITIES.includes(quality) || (maxMB !== undefined && !(maxMB >= 2 && maxMB <= 4000))) throw Object.assign(new Error('bad export settings'), { status: 400 })
+        return startJob(`export ${b.p}`, ({ log, progress }) => runStep('export', dir, { quality, maxMB, log, progress }))
+      }
+      const opts = { force: !!b.force, only: b.only ?? [], reset: b.reset === true }
       if (b.step === 'build') return startJob(`build ${b.p}`, ({ log, progress }) => build(dir, { ...opts, log, progress, until: b.until }))
       if (!STEPS.includes(b.step)) throw Object.assign(new Error('unknown step'), { status: 400 })
       return startJob(`${b.step} ${b.p}`, ({ log, progress }) => runStep(b.step, dir, { ...opts, log, progress }))
@@ -374,6 +422,7 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
         if (!s) return json(res, 404, { error: 'not found' })
         return await serveFile(req, res, s.file)
       }
+      if (url.pathname.startsWith('/ts/fonts/')) return await serveFile(req, res, await inside(FONTS_DIR, decodeURIComponent(url.pathname.slice('/ts/fonts/'.length))))
       if (url.pathname.startsWith('/files/')) {
         const [, , name, ...rest] = url.pathname.split('/')
         return await serveFile(req, res, await inside(projectDir(name), decodeURIComponent(rest.join('/'))))

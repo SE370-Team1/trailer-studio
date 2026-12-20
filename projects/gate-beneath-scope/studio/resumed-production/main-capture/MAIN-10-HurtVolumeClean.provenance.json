@@ -1,0 +1,22 @@
+{
+  "branch": "live",
+  "commit": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+  "project": "SE370-Team1/game/game.project.json",
+  "build_sha256": "98f3c1b308183d810e9bf65ac15e0d2d242aa9966a5f61cad6f7dc23d20f8263",
+  "PlaceId": 0,
+  "isPublishedCapture": false,
+  "runtime": "local unmodified current canonical main source, default native player, no rehearsal or custom assets",
+  "recording_id": "wob-79286000020",
+  "gameFile": "SE370-Main-live-254c552d1.rbxl",
+  "capture": "StudioMCP native Client viewport, no desktop; camera/GUI only, no edits to game",
+  "recording": {
+    "status": "completed",
+    "warnings": [],
+    "recording_id": "wob-79286000020",
+    "artifacts": {
+      "manifest": "/Users/sussy/Library/Roblox/tmp-capture-storage/mcp/57aad107-2595-485a-b8f9-f15e88d4a02c/manifest.json",
+      "frame_times": "/Users/sussy/Library/Roblox/tmp-capture-storage/mcp/57aad107-2595-485a-b8f9-f15e88d4a02c/pts.json",
+      "video": "/Users/sussy/Library/Roblox/tmp-capture-storage/mcp/57aad107-2595-485a-b8f9-f15e88d4a02c/wob-79286000020.mp4"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+# Trailer 1:45 cho THE GATE BENEATH (SE370 Team 1), dựng theo nhịp của "MythFall - Free Release Trailer"
+# (youtube.com/watch?v=rK7VolzhRzs): 55 cảnh, chớp trắng, chữ năm đập lên hình, khoảng lặng trước logo.
+# Chỉ lấy CẤU TRÚC của trailer gốc (thời lượng cảnh, chỗ đặt chữ, chỗ chớp trắng, chỗ lặng). Không dùng hình, nhạc,
+# logo hay chữ của MythFall.
+# Cốt truyện: ~/dev/the-gate-beneath (chương 1-4: tờ thần chú, rơi qua cổng, The Gatekeeper, Warden, luật thời gian).
+# Trailer dừng ở tiền đề "một ngày dưới này, một tháng trên kia"; không lộ cú lừa ở tập 12, 25 năm, cái kết.
+# Nửa đầu là cảnh dựng (Eclipse Animator); phần "Windward Isles" chỉ dùng gameplay đã có trong game.
+# Chi tiết từng cảnh và animation gợi ý: SHOTLIST.md.
+#
+# ĐỔI TRƯỚC KHI ĐĂNG (đánh dấu "ĐỔI"): logo, dòng ra mắt, CTA, nhạc thật.
+title: THE GATE BENEATH
+fps: 30
+size: [1920, 1080]
+captions: false                        # như trailer gốc: không lời thoại, chữ trên hình kể chuyện
+
+music:
+  file: assets/music/show-248843027-2.wav   # nhạc TẠM từ thư viện của bạn; nhạc thật: tab Thư viện > Nhạc nền (Suno)
+  volume: 0.7
+  offset: 0
+
+score:
+  engine: suno
+  bpm: 94
+  style: "dark fantasy orchestral score, fragile music box melody, wordless choir, low strings, taiko and frame drums, ticking clock percussion, solo cello, huge orchestral hits, silence before the hits, no synths"
+  mood: "warm music box that cracks into fire, dread under the gate, grief when time slips, then resolve and adventure"
+
+voice:
+  engine: kokoro
+  voice: am_michael
+  language: en
+
+capture:
+  mode: realtime
+  screen: "Capture screen 0"
+  crop: [464, 229, 2016, 1134]          # khung 16:9 giữa viewport Studio (trailer calibrate, màn 3440×1440)
+  motion_blur: false
+
+brand:
+  font: Oswald
+  display: League Gothic               # chữ cao, hẹp như thẻ tiêu đề của trailer gốc (EB Garamond nếu muốn giống bản đề xuất)
+  color: "#ff7a2e"                     # đỏ cam của rune trên cổng (bảng màu trong bản đề xuất đổi tên)
+  # logo: assets/logo.png              # ĐỔI: logo game (PNG nền trong suốt) để thay chữ ở cảnh logo
+  cta: JOIN OUR DISCORD                # ĐỔI nếu cần
+  # url: discord.gg/your-server
+
+segments:
+  # ── PROLOGUE: 07:23 sáng, tờ giấy, cánh cổng, đáy nghĩa địa (cảnh dựng, không gameplay) ──
+  - id: studio-logo
+    chapter: Prologue
+    cue: "cold open: silence, a music box plays three notes and stops"
+    shots:
+      - { id: logo_black, source: black, length: 2.27 }
+    title: { text: "SE370 TEAM 1", style: chapter, at: 0.2, length: 2 }
+
+  - id: spell-card
+    chapter: false
+    cue: "first orchestral hit with choir, then a held drone"
+    shots:
+      - { id: card_black, source: black, length: 2.83 }
+    title: { text: "DO NOT READ ALOUD.", sub: "07:23 AM", style: card, at: 0, length: 2.83 }   # dòng cảnh báo ở góc tờ thần chú
+    sfx: [{ file: assets/sfx/sfx-256594008-15.wav, at: 0 }, { file: assets/sfx/sfx-333432442-19.wav, at: 0, volume: 0.8 }]
+
+  - id: the-fall
+    chapter: false
+    cue: "drive: taiko and low strings at full speed, brass stabs on the cuts"
+    shots:
+      - { id: fall_01, scene: the_fall, from: 0, lighting: street_day, label: "street: the road melts, a gate opens beneath him", length: 1 }
+      - { id: fall_02, scene: the_fall, from: 1, lighting: underworld, label: "insert: his hand grips the pink paper star", length: 1.03 }
+      - { id: fall_03, scene: the_fall, from: 2.03, lighting: underworld, label: "falling through a fire sky, spire far below", length: 0.8 }
+      - { id: fall_04, scene: the_fall, from: 2.83, lighting: underworld, label: "lands hard on the graveyard, dust burst", length: 0.7 }
+      - { id: fall_05, scene: the_fall, from: 3.53, lighting: underworld, label: "the Cursed Gate: horned skull, ember runes", length: 0.9 }
+      - { id: fall_06, scene: the_fall, from: 4.43, lighting: underworld, label: "Raider eyes glow between the graves", length: 1.03 }
+      - { id: fall_07, scene: the_fall, from: 5.46, lighting: underworld, label: "Raider pounces, he rolls away", length: 1 }
+      - { id: fall_08, scene: the_fall, from: 6.46, lighting: underworld, label: "his face in firelight, breathing hard", length: 1.1 }
+      - { id: fall_09, scene: the_fall, from: 7.56, lighting: underworld, label: "he blocks a Raider rake", length: 1 }
+      - { id: fall_10, scene: the_fall, from: 8.56, lighting: underworld, label: "punch, punch, kick: Raider knocked back", length: 1.43 }
+      - { id: fall_11, scene: the_fall, from: 9.99, lighting: underworld, label: "white impact flash", length: 0.43 }
+      - { id: fall_12, scene: the_fall, from: 10.42, lighting: underworld, label: "Raider bursts into soul wisps", length: 0.77 }
+      - { id: fall_13, scene: the_fall, from: 11.19, lighting: underworld, label: "a Raider pack crawls out of the graves (wide)", length: 1.33 }
+      - { id: fall_14, scene: the_fall, from: 12.52, lighting: underworld, label: "low angle: he rises with a glowing soul orb", length: 1.43 }
+      - { id: fall_15, scene: the_fall, from: 13.95, lighting: underworld, label: "the orb flares: his first move", length: 1.27 }
+    sfx: [{ file: assets/sfx/sfx-91675905-5.wav, at: 0, volume: 0.7 }, { file: assets/sfx/sfx-323618283-18.wav, at: 5.47 }, { file: assets/sfx/sfx-908066571-44.wav, at: 9.69 }, { file: assets/sfx/sfx-543668463-33.wav, at: 11.78 }, { file: assets/sfx/sfx-684564098-35.wav, at: 12.66, volume: 0.9 }]
+
+  - id: gate-light
+    chapter: false
+    out: white                          # ánh sáng sau khe cửa nuốt cả khung hình
+    cue: "choir swells, strings hold one chord"
+    shots:
+      - { id: gate_push, scene: gate_light, from: 0, lighting: underworld, label: "slow push-in: light through the gate doors, a giant shape in front", length: 5.5 }
+    sfx: [{ file: assets/sfx/sfx-112990964-7.wav, at: 4.02, volume: 0.8 }]
+
+  - id: gatekeeper
+    chapter: false
+    transition: white
+    cue: "dark: low brass and choir, war drums, a clock ticking under it"
+    shots:
+      - { id: gk_01, scene: gatekeeper, from: 0, lighting: underworld, label: "silhouette: The Gatekeeper, horned skull", length: 1.2 }
+      - { id: gk_02, scene: gatekeeper, from: 1.2, lighting: underworld, label: "he charges at it", length: 0.77 }
+      - { id: gk_03, scene: gatekeeper, from: 1.97, lighting: underworld, label: "one backhand: he flies (slow motion)", length: 2.13 }
+      - { id: gk_04, scene: gatekeeper, from: 4.1, lighting: underworld, label: "its cracks leak clock-face light (close)", length: 1.8 }
+      - { id: gk_05, scene: gatekeeper, from: 5.9, lighting: underworld, label: "wide: him tiny before it, gate glowing behind", length: 2.6 }
+      - { id: gk_06, scene: gatekeeper, from: 8.5, lighting: underworld, label: "stomp, sparks, he is pinned", length: 0.77 }
+      - { id: gk_07, scene: gatekeeper, from: 9.27, lighting: underworld, label: "flash: a blade slides out of a cane", length: 0.73 }
+      - { id: gk_08, scene: gatekeeper, from: 10, lighting: underworld, label: "Warden lands between them, blade drawn", length: 2.13 }
+    sfx: [{ file: assets/sfx/sfx-333432442-19.wav, at: 0 }, { file: assets/sfx/sfx-323618283-18.wav, at: 8.5 }]
+
+  - id: skull-eyes
+    chapter: false
+    out: white
+    cue: "rise: everything climbs into one note"
+    shots:
+      - { id: skull_eyes, scene: skull_eyes, from: 0, lighting: underworld, label: "the skull atop the gate opens its eyes, red as coals", length: 1.93 }
+    sfx: [{ file: assets/sfx/sfx-112990964-7.wav, at: 0.45 }]
+
+  # ── THE WARDEN: tỉnh dậy ở Windward Isles, luật thời gian, chữ đập lên hình ──
+  - id: warden
+    chapter: The Warden
+    transition: white
+    cue: "breakdown: solo cello over soft strings and a ticking clock, then the drums return"
+    shots:
+      - { id: wake_haze, scene: warden, from: 0, lighting: isles, label: "he wakes on Windward Isles in white haze", length: 2.47 }
+      - { id: war_01, scene: warden, from: 2.47, lighting: isles, label: "Warden: faded cloak, dead wristwatch", length: 2.4 }
+      - { id: war_02, scene: warden, from: 4.87, lighting: isles, label: "his watch hands spin like mad", length: 2.07 }
+      - { id: war_03, scene: warden, from: 6.94, lighting: isles, label: "he understands (close-up, tears)", length: 1.47 }
+      - { id: war_04, scene: warden, from: 8.41, lighting: isles, label: "her blade hits his guard (close)", length: 0.53 }
+      - { id: war_05, scene: warden, from: 8.94, lighting: isles, label: "feet slide on the training yard (close)", length: 1.13 }
+      - { id: war_06, scene: warden, from: 10.07, lighting: isles, label: "he leaps at Warden", length: 1 }
+      - { id: war_07, scene: warden, from: 11.07, lighting: isles, label: "sparring clash, slow motion", length: 1.9 }
+      - { id: war_08, scene: warden, from: 12.97, lighting: isles, label: "he hits the ground, she sheathes her blade", length: 0.93 }
+    sfx: [{ file: assets/sfx/sfx-407231302-21.wav, at: 0.24, volume: 0.9 }, { file: assets/sfx/sfx-908066571-44.wav, at: 8.4 }, { file: assets/sfx/sfx-543668463-33.wav, at: 11.07 }]
+
+  - id: one-day-slam
+    chapter: false
+    cue: "big hit"
+    shots:
+      - { id: slam_freeze, scene: time_cards, from: 0, lighting: isles, label: "freeze frame: Warden's dead watch", length: 1.43 }
+    title: { text: "ONE DAY", style: slam, at: 0.1, length: 1.33 }
+    sfx: [{ file: assets/sfx/sfx-333432442-19.wav, at: 0.1 }, { file: assets/sfx/sfx-323618283-18.wav, at: 0.1 }]
+
+  - id: one-day
+    chapter: false
+    cue: "held breath: choir only"
+    shots:
+      - { id: gate_still, scene: time_cards, from: 1.43, lighting: underworld, label: "the Cursed Gate, far below, still (wide)", length: 2.87 }
+    title: { text: "ONE DAY DOWN HERE", style: chapter, echo: "1 DAY", at: 0.2, length: 2.67 }   # lời Warden
+    sfx: [{ file: assets/sfx/sfx-126838850-9.wav, at: 0, volume: 0.6 }]
+
+  - id: one-month
+    chapter: false
+    cue: "near silence, a music box winds down, one sting"
+    shots:
+      - { id: empty_seat, scene: time_cards, from: 4.3, lighting: hall, label: "school hall, 7 PM: the front-row seat stays empty", length: 3.43 }
+    title: { text: "ONE MONTH UP THERE", style: chapter, echo: "1 MONTH", at: 0.3, length: 3.13 }
+    sfx: [{ file: assets/sfx/sfx-256594008-15.wav, at: 0.31, volume: 0.8 }]
+
+  # ── WINDWARD ISLES: gameplay thật, chỉ những gì game đã có ──
+  - id: isles-reveal
+    chapter: Windward Isles
+    cue: "adventure theme starts: bright strings and full drums"
+    shots:
+      - { id: reveal_01, source: placeholder, label: "party of four fights Raiders on the island", color: "#8aa0b0", length: 2.93 }
+      - { id: reveal_02, source: placeholder, label: "sky island village and castle gate (logo plate)", color: "#6a7a90", length: 2.67 }
+    title: { text: "", style: logo, at: 2.5, length: 3.1 }   # chữ = title ở trên, hoặc brand.logo
+    sfx: [{ file: assets/sfx/sfx-684564098-35.wav, at: 0 }, { file: assets/sfx/sfx-91675905-5.wav, at: 2.3, volume: 0.7 }]
+
+  - id: isles
+    chapter: false
+    cue: "drive: adventure theme, a new idea every cut"
+    shots:
+      - { id: isle_01, source: placeholder, label: "night: lanterns light the village", color: "#1f2a44", length: 2.73 }
+      - { id: isle_02, source: placeholder, label: "party board, four players step into the gate", color: "#5a4a6a", length: 2.67 }
+      - { id: isle_03, source: placeholder, label: "arena: doors slam, a Raider pack pounces", color: "#4a3a3a", length: 3.1 }
+      - { id: isle_04, source: placeholder, label: "a monster's soul pulled out: a new move", color: "#4a6a8a", length: 2.4 }
+      - { id: isle_05, source: placeholder, label: "riding the wind tunnel up to the hideout (wide)", color: "#7aa0b8", length: 2.73 }
+      - { id: isle_06, source: placeholder, label: "the Brute: the whole party takes it down", color: "#5a4a3a", length: 5.07 }
+    sfx: [{ file: assets/sfx/sfx-323618283-18.wav, at: 0.07, volume: 0.8 }]
+
+  - id: daisy
+    chapter: false
+    out: black
+    cue: "drop to the music box alone, then a deep hit when the eyes open"
+    shots:
+      - { id: daisy_01, scene: daisy, from: 0, lighting: gate_night_close, label: "white daisy pinned on his torn cloak (close)", length: 1.67 }
+      - { id: daisy_02, scene: daisy, from: 1.67, lighting: gate_night, label: "he looks up: the skull's eyes ignite", length: 1.97 }
+    sfx: [{ file: assets/sfx/sfx-407231302-21.wav, at: 1.68 }]
+
+  # ── RELEASE: logo, dòng ra mắt, màn studio ──
+  - id: release
+    chapter: Release
+    cue: "two seconds of silence, final hit, ring out"
+    shots:
+      - { id: rel_black, source: black, length: 2.57 }
+      - { id: rel_logo, source: black, length: 2.4 }
+      - { id: rel_star, scene: rel_star, from: 0, lighting: gate_night, label: "a pink paper star falls onto the gate steps", length: 1.6 }
+      - { id: rel_black2, source: black, length: 1.13 }
+    title: { text: "", sub: "COMING SOON TO ROBLOX", style: logo, at: 2.56, length: 3.2 }   # ĐỔI: ngày ra mắt khi đã chốt
+    sfx: [{ file: assets/sfx/sfx-333432442-19.wav, at: 2.38 }, { file: assets/sfx/sfx-256594008-15.wav, at: 2.4, volume: 0.8 }, { file: assets/sfx/sfx-126838850-9.wav, at: 4.96, volume: 0.6 }]
+
+  - id: studio-outro
+    chapter: false
+    cue: "short studio sting, then fade out"
+    shots:
+      - { id: outro_01, source: placeholder, label: "SE370 Team 1 logo sting", color: "#3a2a4a", length: 0.43 }
+      - { id: outro_02, source: placeholder, label: "SE370 Team 1 logo sting", color: "#2a1f3a", length: 0.5 }
+      - { id: outro_03, scene: outro_end, from: 0, lighting: gate_night, label: "end card: the gate at night", length: 6.67 }
+    title: { style: cta, at: 0.93, length: 6.67 }
+    sfx: [{ file: assets/sfx/sfx-256594008-15.wav, at: 0.17, volume: 0.7 }]

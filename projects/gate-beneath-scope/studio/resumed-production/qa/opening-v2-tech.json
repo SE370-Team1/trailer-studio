@@ -1,0 +1,65 @@
+{
+  "filename": "opening-review-v2-snapshot.mp4",
+  "sha256": "5a737813a53259bc364a7645a9c0e6f3e5557a44c6739f518d82adacdb8d8f8f",
+  "wanted_seconds": "24",
+  "picture_frames": 720,
+  "size": [
+    1920,
+    804
+  ],
+  "timestamps_offgrid_total": 625,
+  "first_offgrid": [
+    95,
+    96,
+    97,
+    98,
+    99
+  ],
+  "audio": {
+    "codec": "aac",
+    "channels": 2,
+    "rate": "48000",
+    "start": "0.000000",
+    "duration": "24.000000",
+    "levels": {
+      "input_i": "-16.59",
+      "input_tp": "-2.85",
+      "input_lra": "3.20"
+    }
+  },
+  "technical_checks": {
+    "1920x804 square pixels": true,
+    "30fps": false,
+    "frame count": true,
+    "contiguous presentation times starting zero": false,
+    "exact picture duration": false,
+    "container duration within one frame": true,
+    "compatible h264 yuv420p": true,
+    "AAC stereo and covers picture": true,
+    "audible finite programme": true,
+    "true peak below digital full scale": true,
+    "full picture decodes": true
+  },
+  "technical_pass": false,
+  "needs_visual_review_for_black_or_freeze": [
+    "lavfi.freezedetect.freeze_start: 5.366",
+    "lavfi.freezedetect.freeze_duration: 2.633333",
+    "lavfi.freezedetect.freeze_end: 7.999333"
+  ],
+  "needs_audio_review_for_silence": [],
+  "advisories": [],
+  "contact_sheet_timecodes_seconds": [
+    0.3,
+    2.4,
+    4.5,
+    6.0,
+    8.5,
+    11.0,
+    13.0,
+    15.5,
+    19.0,
+    21.7,
+    23.6
+  ],
+  "editorial_status": "NOT AUTOMATED: human/model picture inspection and source/rights reconciliation still required."
+}

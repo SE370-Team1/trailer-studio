@@ -1,0 +1,80 @@
+{
+  "audio/acted-opening/stems/01-piano.wav": {
+    "sha256": "619e4d086275faa8061d03eeb18639eb565d74925ecb1a593b3ec0682e159809",
+    "stream": {
+      "codec_name": "pcm_s24le",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "47.551474"
+    }
+  },
+  "audio/acted-opening/stems/02-flute.wav": {
+    "sha256": "de911bb46d31c05bcc9c981ac294bd115d7987273a2deae9d4cda9cd73546b8f",
+    "stream": {
+      "codec_name": "pcm_s24le",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "47.551474"
+    }
+  },
+  "audio/acted-opening/stems/03-cajon-aligned.wav": {
+    "sha256": "a03f6cc51c1a538a2d0ab0ab7a5144386fed93f93006f2585a35432b04bae7d5",
+    "stream": {
+      "codec_name": "pcm_s24le",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "47.551474"
+    }
+  },
+  "audio/piano-score-review.wav": {
+    "sha256": "15f16198c1e21856b16ac7375303c67bd473f7260c338841d4a1e87c074a42a5",
+    "stream": {
+      "codec_name": "pcm_s24le",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "177.000000"
+    }
+  },
+  "audio/bowed-strings-score-review.wav": {
+    "sha256": "21b80f5a0f3b929898d90b2fc68ec8f70cb838a29fd28340e153ac4cdd62936b",
+    "stream": {
+      "codec_name": "pcm_s24le",
+      "sample_rate": "44100",
+      "channels": 2,
+      "duration": "177.000000"
+    }
+  },
+  "audio/cc0/ambience/falling-leaves-wilfredor-commons.wav": {
+    "sha256": "858d8965c77ec52b975d8d077728e874b79522c4815cbdcd83556447d66e508a",
+    "stream": {
+      "codec_name": "pcm_s32le",
+      "sample_rate": "96000",
+      "channels": 2,
+      "duration": "157.964000"
+    }
+  },
+  "audio/cc0/ambience/leaves-rustling-lunchmoney-378725-preview.mp3": {
+    "sha256": "c5bbdbbe3d2ed12271af1a4fd3e58a27a02ac10ece96c1ac4d1f9e4de24f4ee5",
+    "stream": {
+      "codec_name": "mp3",
+      "sample_rate": "48000",
+      "channels": 1,
+      "duration": "36.108000",
+      "side_data_list": [
+        {}
+      ]
+    }
+  },
+  "audio/cc0/ambience/wind-in-trees-samuelgremaud-547472-preview.mp3": {
+    "sha256": "1e1a8479c6925c9ab35b9cf5f64c63fd448e284042da9a1d27cae5320d4bbc26",
+    "stream": {
+      "codec_name": "mp3",
+      "sample_rate": "48000",
+      "channels": 2,
+      "duration": "23.069771",
+      "side_data_list": [
+        {}
+      ]
+    }
+  }
+}

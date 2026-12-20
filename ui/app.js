@@ -16,9 +16,8 @@ const STEPS = {
   validate: ['Kiểm tra', 'đọc kịch bản, báo lỗi'],
   voice: ['Giọng đọc', 'tạo lời thoại và mốc chữ'],
   capture: ['Quay cảnh', 'lấy cảnh từ Roblox Studio, file, giữ chỗ'],
-  mix: ['Âm thanh', 'nhạc, thoại, hiệu ứng, cân âm lượng'],
-  compose: ['Dựng', 'tạo dự án HyperFrames'],
-  render: ['Xuất video', 'MP4, chapter YouTube, phụ đề'],
+  sound: ['Âm nhạc', 'viết nhạc dàn nhạc theo bản dựng'],
+  compose: ['Lên timeline', 'mỗi cảnh, chữ, tiếng là một clip sửa được'],
 }
 const STATE_TEXT = { '': 'Chờ', running: 'Đang chạy', done: 'Xong', failed: 'Lỗi' }
 
@@ -65,7 +64,7 @@ async function loadProjects(select) {
   setJob(r.job)
   drawSteps(r.steps)
   if (state.project) await loadProject()
-  else $('#strips').innerHTML = `<li class="empty"><h2>Chưa có dự án</h2><p>Tạo dự án đầu tiên từ mẫu trailer 3 phút.</p><button class="primary" onclick="document.getElementById('newProject').click()">Tạo dự án</button></li>`
+  else $('#strips').innerHTML = `<li class="empty"><h2>Chưa có dự án</h2><p>Chọn thể loại và độ dài, studio sẽ lên sẵn bản cắt đầu tiên.</p><button class="primary" onclick="document.getElementById('newProject').click()">Tạo dự án</button></li>`
 }
 
 async function loadProject() {
@@ -98,6 +97,12 @@ function kindOf(s, i, n) {
 }
 const pad2 = n => String(n).padStart(2, '0')
 
+// A hand edit is a clip id (shot-a, title-hook, sfx-hook-1) or a clip's own file (compositions/title-hook.html).
+function editOf(edit, id) {
+  const clip = edit.replace(/^compositions\//, '').replace(/\.html$/, '')
+  const seg = state.data.project.segments.find(s => s.id === id)
+  return seg.shots.some(x => clip === `shot-${x.id}` || clip === `tag-${x.id}`) || new RegExp(`^(title|fx|cap|vo|sfx)-${id}(-(\\d+|in|out))?$`).test(clip)
+}
 function marksOf(s, d) {
   const out = []
   if (s.vo) {
@@ -112,7 +117,7 @@ function marksOf(s, d) {
     else if (ph) out.push(['warn', 'alert', `${ph} giữ chỗ`])
     else out.push(['ok', 'check', `Cảnh ${shots.length}`])
   }
-  if (d.studioEdits?.includes(`compositions/${s.id}.html`)) out.push(['ok', 'pen', 'Đã chỉnh tay'])
+  if (d.studioEdits?.some(x => editOf(x, s.id))) out.push(['ok', 'pen', 'Đã chỉnh tay'])
   return out
 }
 
@@ -123,7 +128,7 @@ function drawRuler(p) {
   $$('#ruler .r').forEach(el => (el.onclick = () => select(el.dataset.id, true)))
   const step = total > 120 ? 30 : total > 40 ? 10 : 5
   let ticks = ''
-  for (let t = 0; t <= total + 0.01; t += step) ticks += `<span>${mmss(t)}</span>`
+  for (let t = 0; t <= total + 0.01; t += step) ticks += `<span style="left: ${((t / total) * 100).toFixed(2)}%">${mmss(t)}</span>`
   let el = $('#ruler').nextElementSibling
   if (!el?.classList.contains('ticks')) { el = document.createElement('div'); el.className = 'ticks'; el.setAttribute('aria-hidden', 'true'); $('#ruler').after(el) }
   el.innerHTML = ticks
@@ -133,6 +138,10 @@ const CHAPTER_WARN = /^chapter "(.*)" is ([\d.]+)s; YouTube needs 10s or more$/
 function viWarning(w) {
   const m = w.match(/^cut into (.+) at ([\d.]+)s is (\d+) frames off the beat \(([\d.]+)s\)$/)
   if (m) return `Cắt vào cảnh ${m[1]} lúc ${m[2]}s lệch beat nhạc ${m[3]} khung hình (beat gần nhất ở ${m[4]}s).`
+  const n = w.match(/^the film is ([\d.]+)s but length asks for ([\d.]+)s$/)
+  if (n) return `Phim đang dài ${n[1]}s, bạn muốn ${n[2]}s. Đổi độ dài các cảnh, hoặc sửa độ dài mong muốn trong Phong cách phim.`
+  const g = w.match(/: (.+) has no letters (.+); they will show in another font$/)
+  if (g) return `Font ${g[1]} thiếu chữ ${g[2]}, các chữ này sẽ hiện bằng font khác.`
   return w
 }
 function drawProblems(d) {
@@ -198,6 +207,7 @@ function select(id, focusStrip = false) {
   drawDetail()
 }
 
+const sfxName = f => (f.kit ? `${f.kit} (bộ dàn nhạc)` : f.file.split('/').pop())
 function drawDetail() {
   const d = state.data
   const p = d?.project
@@ -226,9 +236,9 @@ function drawDetail() {
   const form = $('#segForm')
   const sfx = s.sfx.map(f => ({ ...f }))
   const drawSfx = () => {
-    $('#sfxList').innerHTML = sfx.length ? sfx.map((f, k) => `<li>${icon('music')}<span class="grow" title="${esc(f.file)}">${esc(f.file.split('/').pop())}</span>
-      <label class="field inline">Lúc <input type="number" class="sfxAt" data-k="${k}" min="0" max="${s.duration}" step="0.05" value="${f.at}" aria-label="Thời điểm phát ${esc(f.file.split('/').pop())}, giây"> s</label>
-      <button type="button" class="ghost danger sfxDel" data-k="${k}" aria-label="Bỏ ${esc(f.file.split('/').pop())}">Bỏ</button></li>`).join('')
+    $('#sfxList').innerHTML = sfx.length ? sfx.map((f, k) => `<li>${icon('music')}<span class="grow" title="${esc(sfxName(f))}">${esc(sfxName(f))}</span>
+      <label class="field inline">Lúc <input type="number" class="sfxAt" data-k="${k}" min="0" max="${s.duration}" step="any" value="${Math.round(f.at * 1000) / 1000}" aria-label="Thời điểm ${f.align === 'hit' ? 'đỉnh tiếng' : 'bắt đầu phát'} của ${esc(sfxName(f))}, giây"> s</label>
+      <button type="button" class="ghost danger sfxDel" data-k="${k}" aria-label="Bỏ ${esc(sfxName(f))}">Bỏ</button></li>`).join('')
       : '<li class="meta">Chưa có. Thêm tiếng đòn đánh, tiếng vút hay tiếng hô từ thư viện.</li>'
     for (const el of $$('.sfxAt')) el.oninput = () => { sfx[+el.dataset.k].at = Number(el.value) || 0 }
     for (const el of $$('.sfxDel')) el.onclick = () => { sfx.splice(+el.dataset.k, 1); drawSfx(); form.oninput(); $('#addSfx').focus() }
@@ -283,7 +293,7 @@ function setJob(label) {
   $('#jobPill').textContent = label ? 'Đang chạy' : 'Rảnh'
   $('#jobPill').className = `pill ${label ? 'busy' : ''}`
   $('#jobPill').title = label ? `Đang chạy: ${label}` : ''
-  $$('[data-step], #buildAll, #capSeg').forEach(b => (b.disabled = !!label))
+  $$('[data-step], #buildAll, #capSeg, .openExport').forEach(b => (b.disabled = !!label))
   $('#jobStrip').hidden = !label
   if (label) $('#jobLabel').textContent = `Đang chạy: ${label}`
 }
@@ -302,19 +312,21 @@ function logLine(line) {
 async function run(step, extra = {}) {
   $('#log').innerHTML = ''
   setProgress(0)
-  try { await api('/ts/api/run', { method: 'POST', body: { p: state.project, step, quality: $('#quality').value, force: $('#force').checked, ...extra } }) }
-  catch (e) { logLine('✗ ' + e.message) }
+  try { await api('/ts/api/run', { method: 'POST', body: { p: state.project, step, force: $('#force').checked, ...extra } }) }
+  catch (e) { logLine('✗ ' + e.message); return false }
+  return true
 }
 function drawOutput(d) {
   const mp4 = d.outputs.find(o => o.name.endsWith('.mp4'))
-  if (!mp4) { $('#output').innerHTML = '<p class="meta">Chưa có video. Bấm Build để xuất bản đầu tiên.</p>'; return }
+  if (!mp4) { $('#output').innerHTML = '<p class="meta">Chưa có video nào được xuất. Build đưa phim lên timeline; khi ưng, bạn tự bấm Xuất video.</p><div class="row"><button type="button" class="ghost openExport">Xuất video…</button></div>'; wireExport(); return }
   const base = `/files/${enc(state.project)}/out/`
   $('#output').innerHTML = `
-    <h3>Video mới nhất</h3>
+    <div class="row between"><h3>Video mới nhất</h3><button type="button" class="ghost openExport">Xuất video…</button></div>
     <video controls preload="metadata" src="${base}${enc(mp4.name)}?t=${mp4.mtime}"></video>
     <div class="files">${d.outputs.map(o => `<a href="${base}${enc(o.name)}" target="_blank" rel="noopener">${esc(o.name)}</a>`).join('')}</div>
     <label class="field"><span>Chapter cho mô tả YouTube</span><textarea id="chapters" rows="${Math.min(10, d.chapters.count + 1)}" readonly>${esc(d.chapters.text)}</textarea></label>
     <div class="row"><button type="button" id="copyChapters" class="ghost">${icon('copy')}Chép chapter</button><span id="chapCopied" class="copied" aria-live="polite"></span></div>`
+  wireExport()
   $('#copyChapters').onclick = () => copy(d.chapters.text, $('#chapCopied'))
 }
 async function copy(text, out) {
@@ -338,11 +350,17 @@ function connect() {
     }
     if (type === 'job') {
       setJob(data.state === 'start' ? data.label : null)
-      if (data.state === 'start') { state.steps = {}; drawSteps(Object.keys(STEPS)) }
+      if (data.state === 'start') { state.steps = {}; setProgress(0); drawSteps(Object.keys(STEPS)) }
       else {
         for (const [k, v] of Object.entries(state.steps)) if (v === 'running') stepState(k, data.state === 'error' ? 'failed' : 'done')
         loadProject()
-        if (state.editFor) reloadEditor()
+        // Only steps that write the timeline reload the editor; an export leaves it as you left it.
+        const what = String(data.label).split(' ')[0]
+        if (state.editFor && ['build', 'compose'].includes(what)) reloadEditor()
+        if (data.state === 'done' && what === 'build' && state.builtHere && state.view === 'board' && !state.dirty) setView('edit')
+        if (data.state === 'done' && what === 'export') $('#editNote').textContent = 'Đã xuất xong. Video nằm trong Bảng phân cảnh, mục Video mới nhất.'
+        state.builtHere = false
+        if (state.view === 'library' && state.lib === 'music') refreshMusic()
       }
     }
     if (type === 'yaml-changed' && data.p === state.project) {
@@ -368,8 +386,8 @@ async function openEditor() {
   const edits = state.data?.studioEdits ?? []
   $('#editReset').hidden = !edits.length
   $('#editNote').textContent = edits.length
-    ? `Đã chỉnh tay: ${edits.join(', ')}. Các chỉnh sửa này được giữ khi build lại.`
-    : 'Chỉnh timeline, chữ và hiệu ứng trong HyperFrames Studio. Các chỉnh sửa được giữ khi build lại.'
+    ? `Đã chỉnh tay ${edits.length} mục: ${edits.slice(0, 5).join(', ')}${edits.length > 5 ? '…' : ''}. Được giữ khi build lại.`
+    : 'Mỗi cảnh, dòng chữ, tiếng động và nhạc là một clip. Kéo, cắt, xoá tuỳ ý; chỉnh sửa được giữ khi build lại.'
   if (state.editFor === state.project && frame.querySelector('iframe')) return
   frame.innerHTML = '<div class="empty"><p>Đang mở HyperFrames Studio…</p></div>'
   try {
@@ -379,8 +397,8 @@ async function openEditor() {
     $('#editPopout').href = r.direct + '/' + r.url.replace(/^\/hf\//, '')
   } catch (e) {
     state.editFor = null
-    frame.innerHTML = `<div class="empty"><h2>Chưa mở được trình chỉnh sửa</h2><p>${esc(e.message)}</p><p>Nếu dự án chưa được dựng, hãy chạy bước <b>Dựng</b> hoặc <b>Build</b> trước.</p><button type="button" class="primary" id="composeNow">Dựng ngay</button></div>`
-    $('#composeNow').onclick = () => { setView('board'); run('build', { until: 'compose' }) }
+    frame.innerHTML = `<div class="empty"><h2>Chưa mở được trình chỉnh sửa</h2><p>${esc(e.message)}</p><p>Nếu dự án chưa được dựng, hãy bấm <b>Build</b> trước.</p><button type="button" class="primary" id="composeNow">Dựng ngay</button></div>`
+    $('#composeNow').onclick = () => { setView('board'); buildAll() }
   }
 }
 function reloadEditor() { const f = $('#editFrame iframe'); if (f) f.src = f.src }
@@ -388,6 +406,83 @@ $('#editReload').onclick = reloadEditor
 $('#editReset').onclick = async () => {
   if (!confirm('Bỏ mọi chỉnh tay trong HyperFrames Studio và dựng lại từ kịch bản? Không hoàn tác được.')) return
   await run('compose', { reset: true })
+}
+
+// ---------- export, style ----------
+function fail(el, message) { el.textContent = message; el.hidden = !message }
+function wireExport() {
+  for (const b of $$('.openExport')) { b.disabled = !!state.job; b.onclick = () => { fail($('#exportErr'), ''); $('#exportDlg').showModal() } }
+}
+wireExport()
+$('#exportCancel').onclick = () => $('#exportDlg').close()
+$('#exportForm').onsubmit = async e => {
+  e.preventDefault()
+  try {
+    $('#log').innerHTML = ''
+    await api('/ts/api/run', { method: 'POST', body: { p: state.project, step: 'export', quality: $('#quality').value, maxMB: $('#maxMB').value || null } })
+    $('#exportDlg').close()
+    $('#editNote').textContent = 'Đang xuất video… tiến độ ở Bảng phân cảnh. Đừng sửa timeline cho đến khi xong.'
+  } catch (err) { fail($('#exportErr'), err.message) }
+}
+const buildAll = async () => { state.builtHere = await run('build') }
+
+let styles = null
+async function loadStyles() {
+  if (styles) return styles
+  styles = await api('/ts/api/style')
+  const sheet = document.createElement('style')
+  sheet.textContent = styles.fonts.filter(f => f.url).map(f => `@font-face { font-family: "${f.family}"; src: url("${f.url}"); font-weight: 100 900; font-display: swap; }`).join('\n')
+  document.head.append(sheet)
+  const genres = styles.genres.map(g => `<option value="${g.id}">${esc(g.label)}</option>`).join('')
+  $('#newGenre').innerHTML = genres
+  $('#stGenre').innerHTML = '<option value="">Chưa chọn</option>' + genres
+  $('#stLook').innerHTML = '<option value="none">Giữ nguyên màu gốc</option>' + styles.looks.map(l => `<option value="${l.id}">${esc(l.label)}</option>`).join('')
+  $('#stFont').innerHTML = styles.fonts.map(f => `<option>${esc(f.family)}</option>`).join('')
+  return styles
+}
+function drawFonts(chosen) {
+  const g = styles.genres.find(x => x.id === $('#stGenre').value)
+  const list = $('#stAll').checked || !g ? styles.fonts : styles.fonts.filter(f => f.genres.includes(g.id) || f.family === g.display || g.alts.includes(f.family) || f.family === chosen)
+  const text = state.data.project.title || 'The Gate'
+  $('#stFonts').innerHTML = list.map(f => `<label class="fontcard"><input type="radio" name="display" value="${esc(f.family)}"${f.family === chosen ? ' checked' : ''}><span class="sample" style="font-family: '${esc(f.family)}', sans-serif${f.caps ? '; text-transform: uppercase' : ''}" aria-hidden="true">${esc(text)}</span><span class="fam">${esc(f.family)}${f.url ? '' : ' · không xem trước được'}</span></label>`).join('')
+  $('#stFonts input:checked')?.closest('label').scrollIntoView({ block: 'nearest' })
+}
+const pickedFont = () => $('#stFonts input:checked')?.value
+$('#styleBtn').onclick = async () => {
+  if (!state.data) return
+  await loadStyles()
+  const p = state.data.project
+  fail($('#styleErr'), '')
+  $('#stGenre').value = p.genre ?? ''
+  $('#stLength').value = p.target ? (p.target % 60 || p.target < 60 ? (p.target < 60 ? String(p.target) : mmss(p.target)) : mmss(p.target)) : ''
+  $('#stLook').value = p.look ?? 'none'
+  $('#stFont').value = p.brand.font
+  $('#stColor').value = p.brand.color
+  $('#stLetter').checked = !!p.letterbox
+  $('#stAll').checked = !p.genre
+  drawFonts(p.brand.display)
+  $('#styleDlg').showModal()
+}
+$('#stAll').onchange = () => drawFonts(pickedFont())
+$('#stGenre').onchange = () => {
+  const g = styles.genres.find(x => x.id === $('#stGenre').value)
+  if (!g) { drawFonts(pickedFont()); return }
+  $('#stLook').value = g.look; $('#stFont').value = g.font; $('#stColor').value = g.color; $('#stLetter').checked = !!g.letterbox
+  $('#stAll').checked = false
+  drawFonts(g.display)
+}
+$('#styleCancel').onclick = () => $('#styleDlg').close()
+$('#styleForm').onsubmit = async e => {
+  e.preventDefault()
+  const p = state.data.project, genre = $('#stGenre').value
+  const body = { p: state.project, length: $('#stLength').value.trim(), look: $('#stLook').value, letterbox: $('#stLetter').checked ? p.letterbox || 2.39 : false, display: pickedFont() ?? p.brand.display, font: $('#stFont').value || p.brand.font, color: $('#stColor').value }
+  if (genre && genre !== p.genre) body.genre = genre // only a change of genre re-tunes the score
+  try {
+    const r = await api('/ts/api/style', { method: 'PUT', body })
+    if (!r.saved) { fail($('#styleErr'), 'Chưa lưu: ' + r.errors.join(' · ')); return }
+    $('#styleDlg').close()
+    await loadProject()
+  } catch (err) { fail($('#styleErr'), err.message) }
 }
 
 // ---------- library ----------
@@ -508,7 +603,16 @@ async function refreshMusic() {
   try {
     const [m, lib] = await Promise.all([api(`/ts/api/music?p=${enc(state.project)}`), api('/ts/api/audio?role=music')])
     const b = m.brief
+    const own = m.engine === 'orchestra' && !m.file
+    const v = Date.now(), at = `/files/${enc(state.project)}/.trailer/audio/`
     box.innerHTML = `<div class="brief">
+      <div class="box"><h3>Dàn nhạc của studio</h3>
+        <p class="meta">Nhạc viết riêng theo bản dựng, chơi bằng bản thu nhạc cụ thật (dây, kèn, trống, chuông), không dùng âm tổng hợp. Mỗi lần cắt lại phim, nhạc được viết lại cho khớp.</p>
+        ${!m.orchestra ? '<div class="note warn">' + icon('alert') + '<span>Chưa cài dàn nhạc. Chạy <code>node bin/trailer.js sfx setup</code> một lần (tải khoảng 1,4 GB).</span></div>'
+          : own ? (m.written ? `<audio controls preload="none" src="${at}score.wav?t=${v}"></audio>` : '<p class="meta">Chưa viết. Bấm Build để viết nhạc.</p>') + `<div class="row wrap"><button type="button" id="otherTune" class="ghost"${state.job ? ' disabled' : ''}>${icon('refresh')}Viết bản khác</button>${m.written ? `<a class="btn ghost" href="${at}score.mid" download="${esc(state.project)}-score.mid">${icon('music')}Tải MIDI để sửa trong GarageBand</a>` : ''}</div>`
+          : `<p class="meta">${m.file ? `Phim đang dùng ${esc(m.file)}.` : 'Phim chưa có nhạc.'}</p><div class="row"><button type="button" id="useOrchestra" class="primary-2">Dùng dàn nhạc này</button></div>`}
+        <p class="err" id="tuneErr" role="alert" hidden></p></div>
+      <h3>Hoặc tạo nhạc ở nơi khác</h3>
       <div class="note info">${icon('music')}<span>Nhạc mặc định là dàn nhạc và nhạc cụ thật (trống taiko, dây, kèn, hợp xướng); tiếng điện tử bị loại trừ. Đổi trong <code>score.style</code> và <code>score.avoid</code> của kịch bản.</span></div>
       <div class="box"><div class="row between"><h3>1. Style of Music</h3><button type="button" class="ghost cp" data-k="style">${icon('copy')}Chép</button></div><pre>${esc(b.style)}</pre></div>
       <div class="box"><div class="row between"><h3>2. Exclude styles</h3><button type="button" class="ghost cp" data-k="avoid">${icon('copy')}Chép</button></div><pre>${esc(b.avoid)}</pre></div>
@@ -521,6 +625,15 @@ async function refreshMusic() {
     for (const btn of box.querySelectorAll('.cp')) btn.onclick = () => copy(b[btn.dataset.k], btn)
     wirePlay(box)
     for (const btn of box.querySelectorAll('.use')) btn.onclick = () => useSound(btn)
+    const tune = async body => {
+      try {
+        const r = await api('/ts/api/style', { method: 'PUT', body: { p: state.project, ...body } })
+        if (!r.saved) { fail($('#tuneErr'), r.errors.join(' · ')); return }
+        await run('build')
+      } catch (e) { fail($('#tuneErr'), e.message) }
+    }
+    if ($('#otherTune')) $('#otherTune').onclick = () => tune({ seed: m.seed + 1 })
+    if ($('#useOrchestra')) $('#useOrchestra').onclick = () => { if (!m.file || confirm(`Thay ${m.file} bằng nhạc của dàn nhạc? File nhạc cũ vẫn còn trong dự án.`)) tune({ orchestra: true }) }
     if ($('#aceGen')) $('#aceGen').onclick = () => api('/ts/api/music/generate', { method: 'POST', body: { p: state.project, takes: 2 } }).catch(e => alert(e.message))
   } catch (e) { box.innerHTML = `<div class="note bad">${icon('x')}<span>${esc(e.message)}</span></div>` }
 }
@@ -564,13 +677,13 @@ $('#project').onchange = () => {
   loadProject()
   if (state.view === 'edit') openEditor()
 }
-$('#buildAll').onclick = () => run('build')
-$('#newProject').onclick = () => { $('#newErr').hidden = true; $('#newName').value = ''; $('#newDlg').showModal() }
+$('#buildAll').onclick = buildAll
+$('#newProject').onclick = async () => { fail($('#newErr'), ''); $('#newName').value = ''; $('#newGame').value = ''; await loadStyles(); $('#newDlg').showModal() }
 $('#newCancel').onclick = () => $('#newDlg').close()
 $('#newForm').onsubmit = async e => {
   e.preventDefault()
   const name = $('#newName').value.trim()
-  try { await api('/ts/api/projects', { method: 'POST', body: { name } }); $('#newDlg').close(); await loadProjects(name) }
+  try { await api('/ts/api/projects', { method: 'POST', body: { name, title: $('#newGame').value.trim(), genre: $('#newGenre').value, length: $('#newLength').value.trim() } }); $('#newDlg').close(); await loadProjects(name) }
   catch (err) { $('#newErr').textContent = err.message; $('#newErr').hidden = false }
 }
 $('#helpBtn').onclick = () => $('#help').showModal()
@@ -578,7 +691,7 @@ document.addEventListener('keydown', e => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)
   const mod = e.metaKey || e.ctrlKey
   if (e.altKey && /^Digit[1-5]$/.test(e.code)) { e.preventDefault(); setView(VIEWS[+e.code.slice(5) - 1], true) }
-  else if (mod && e.key === 'Enter') { e.preventDefault(); if (!state.job) run('build') }
+  else if (mod && e.key === 'Enter') { e.preventDefault(); if (!state.job) buildAll() }
   else if (mod && e.key.toLowerCase() === 's') {
     e.preventDefault()
     if (state.view === 'script') $('#saveYaml').click()

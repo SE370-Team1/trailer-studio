@@ -1,0 +1,254 @@
+title: The Gate Beneath – Scope Picture Cut
+length: 3:00
+fps: 30
+size:
+  - 1920
+  - 804
+captions: false
+brand:
+  font: Montserrat
+  display: EB Garamond
+  display_file: assets/fonts/Merriweather-Regular.ttf
+  display_scale: 0.66
+  color: "#ff8fb0"
+segments:
+  - id: studio
+    chapter: false
+    cue: Leave this picture-only until the recorded contacts and breath are bounced
+      from GarageBand.
+    shots:
+      - id: studio_bumper
+        file: assets/branding/sussy-studio-opener.mp4
+        length: 3
+        label: Bouncing studio dot and steam wordmark
+        frame_y: 0.5
+  - id: cold_open
+    chapter: The first warning
+    cue: Dry piano enters after the silent bumper. The first question is left
+      unresolved.
+    shots:
+      - id: take_01
+        file: assets/footage/story-k2.mp4
+        from: 0
+        length: 3
+        label: Brute charge approaching
+        frame_y: 0.64
+      - id: take_02
+        file: assets/footage/story-g6.mp4
+        from: 0.4
+        length: 5
+        label: The S gate opens
+        frame_y: 0.48
+      - id: take_03
+        file: assets/footage/freestyle-g1.mp4
+        from: 0
+        length: 3
+        label: A gate interior
+        frame_y: 0.48
+      - id: hold_before_story
+        source: black
+        length: 1
+        label: A breath before the story
+  - id: absence
+    chapter: Grandpa disappeared
+    cue: Sparse piano, then one unobtrusive low string note. No percussion yet.
+    shots:
+      - id: take_04
+        file: assets/footage/story-v5.mp4
+        from: 0.4
+        length: 7
+        label: Citadel at dusk
+        frame_y: 0.42
+      - id: take_05
+        file: assets/footage/story-p1.mp4
+        from: 1.4
+        length: 7
+        label: "Grandpa’s notebook: the sail"
+        frame_y: 0.5
+      - id: take_06
+        file: assets/footage/story-g1.mp4
+        from: 0.6
+        length: 7
+        label: The player at the gate
+        frame_y: 0.58
+      - id: take_07
+        file: assets/footage/freestyle-v2.mp4
+        from: 0
+        length: 3
+        label: Lake cutaway
+        frame_y: 0.38
+    titles:
+      - text: Grandpa vanished.
+        style: card
+        at: 2
+        length: 4
+  - id: follow_trail
+    chapter: Follow the trail
+    cue: Let a bowed string answer the piano. Keep clear space for cloth and air if
+      recorded.
+    shots:
+      - id: take_08
+        file: assets/footage/story-sh1.mp4
+        from: 0.5
+        length: 7
+        label: Airship from the side
+        frame_y: 0.48
+      - id: take_09
+        file: assets/footage/story-sh2.mp4
+        from: 0.5
+        length: 7
+        label: On the deck with the citadel ahead
+        frame_y: 0.45
+      - id: take_10
+        file: assets/footage/story-v2.mp4
+        from: 0.5
+        length: 7
+        label: Windfall from below
+        frame_y: 0.45
+      - id: take_11
+        file: assets/footage/story-p3.mp4
+        from: 1
+        length: 8
+        label: The notebook describes the view from below
+        frame_y: 0.48
+  - id: combat_loop
+    chapter: Take a move
+    cue: One full exchange without cutting away. Let soul acquisition read before
+      the title card.
+    shots:
+      - id: take_12
+        file: assets/footage/freestyle-d1.mp4
+        from: 0.5
+        length: 9
+        label: "Dungeon encounter: continuous player input and response"
+        frame_y: 0.63
+      - id: take_13
+        file: assets/footage/story-f1.mp4
+        from: 0.5
+        length: 6
+        label: Player slashes, then launches
+        frame_y: 0.6
+      - id: take_14
+        file: assets/footage/story-s7.mp4
+        from: 0.4
+        length: 6
+        label: The soul leaves the monster
+        frame_y: 0.48
+      - id: take_15
+        file: assets/footage/story-f2.mp4
+        from: 0.5
+        length: 6
+        label: Ground attack shown in full
+        frame_y: 0.62
+      - id: take_16
+        file: assets/footage/story-m1.mp4
+        from: 0.5
+        length: 6
+        label: Red Tail encounter
+        frame_y: 0.61
+    titles:
+      - text: Take their moves.
+        style: card
+        at: 23
+        length: 3.8
+  - id: read_the_brute
+    chapter: The Brute’s count
+    cue: Pull back the score. Preserve the entire wind-up and leave the attack
+      unmasked.
+    shots:
+      - id: take_17
+        file: assets/footage/story-p2.mp4
+        from: 0.9
+        length: 8
+        label: "Grandpa’s notebook: the Brute’s count"
+        frame_y: 0.49
+      - id: take_18
+        file: assets/footage/story-k1.mp4
+        from: 0.2
+        length: 6
+        label: Haymaker, full preparation and follow-through
+        frame_y: 0.62
+      - id: take_19
+        file: assets/footage/story-k5.mp4
+        from: 0.1
+        length: 5
+        label: Fissure from readable distance
+        frame_y: 0.7
+      - id: take_20
+        file: assets/footage/story-k4.mp4
+        from: 0.3
+        length: 7
+        label: The player’s reply
+        frame_y: 0.65
+      - id: breath_before_payoff
+        source: black
+        length: 1
+        label: Hold before the return
+  - id: return
+    chapter: The second answer
+    cue: Reprise the opening motif with acoustic percussion, then get out of the
+      last hit.
+    shots:
+      - id: take_21
+        file: assets/footage/freestyle-b1.mp4
+        from: 0.5
+        length: 9
+        label: Dusk duel and its finish
+        frame_y: 0.61
+      - id: take_22
+        file: assets/footage/freestyle-b2.mp4
+        from: 0.5
+        length: 9
+        label: Leaping slam into a pack
+        frame_y: 0.65
+      - id: take_23
+        file: assets/footage/freestyle-c4.mp4
+        from: 0.3
+        length: 8
+        label: A different fight in daylight
+        frame_y: 0.59
+      - id: take_24
+        file: assets/footage/story-k6.mp4
+        from: 0.2
+        length: 5
+        label: Leap and crash
+        frame_y: 0.65
+      - id: take_25
+        file: assets/footage/freestyle-cine_gk_08.mp4
+        from: 0
+        length: 2
+        label: In-engine Gatekeeper angle
+        frame_y: 0.55
+  - id: threshold
+    chapter: The threshold
+    cue: Leave the threshold on strings and room tone. Do not reveal what lies
+      beyond it.
+    shots:
+      - id: take_26
+        file: assets/footage/story-g5.mp4
+        from: 0.3
+        length: 8
+        label: Gate opens in front of the hero
+        frame_y: 0.53
+      - id: take_27
+        file: assets/footage/freestyle-cine_gate_push.mp4
+        from: 0.2
+        length: 5
+        label: In-engine approach to the gate
+        frame_y: 0.49
+  - id: title
+    chapter: false
+    cue: Let the final chord decay naturally. No late impact over the wordmark.
+    shots:
+      - id: take_28
+        file: assets/footage/story-v6.mp4
+        from: 0.6
+        length: 6
+        label: Citadel at night
+        frame_y: 0.44
+    titles:
+      - text: THE GATE BENEATH
+        style: logo
+        at: 0.15
+        length: 5.65
+        sub: Chapter 1 · Grandpa’s disappearance
