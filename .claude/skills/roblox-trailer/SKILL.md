@@ -1,6 +1,6 @@
 ---
 name: roblox-trailer
-description: Make or edit a Roblox game trailer with Trailer Studio in this repo (trailer.yaml → voice → Roblox capture → HyperFrames → MP4 + YouTube chapters + SRT). Use for any request to plan, build, re-cut, voice, render or publish a trailer for a Roblox game, including "make a trailer", "add a voice line", "capture the scenes", "render the video". Load trailer-story for the script, trailer-shots for Roblox Studio scenes, trailer-animation for R6 moves and the reference packs, trailer-edit for cut rhythm, beat sync and sound, trailer-review before handing over a render.
+description: Make or edit a Roblox game trailer with Trailer Studio in this repo (trailer.yaml → voice → Roblox capture → HyperFrames → MP4 + YouTube chapters + SRT). Use for any request to plan, build, re-cut, voice, render or publish a trailer for a Roblox game, including "make a trailer", "add a voice line", "capture the scenes", "render the video". Load trailer-story for the script, trailer-shots for Roblox Studio scenes, trailer-animation for R6 moves and the reference packs, trailer-edit for cut rhythm, beat sync and sound, trailer-review before handing over a render, roblox-rpg-trailer for RPG trailer structure, shot lists, camera moves and character animation.
 ---
 
 # Roblox trailer workflow

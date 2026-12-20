@@ -2,7 +2,7 @@
 
 Roblox trailer pipeline: `projects/<name>/trailer.yaml` → voice (Kokoro / Mimvox / say + Whisper timings) → shots (Eclipse Animator scenes captured from Roblox Studio, gameplay files, placeholders) → orchestra score → HyperFrames timeline (one clip per shot, title, sound). `build` ends there. `export`, started by the user, makes the MP4 + YouTube chapters + SRT.
 
-- Use the project skills: `roblox-trailer` (workflow), `trailer-story`, `trailer-shots`, `trailer-animation` (R6 moves, reference packs), `trailer-edit`, `trailer-review`.
+- Use the project skills: `roblox-trailer` (workflow), `trailer-story`, `trailer-shots`, `trailer-animation` (R6 moves, reference packs), `trailer-edit`, `trailer-review`, `roblox-rpg-trailer` (RPG trailer structure, shot library, camera and animation).
 - Animation packs (`.rbxm`) are read into `refs/anim/` with `trailer anim import`; that folder is git-ignored because the packs are paid assets. Never commit or upload them. The global `motion-design` skill covers title/caption motion.
 - Talk to the user in Vietnamese.
 - Code: plain Node ESM, no build step. `src/` pipeline modules, `src/server.js` + `ui/` the local studio (127.0.0.1 only), `bin/trailer.js` CLI. Tests: `npm test`.
