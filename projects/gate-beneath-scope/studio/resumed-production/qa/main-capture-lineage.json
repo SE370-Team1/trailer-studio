@@ -1,0 +1,42 @@
+{
+  "MAIN-01-SpawnAndRidge.mp4": {
+    "sha256": "e196937a65c32137d43f5aa13eedaa98ffe694d75326be4e8c54cb80a8826caf",
+    "raw_same_hash": true,
+    "place_id": 0,
+    "git_commit": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+    "project": "SE370-Team1/game/game.project.json",
+    "recording_id": "wob-79286000010"
+  },
+  "MAIN-02-WestwardApproach.mp4": {
+    "sha256": "5ecf738d33fef5c8f023c693ac4863a636c00538eb2a76b43085f853855ba62c",
+    "raw_same_hash": true,
+    "place_id": 0,
+    "git_commit": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+    "project": "SE370-Team1/game/game.project.json",
+    "recording_id": "wob-79286000011"
+  },
+  "MAIN-03-DescentAndLookBack.mp4": {
+    "sha256": "1b800bf2cf73c504dca88bd919c4b251e43c58298a4fde487e17b73df8cb843d",
+    "raw_same_hash": true,
+    "place_id": 0,
+    "git_commit": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+    "project": "SE370-Team1/game/game.project.json",
+    "recording_id": "wob-79286000012"
+  },
+  "MAIN-04-ShorelineRun.mp4": {
+    "sha256": "d9d76ad6331d640cab59081a67f7b30bf40c0d27576ffb42c87a3298b062790f",
+    "raw_same_hash": true,
+    "place_id": 0,
+    "git_commit": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+    "project": "SE370-Team1/game/game.project.json",
+    "recording_id": "wob-79286000013"
+  },
+  "MAIN-05-RoadToLakeWatch.mp4": {
+    "sha256": "12873ff3f8881ad9aa15354cb3cf50632a404b547a7762975685eb23f05de32f",
+    "raw_same_hash": true,
+    "place_id": 0,
+    "git_commit": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+    "project": "SE370-Team1/game/game.project.json",
+    "recording_id": "wob-79286000014"
+  }
+}

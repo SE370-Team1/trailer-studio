@@ -1,0 +1,44 @@
+{
+  "filename": "The-Gate-Beneath-3min.mp4",
+  "sha256": "a66e64b6132da8492a79d06e70f01fd07995e2420eff9408cfd83d5f128c4eb7",
+  "bytes": 114956289,
+  "program_seconds": 180.0,
+  "video_frames": 5400,
+  "presented_at_30fps": true,
+  "size": [
+    1920,
+    804
+  ],
+  "audio_rate": 48000,
+  "picture_regions": 48,
+  "sound_regions": 21,
+  "audio_tracks": 7,
+  "old_frames": 2167,
+  "new_frames": 3233,
+  "hurt_capsule_frames": [
+    3918,
+    3937
+  ],
+  "preview_snapshots_seconds": [
+    11.25,
+    130.93,
+    164,
+    177
+  ],
+  "source_modes": [
+    "local unmodified canonical live game.project.json at 254c552d1",
+    "attested earlier local canonical main game.project.json at f432abc0e; identified archived gameplay staged with native game tools"
+  ],
+  "chat_copy": {
+    "file": "The-Gate-Beneath-3min-chat.mp4",
+    "bytes": 18253839,
+    "sha256": "3109f72fd2cc4abb48c44984cf809db5be517c52e2fc88b79f89a833dc06d6c7",
+    "frames": 5400,
+    "seconds": 180,
+    "resolution": [
+      1280,
+      536
+    ],
+    "frame_pts_verified": 5400
+  }
+}

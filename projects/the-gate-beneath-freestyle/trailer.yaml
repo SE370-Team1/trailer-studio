@@ -1,0 +1,173 @@
+# THE GATE BENEATH, freestyle gameplay trailer (about 73 s).
+# Idea: it opens like a holiday advert for the island, then looks over the edge.
+# Gameplay: filmed in the live build #3711. cine_* clips are in-engine cutscenes from projects/the-gate-beneath.
+# Cuts are in beats (126 bpm); the logo lands on the track's biggest hit (1:51.0 in the file).
+title: THE GATE BENEATH
+fps: 30
+size: [1920, 1080]
+captions: true
+
+music:
+  file: assets/music/show-248843027-2.wav   # TEMP track from the local library: confirm the rights before release
+  volume: 0.75
+  bpm: 126
+  offset: 44.363
+
+voice:
+  engine: kokoro
+  voice: bm_george
+  language: en
+
+brand:
+  font: Oswald
+  display: League Gothic
+  color: "#ff7a2e"
+
+segments:
+  - id: bumper
+    chapter: The Island
+    shots:
+      - { id: bp1, file: footage/d1.mp4, from: 7.05, length: 1b, label: "dungeon: wide slash" }
+      - { id: bp2, file: footage/c3.mp4, from: 1.42, length: 1b, label: "Raiders hit" }
+      - { id: bp3, file: footage/b1.mp4, from: 4.75, length: 1b, label: "Brute hit" }
+      - { id: bp_black, source: black, length: 1b }
+    sfx:
+      - { file: assets/sfx/sfx-543668463-33.wav, at: 0, volume: 0.8 }
+      - { file: assets/sfx/sfx-504270347-30.wav, at: 0.476, volume: 0.8 }
+      - { file: assets/sfx/sfx-323618283-18.wav, at: 0.952, volume: 1 }
+
+  - id: village
+    chapter: false
+    transition: fade
+    shots:
+      - { id: v1, file: footage/v1.mp4, from: 0, length: 8b, label: "village on the hill" }
+    vo: { text: "Visit the island. It has a village.", at: 0.5 }
+
+  - id: lake
+    chapter: false
+    shots:
+      - { id: v2, file: footage/v2.mp4, from: 0, length: 8b, label: "the lake" }
+    vo: { text: "It has a lake.", at: 0.7 }
+
+  - id: castle
+    chapter: false
+    shots:
+      - { id: v3, file: footage/v3.mp4, from: 0, length: 8b, label: "the citadel" }
+    vo: { text: "It even has a castle.", at: 0.7 }
+
+  - id: edge
+    chapter: Underneath
+    shots:
+      - { id: v4, file: footage/v4.mp4, from: 0, length: 10b, label: "camera sinks past the edge: the underside of the island" }
+      - { id: fall, file: footage/cine_fall_03.mp4, from: 0, length: 1.5b, label: "falling" }
+      - { id: gate, file: footage/cine_fall_05.mp4, from: 0, length: 1.5b, label: "the gate" }
+    vo: { text: "Just don't ask what's underneath.", at: 1.2 }
+    sfx:
+      - { file: assets/sfx/sfx-91675905-5.wav, at: 4.4, volume: 0.8 }
+      - { file: assets/sfx/sfx-333432442-19.wav, at: 5.476, volume: 1 }
+
+  - id: the-gate
+    chapter: false
+    shots:
+      - { id: g_black, source: black, length: 1b }
+      - { id: gate_push, file: footage/cine_gate_push.mp4, from: 0.3, length: 10b, label: "slow push to the gate" }
+    vo: { text: "There's a gate down there.", at: 1.4 }
+    sfx:
+      - { file: assets/sfx/sfx-407231302-21.wav, at: 0.476, volume: 0.7 }
+      - { file: assets/sfx/sfx-126838850-9.wav, at: 2.6, volume: 0.5 }
+
+  - id: left-open
+    chapter: false
+    shots:
+      - { id: g1, file: footage/g1.mp4, from: 0, length: 5b, label: "crypt hall" }
+      - { id: g2, file: footage/g2.mp4, from: 0, length: 4b, label: "the keep" }
+      - { id: d0, file: footage/d1.mp4, from: 0, length: 3b, label: "monsters waiting" }
+    vo: { text: "And somebody left it open.", at: 0.6 }
+    sfx:
+      - { file: assets/sfx/sfx-126838850-9.wav, at: 0, volume: 0.6 }
+      - { file: assets/sfx/sfx-112990964-7.wav, at: 3.9, volume: 0.7 }
+
+  - id: went-in
+    chapter: The Fight
+    transition: flash
+    shots:
+      - { id: c_dun, file: footage/d1.mp4, from: 1.36, length: 6b, label: "dungeon pack" }
+      - { id: c_raid, file: footage/c3.mp4, from: 2.19, length: 4b, label: "three Raiders" }
+      - { id: c_box, file: footage/c2.mp4, from: 2.19, length: 3b, label: "crate monster sent flying" }
+      - { id: c_brute, file: footage/c4.mp4, from: 1.02, length: 3b, label: "Brute, daylight" }
+      - { id: c_arc, file: footage/d1.mp4, from: 6.21, length: 4b, label: "the wide arc" }
+    title: { text: "SO WE WENT IN", style: impact, at: 0, length: 4b }
+    sfx:
+      - { file: assets/sfx/sfx-333432442-19.wav, at: 0, volume: 0.9 }
+      - { file: assets/sfx/sfx-543668463-33.wav, at: 0.476, volume: 0.7 }
+      - { file: assets/sfx/sfx-504270347-30.wav, at: 1.65, volume: 0.6 }
+      - { file: assets/sfx/sfx-498628378-27.wav, at: 2.6, volume: 0.6 }
+      - { file: assets/sfx/sfx-543668463-33.wav, at: 3.33, volume: 0.7 }
+      - { file: assets/sfx/sfx-684564098-35.wav, at: 5.24, volume: 0.8 }
+      - { file: assets/sfx/sfx-504270347-30.wav, at: 6.67, volume: 0.7 }
+      - { file: assets/sfx/sfx-93743797-6.wav, at: 8.2, volume: 0.5 }
+      - { file: assets/sfx/sfx-323618283-18.wav, at: 8.57, volume: 0.9 }
+
+  - id: steal
+    chapter: false
+    shots:
+      - { id: m_slam, file: footage/b2.mp4, from: 4.09, length: 5b, label: "leaping slam into a pack" }
+      - { id: m_jump, file: footage/c2.mp4, from: 4.72, length: 3b, label: "spinning strike" }
+      - { id: m_pack, file: footage/b2.mp4, from: 7.4, length: 4b, label: "surrounded" }
+    title: { text: "STEAL THEIR MOVES", style: feature, at: 0.2, length: 8b }
+    vo: { text: "Kill a monster. Keep its move.", at: 0.5 }
+    sfx:
+      - { file: assets/sfx/sfx-91675905-5.wav, at: 1.1, volume: 0.6 }
+      - { file: assets/sfx/sfx-1048123676-47.wav, at: 1.9, volume: 0.9 }
+      - { file: assets/sfx/sfx-543668463-33.wav, at: 3.33, volume: 0.8 }
+      - { file: assets/sfx/sfx-504270347-30.wav, at: 5.24, volume: 0.7 }
+
+  - id: ship
+    chapter: false
+    shots:
+      - { id: s_side, file: footage/s3.mp4, from: 0.1, length: 8b, label: "airship in profile" }
+      - { id: s_deck, file: footage/s2.mp4, from: 5.9, length: 8b, label: "from the deck, the citadel comes into view" }
+    title: { text: "FLY YOUR OWN SHIP", style: feature, at: 6b, length: 7b }
+    vo: { text: "Oh, and there are airships.", at: 0.5 }
+    sfx:
+      - { file: assets/sfx/sfx-93743797-6.wav, at: 0, volume: 0.5 }
+      - { file: assets/sfx/sfx-91675905-5.wav, at: 3.7, volume: 0.5 }
+
+  - id: woke
+    chapter: The Boss
+    shots:
+      - { id: dusk, file: footage/v5.mp4, from: 0, length: 6b, label: "the citadel at dusk" }
+    vo: { text: "Then something big woke up.", at: 0.4 }
+    sfx:
+      - { file: assets/sfx/sfx-256594008-15.wav, at: 0, volume: 0.5 }
+
+  - id: landlord
+    chapter: false
+    shots:
+      - { id: k2, file: footage/b1.mp4, from: 1.02, length: 5b, label: "duel at dusk" }
+      - { id: k1, file: footage/b3.mp4, from: 0.3, length: 5b, label: "Brute in the keep" }
+      - { id: k3, file: footage/b1.mp4, from: 4.36, length: 3b, label: "the finisher" }
+      - { id: k4, file: footage/cine_gk_05.mp4, from: 0, length: 3b, label: "The Gatekeeper" }
+      - { id: k5, file: footage/cine_skull.mp4, from: 0, length: 4b, label: "the skull opens its eyes" }
+      - { id: k_black, source: black, length: 2b }
+    title: { text: "MEET THE LANDLORD", style: feature, at: 0.1, length: 5b }
+    sfx:
+      - { file: assets/sfx/sfx-333432442-19.wav, at: 0, volume: 1 }
+      - { file: assets/sfx/sfx-543668463-33.wav, at: 0.952, volume: 0.7 }
+      - { file: assets/sfx/sfx-504270347-30.wav, at: 2.86, volume: 0.7 }
+      - { file: assets/sfx/sfx-498628378-27.wav, at: 4.53, volume: 0.7 }
+      - { file: assets/sfx/sfx-543668463-33.wav, at: 5.24, volume: 0.9 }
+      - { file: assets/sfx/sfx-333432442-19.wav, at: 6.19, volume: 0.9 }
+      - { file: assets/sfx/sfx-112990964-7.wav, at: 6.75, volume: 0.7 }
+      - { file: assets/sfx/sfx-407231302-21.wav, at: 8.6, volume: 0.9 }
+
+  - id: logo
+    chapter: false
+    transition: flash
+    shots:
+      - { id: logo_bg, file: footage/cine_outro_03.mp4, from: 0, length: 12b, label: "the gate at night" }
+      - { id: logo_black, source: black, length: 2b }
+    title: { text: "", sub: "COMING SOON TO ROBLOX", style: logo, at: 0, length: 12b }   # confirm the release line
+    sfx:
+      - { file: assets/sfx/sfx-333432442-19.wav, at: 0, volume: 1 }
+      - { file: assets/sfx/sfx-256594008-15.wav, at: 0.02, volume: 0.7 }

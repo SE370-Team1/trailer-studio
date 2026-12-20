@@ -35,7 +35,7 @@
     <button id="newProject" class="ghost on-dark" type="button"><svg class="i"><use href="#i-plus"/></svg>Dự án mới</button>
     <nav class="views" role="tablist" aria-label="Màn hình">
       <button role="tab" id="tab-board" aria-controls="view-board" aria-selected="true" data-view="board">Bảng phân cảnh</button>
-      <button role="tab" id="tab-edit" aria-controls="view-edit" aria-selected="false" data-view="edit" tabindex="-1">Chỉnh tay</button>
+      <button role="tab" id="tab-edit" aria-controls="view-edit" aria-selected="false" data-view="edit" tabindex="-1">Chỉnh sửa</button>
       <button role="tab" id="tab-library" aria-controls="view-library" aria-selected="false" data-view="library" tabindex="-1">Thư viện</button>
       <button role="tab" id="tab-script" aria-controls="view-script" aria-selected="false" data-view="script" tabindex="-1">Kịch bản YAML</button>
       <button role="tab" id="tab-connect" aria-controls="view-connect" aria-selected="false" data-view="connect" tabindex="-1">Kết nối</button>
@@ -58,6 +58,7 @@
             <h1 id="title">…</h1>
             <p id="meta" class="meta"></p>
           </div>
+          <button id="styleBtn" class="ghost" type="button"><svg class="i"><use href="#i-type"/></svg>Phong cách phim…</button>
           <ul class="legend" aria-label="Màu dải">
             <li><span class="sw s-yellow"></span>Mở đầu</li>
             <li><span class="sw s-white"></span>Tiêu đề</li>
@@ -82,13 +83,6 @@
           <h2 id="buildTitle">Build</h2>
           <ol id="steps" class="steps"></ol>
           <div class="row wrap">
-            <label class="field inline">Chất lượng
-              <select id="quality">
-                <option value="draft">Nháp (nhanh)</option>
-                <option value="looks" selected>Xem thử</option>
-                <option value="delivery">Xuất bản YouTube</option>
-              </select>
-            </label>
             <label class="check"><input type="checkbox" id="force"> Quay lại mọi cảnh</label>
           </div>
           <div class="progress" role="progressbar" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
@@ -105,6 +99,7 @@
           <button id="editReload" class="ghost" type="button"><svg class="i"><use href="#i-refresh"/></svg>Tải lại</button>
           <a id="editPopout" class="btn ghost" href="#" target="_blank" rel="noopener"><svg class="i"><use href="#i-external"/></svg>Mở cửa sổ riêng</a>
           <button id="editReset" class="ghost danger" type="button" hidden>Bỏ các chỉnh tay…</button>
+          <button type="button" class="primary openExport">Xuất video…</button>
         </div>
       </div>
       <div id="editFrame" class="edit-frame"></div>
@@ -183,10 +178,51 @@
   <dialog id="newDlg" aria-labelledby="newTitle">
     <form id="newForm" method="dialog">
       <h2 id="newTitle">Dự án mới</h2>
-      <label class="field"><span>Tên thư mục</span><input id="newName" required pattern="[A-Za-z0-9_-]+" placeholder="vd: summer-update"></label>
-      <p class="meta">Chỉ dùng chữ không dấu, số, dấu - và _. Dự án bắt đầu từ mẫu trailer 3 phút.</p>
+      <label class="field"><span>Tên thư mục</span><input id="newName" required pattern="[A-Za-z0-9_\-]+" placeholder="vd: summer-update"></label>
+      <p class="meta">Chỉ dùng chữ không dấu, số, dấu - và _.</p>
+      <label class="field"><span>Tên game trên phim</span><input id="newGame" maxlength="80" placeholder="vd: The Gate Beneath"></label>
+      <label class="field"><span>Thể loại</span><select id="newGenre"></select></label>
+      <label class="field"><span>Độ dài</span><input id="newLength" list="lengths" value="45" required placeholder="giây hoặc phút:giây, vd 45 hoặc 1:30"></label>
+      <datalist id="lengths"><option value="15"></option><option value="30"></option><option value="45"></option><option value="1:00"></option><option value="1:30"></option><option value="2:00"></option><option value="3:00"></option></datalist>
+      <p class="meta">Từ 8 giây đến 15 phút. Trailer game thường dài 30 đến 90 giây. Bản cắt đầu tiên gồm các cảnh giữ chỗ ghi rõ cần quay gì.</p>
       <p id="newErr" class="err" hidden></p>
       <div class="row end"><button value="cancel" class="ghost" type="button" id="newCancel">Huỷ</button><button class="primary-2" type="submit">Tạo</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="exportDlg" aria-labelledby="exportTitle">
+    <form id="exportForm" method="dialog">
+      <h2 id="exportTitle">Xuất video</h2>
+      <p class="meta">Xuất đúng timeline hiện tại, kể cả các chỉnh tay. Bản cũ không bị ghi đè.</p>
+      <label class="field"><span>Chất lượng</span><select id="quality">
+        <option value="draft">Nháp (nhanh)</option>
+        <option value="looks" selected>Xem thử</option>
+        <option value="delivery">Xuất bản YouTube</option>
+      </select></label>
+      <label class="field"><span>Dung lượng tối đa, MB (để trống nếu không giới hạn)</span><input id="maxMB" type="number" min="2" max="4000" step="1" placeholder="vd: 20"></label>
+      <p id="exportErr" class="err" role="alert" hidden></p>
+      <div class="row end"><button class="ghost" type="button" id="exportCancel">Huỷ</button><button class="primary-2" type="submit">Xuất</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="styleDlg" class="wide" aria-labelledby="styleTitle">
+    <form id="styleForm" method="dialog">
+      <h2 id="styleTitle">Phong cách phim</h2>
+      <div class="cols">
+        <label class="field"><span>Thể loại</span><select id="stGenre"></select></label>
+        <label class="field"><span>Độ dài mong muốn</span><input id="stLength" list="lengths" placeholder="vd 45 hoặc 1:30"></label>
+        <label class="field"><span>Màu phim</span><select id="stLook"></select></label>
+        <label class="field"><span>Chữ nhỏ và phụ đề</span><select id="stFont"></select></label>
+        <label class="field"><span>Màu nhấn</span><input id="stColor" type="color"></label>
+        <label class="check"><input id="stLetter" type="checkbox"> Viền đen điện ảnh</label>
+      </div>
+      <fieldset class="fonts"><legend>Font tiêu đề</legend>
+        <label class="check"><input id="stAll" type="checkbox"> Hiện mọi font, không chỉ font hợp thể loại</label>
+        <div id="stFonts" class="fontgrid"></div>
+      </fieldset>
+      <p class="meta">Đổi thể loại sẽ điền lại font, màu và tông nhạc của thể loại đó. Độ dài chỉ để đối chiếu: phim không tự cắt lại, bảng phân cảnh sẽ báo lệch bao nhiêu giây.</p>
+      <p id="styleErr" class="err" role="alert" hidden></p>
+      <div class="row end"><button class="ghost" type="button" id="styleCancel">Huỷ</button><button class="primary-2" type="submit">Lưu phong cách</button></div>
     </form>
   </dialog>
 

@@ -1,0 +1,21 @@
+{
+  "base_commit": "254c552d1",
+  "active_module": "StarterPlayer.StarterPlayerScripts.Client.Features.Pose.System",
+  "base_sha256": "98f3c1b308183d810e9bf65ac15e0d2d242aa9966a5f61cad6f7dc23d20f8263",
+  "capture_sha256": "dbf9fdb2a043b982d9161f660c54f05e0145710eb157e7ae669af065205c8387",
+  "only_changed_chunk": {
+    "type": "PROP",
+    "class": "ModuleScript",
+    "property": "Source",
+    "index": 189
+  },
+  "checked_unchanged_chunks": 366,
+  "optional_billboard_attribute": "Trailer01HideBillboards",
+  "module_original_sha256": "b215e16e955a7358be02ef4c397f74a8410878a05d0e5f030e35fa54116160e1",
+  "module_capture_sha256": "23e0c1fee3eb49f8039ddc64130e38e1425fda466b18050ed03cb3e02cbda5d9",
+  "patched_module_bytes": 181590,
+  "driver": "single local solo take through tester-loop Combat and native Attack.press; disable with Trailer01AutoRun=false",
+  "inputs": "14 selected sequences, locally sampled from three supplied R6 packs",
+  "scope": "local Studio placeId=0, local R6 player, listed moves only",
+  "verification": "binary/source validation only; real in-Studio footage not tested by builder"
+}

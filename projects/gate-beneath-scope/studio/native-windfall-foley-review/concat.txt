@@ -1,0 +1,4 @@
+file 'assets/shot-01.mp4'
+file 'assets/shot-02.mp4'
+file 'assets/shot-03.mp4'
+file 'assets/shot-04.mp4'

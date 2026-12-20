@@ -1,24 +1,24 @@
-import { writeFile, readdir, stat } from 'node:fs/promises'
+import { readdir, stat } from 'node:fs/promises'
 import path from 'node:path'
-import { loadProject, fitErrors, chapters } from './spec.js'
+import { loadProject, fitErrors, chapters, notes } from './spec.js'
 import { paths, ensure } from './paths.js'
 import { buildVoices, readVoices } from './voice.js'
 import { captureAll, shotState } from './capture.js'
-import { buildMix } from './audio.js'
+import { fileErrors } from './checks.js'
+import { exportFilm } from './export.js'
+import { renderScore } from './score.js'
 import { compose, editedFiles } from './compose.js'
-import { filmCaptions, srt } from './captions.js'
-import { hyperframes } from './exec.js'
 import { detectBeats, readBeats, offBeatCuts } from './beats.js'
 
-export const STEPS = ['validate', 'voice', 'capture', 'mix', 'compose', 'render']
-
-const slug = s => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'trailer'
+// A build ends with the film laid out on the timeline. Exporting a video is a separate step the user starts.
+export const STEPS = ['validate', 'voice', 'capture', 'sound', 'compose']
 
 export async function validate(dir, { log = () => {} } = {}) {
   const p = await loadProject(dir)
   const voices = await readVoices(p)
-  const errors = [...p.errors, ...fitErrors(p, voices)]
+  const errors = [...p.errors, ...fitErrors(p, voices), ...(p.errors.length ? [] : await fileErrors(p))]
   const ch = chapters(p)
+  ch.warnings.push(...notes(p))
   const offBeat = p.errors.length ? [] : offBeatCuts(p, await readBeats(p))
   for (const c of offBeat) ch.warnings.push(`cut into ${c.shot} at ${c.at}s is ${c.frames} frames off the beat (${c.nearestBeat}s)`)
   for (const e of errors) log(`✗ ${e}`)
@@ -48,24 +48,27 @@ export async function runStep(step, dir, opts = {}) {
     }
     case 'capture':
       return captureAll(p, { only: opts.only, force: opts.force, log, progress: opts.progress })
-    case 'mix':
-      if (p.music?.file) await detectBeats(p, log).catch(e => log(`beats: ${e.message.split('\n')[0]}`))
-      return buildMix(p, await readVoices(p), { log })
+    case 'sound':
+      // Music made for this cut, then its beats. Voice, effects and music stay separate clips; nothing is mixed here.
+      if (p.music?.generated) await renderScore(p, { log, force: opts.force })
+      if (p.music?.file && !p.music.generated) await detectBeats(p, log).catch(e => log(`beats: ${e.message.split('\n')[0]}`))
+      return p.music
     case 'beats':
       return detectBeats(p, log)
     case 'compose':
       return compose(p, await readVoices(p), { log, reset: opts.reset })
-    case 'render':
-      return render(p, { quality: opts.quality, log })
+    case 'export':
+      return exportFilm(p, await readVoices(p), { quality: opts.quality, maxMB: opts.maxMB, strict: opts.strict, log, progress: opts.progress })
     default:
-      throw new Error(`unknown step "${step}"; steps: ${STEPS.join(', ')}`)
+      throw new Error(`unknown step "${step}"; steps: ${[...STEPS, 'export'].join(', ')}`)
   }
 }
 
-// The whole film: every step in order. Cached steps (voice lines, shots) skip themselves.
+// The whole film, up to the editable timeline: every step in order. Cached steps (voice lines, shots) skip themselves.
 export async function build(dir, opts = {}) {
   const log = opts.log ?? (() => {})
   const progress = opts.progress ?? (() => {})
+  if (opts.until && !STEPS.includes(opts.until)) throw new Error(`until must be one of ${STEPS.join(', ')}`)
   const steps = opts.until ? STEPS.slice(0, STEPS.indexOf(opts.until) + 1) : STEPS
   let result
   let snapshot
@@ -80,25 +83,6 @@ export async function build(dir, opts = {}) {
     progress({ step, state: 'done' })
   }
   return result
-}
-
-export async function render(p, { quality = 'looks', log = () => {} } = {}) {
-  const pp = paths(p)
-  await ensure(pp.out)
-  const name = slug(p.title)
-  const out = path.join(pp.out, `${name}.mp4`)
-  log('hyperframes lint')
-  await hyperframes(['lint', pp.hf], { log }).catch(error => log(`lint: ${error.message.split('\n')[0]}`))
-  log(`hyperframes render (${quality})`)
-  await hyperframes(['render', pp.hf, '-o', out, '--quality', quality, '--fps', String(p.fps), '--strict'], { log })
-  const voices = await readVoices(p)
-  const ch = chapters(p)
-  const caps = filmCaptions(p, voices)
-  await writeFile(path.join(pp.out, `${name}.chapters.txt`), ch.text + '\n')
-  if (caps.length) await writeFile(path.join(pp.out, `${name}.srt`), srt(caps))
-  log(`✓ ${out}`)
-  log(`YouTube chapters (paste in the description):\n${ch.text}`)
-  return { out, chapters: ch.text }
 }
 
 // What the studio UI shows: spec, which shots and voice lines are ready, and finished files.

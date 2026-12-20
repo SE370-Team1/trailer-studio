@@ -1,6 +1,6 @@
 ---
 name: trailer-story
-description: Write the storyline, segment plan, on-screen titles and voice-over for a Roblox game trailer (YouTube 3-minute showcase, 60 s, or 30 s cut-down), with genre playbooks for battlegrounds/combat, simulator, obby, horror, tycoon, roleplay/café, shooter and adventure. Use before building trailer.yaml, when the user asks what the trailer should show or say, or to re-cut a trailer to a new length.
+description: Write the storyline, segment plan, on-screen titles and voice-over for a Roblox game trailer (any length the user asks for, from 15 s to several minutes), with genre playbooks for battlegrounds/combat, simulator, obby, horror, tycoon, roleplay/café, shooter and adventure. Use before building trailer.yaml, when the user asks what the trailer should show or say, or to re-cut a trailer to a new length.
 ---
 
 # Trailer story for Roblox games
@@ -18,9 +18,11 @@ Sources: Roblox DevForum trailer threads (what makes a good trailer, trailer fee
 
 ## Formats
 
+The user picks the length; ask when it is missing. Game trailers mostly run 30–90 s. `trailer new <dir> --length <t> --genre <g>` lays out the same arc for any length (from 8 s); then rewrite its titles, labels and lines.
+
 | Format | Where | Shape |
 |---|---|---|
-| 3-min showcase (default for this user) | YouTube | Hook 0:00–0:15 → title 8 s → 4–5 feature chapters of 20–30 s → climax 20–25 s → CTA 15 s. Each chapter ≥ 10 s (YouTube rule). |
+| 3-min showcase (only when asked) | YouTube | Hook 0:00–0:15 → title 8 s → 4–5 feature chapters of 20–30 s → climax 20–25 s → CTA 15 s. Each chapter ≥ 10 s (YouTube rule). |
 | 60 s | YouTube, socials | Hook 5 s → title 3 s → 3 features × 12 s → climax 10 s → CTA 6 s |
 | 30 s cut-down | Roblox experience page trailer, in-game video ads (both cap around 30 s; check the current limit in Creator Hub) | Hook 4 s → 3 fast features × 5 s → climax 6 s → CTA 5 s; no chapters |
 

@@ -9,7 +9,10 @@ import { whisperWords } from './voice.js'
 // Whisper text for spoken files and bpm for music. Files stay where they are; refs/audio holds only the catalog.
 
 export const AUDIO_REFS = path.join(STUDIO_ROOT, 'refs', 'audio')
-const EXT = /\.(wav|mp3|ogg|flac|m4a|aiff?)$/i
+const EXT = /\.(wav|mp3|ogg|flac|m4a|aiff?|caf)$/i
+// Apple's loops and instrument samples: the GarageBand licence lets them be used only inside GarageBand, to make
+// your own soundtrack, and bars repackaging them as sound effects. So they are never catalogued; bounce a stem instead.
+export const APPLE_CONTENT = /\/(Library\/Audio\/Apple Loops|Library\/Application Support\/(GarageBand|Logic)|GarageBand\.app|Logic Pro[^/]*\.app)(\/|$)/i
 const FPS = 50 // envelope frames per second
 const r2 = v => Math.round(v * 100) / 100
 const db = v => (v > 1e-9 ? 20 * Math.log10(v) : -120)
@@ -19,7 +22,7 @@ export const slug = s => s.normalize('NFKD').replace(/[^\w\s-]/g, '').trim().toL
 const ROLE_OF = [[/^(sfx|fx|foley|hits?|impacts?|whoosh)/i, 'sfx'], [/^(vox|vocals?|efforts?|grunts?|shouts?)$/i, 'vox'], [/^(vo|voice|voices|lines?|dialog|dialogue)$/i, 'vo'], [/^(show|music|bgm|beds?|tracks?|songs?|ost)/i, 'music']]
 export const roleOf = folder => ROLE_OF.find(([re]) => re.test(folder))?.[1] ?? null
 
-function pcm(file, rate = 8000) {
+export function pcm(file, rate = 8000) {
   return new Promise((resolve, reject) => {
     const p = spawn('ffmpeg', ['-v', 'error', '-i', file, '-ac', '1', '-ar', String(rate), '-f', 'f32le', '-'])
     const chunks = []
@@ -130,12 +133,19 @@ export async function readLibrary() {
 export async function importLibrary(dir, { name, transcribe = true, lang = 'en', log = () => {} } = {}) {
   dir = path.resolve(dir)
   if (!(await stat(dir)).isDirectory()) throw new Error(`not a folder: ${dir}`)
+  if (APPLE_CONTENT.test(dir + '/')) throw new Error(`${dir} is GarageBand/Apple Loops content: Apple's licence allows it only inside GarageBand, to make your own soundtrack. Build the layer there and bring the bounce in as a stem (trailer garageband)`)
   const lib = slug(name ?? path.basename(dir)) || 'sounds'
   const files = await walk(dir)
   if (!files.length) throw new Error(`no audio files in ${dir}`)
   const old = await readLibrary()
   const before = new Map(old.sounds.filter(s => s.library === lib).map(s => [s.file, s]))
   await mkdir(path.join(AUDIO_REFS, '.whisper'), { recursive: true })
+  // A folder of sounds made here says what each one is; anything else is guessed from its shape.
+  const known = {}
+  for (const sub of new Set(files.map(f => path.dirname(f)))) {
+    const side = await readFile(path.join(dir, sub, 'sounds.json'), 'utf8').then(JSON.parse, () => null)
+    for (const [f, s] of Object.entries(side?.sounds ?? {})) known[path.join(sub, f)] = s
+  }
   let done = 0
   const sounds = await pool(files, 6, async rel => {
     const file = path.join(dir, rel)
@@ -145,12 +155,13 @@ export async function importLibrary(dir, { name, transcribe = true, lang = 'en',
     if (prev && prev.size === st.size && prev.mtime === st.mtimeMs) {
       done++
       const role = roleOf(folder) ?? prev.role
-      return { ...prev, id: `${lib}/${slug(rel.replace(EXT, '').split(path.sep).join(' '))}`, role, kind: role === 'sfx' ? kindOf(prev) : undefined }
+      return { ...prev, id: `${lib}/${slug(rel.replace(EXT, '').split(path.sep).join(' '))}`, role, kind: role === 'sfx' ? known[rel]?.kind ?? kindOf(prev) : undefined, ...(known[rel]?.text ? { about: known[rel].text } : {}) }
     }
     const m = measure(await pcm(file))
     const role = roleOf(folder) ?? (m.duration >= 15 ? 'music' : 'sfx')
     const s = { id: `${lib}/${slug(rel.replace(EXT, '').split(path.sep).join(' '))}`, library: lib, folder, role, file, size: st.size, mtime: st.mtimeMs, ...m }
-    if (role === 'sfx') s.kind = kindOf(m)
+    if (role === 'sfx') s.kind = known[rel]?.kind ?? kindOf(m)
+    if (known[rel]?.text) s.about = known[rel].text
     if (transcribe && (role === 'vo' || role === 'vox')) {
       try {
         const words = await whisperWords(file, { lang, dir: path.join(AUDIO_REFS, '.whisper') })
@@ -186,7 +197,7 @@ export function findSounds(cat, { q = '', role, kind, library, min, max, limit =
   return cat.sounds.filter(s =>
     (!role || s.role === role) && (!kind || s.kind === kind) && (!library || s.library === library) &&
     (min == null || s.duration >= min) && (max == null || s.duration <= max) &&
-    words.every(w => [s.id, s.kind, s.role, s.text ?? ''].join(' ').toLowerCase().includes(w)),
+    words.every(w => [s.id, s.kind, s.role, s.text ?? '', s.about ?? ''].join(' ').toLowerCase().includes(w)),
   ).slice(0, limit)
 }
 

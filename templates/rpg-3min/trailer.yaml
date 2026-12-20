@@ -1,0 +1,59 @@
+title: "Untitled Roblox RPG"
+length: 3:00
+fps: 30
+size: [1920, 1080]
+captions: false
+brand:
+  color: "#e6b872"
+  cta: PLAY ON ROBLOX
+  # url: add the game's real Roblox URL before publishing
+segments:
+  - id: hook
+    chapter: The opening choice
+    cue: "Start on the game sound. Score enters only after the first consequence."
+    shots:
+      - { id: hook_choice, file: assets/footage/01-choice.mp4, length: 6, label: "Gameplay: a choice with a visible risk" }
+      - { id: hook_result, file: assets/footage/02-consequence.mp4, length: 4, label: "Gameplay: show the immediate consequence" }
+  - id: world
+    chapter: The world and the goal
+    cue: "Introduce a simple motif and leave space for location sound."
+    shots:
+      - { id: world_approach, file: assets/footage/03-approach.mp4, length: 8, label: "Establishing: show where the player is going" }
+      - { id: world_goal, file: assets/footage/04-goal.mp4, length: 9, label: "Gameplay: show the current goal or obstacle" }
+      - { id: world_entry, file: assets/footage/05-entry.mp4, length: 8, label: "Gameplay: cross the threshold toward the goal" }
+  - id: gameplay_loop
+    chapter: Learn the loop
+    cue: "Keep the music under the input cue and the impact. Leave the first exchange unbroken."
+    shots:
+      - { id: loop_setup, file: assets/footage/06-setup.mp4, length: 8, label: "Gameplay: establish the threat and player position" }
+      - { id: loop_exchange, file: assets/footage/07-exchange.mp4, length: 12, label: "Gameplay: hold the tell, input and result in one shot" }
+      - { id: loop_reward, file: assets/footage/08-reward.mp4, length: 8, label: "Gameplay: show the actual reward or change of state" }
+      - { id: loop_next, file: assets/footage/09-next.mp4, length: 7, label: "Gameplay: show what the reward lets the player do next" }
+  - id: variation
+    chapter: A different approach
+    cue: "Add a new texture as the player changes approach. Let the second outcome land cleanly."
+    shots:
+      - { id: variation_route, file: assets/footage/10-route.mp4, length: 10, label: "Gameplay: a second route or tool for the same goal" }
+      - { id: variation_cost, file: assets/footage/11-tradeoff.mp4, length: 12, label: "Gameplay: show the tradeoff of that approach" }
+      - { id: variation_use, file: assets/footage/12-use.mp4, length: 10, label: "Gameplay: show what changes in the next encounter" }
+      - { id: variation_result, file: assets/footage/13-result.mp4, length: 8, label: "Gameplay: hold on the outcome long enough to read it" }
+  - id: quiet
+    chapter: Discovery or setback
+    cue: "Drop percussion. Keep ambience and one or two close sounds; rebuild only at the end."
+    shots:
+      - { id: quiet_walk, file: assets/footage/14-travel.mp4, length: 10, label: "Exploration: contrast the action with uninterrupted traversal" }
+      - { id: quiet_find, file: assets/footage/15-discovery.mp4, length: 13, label: "Exploration: reveal a real discovery, not a plot summary" }
+      - { id: quiet_price, file: assets/footage/16-setback.mp4, length: 12, label: "Gameplay or cinematic: show why the goal now matters more" }
+  - id: payoff
+    chapter: The choice pays off
+    cue: "Bring back the opening motif. Cut the music for the decisive sound, then return to the motif."
+    shots:
+      - { id: payoff_return, file: assets/footage/17-return.mp4, length: 8, label: "Gameplay: recognizable return to the opening challenge" }
+      - { id: payoff_choice, file: assets/footage/18-payoff.mp4, length: 12, label: "Gameplay: the learned choice changes the result" }
+      - { id: payoff_breath, file: assets/footage/19-aftermath.mp4, length: 8, label: "Gameplay: hold on the new outcome before the title" }
+  - id: title
+    chapter: false
+    cue: "Let the final chord and ambience resolve; no competing hits over the call to action."
+    shots:
+      - { id: end_card, source: black, length: 7 }
+    title: { style: cta, at: 0, length: 7 }

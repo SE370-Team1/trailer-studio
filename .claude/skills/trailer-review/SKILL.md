@@ -21,6 +21,7 @@ Read the sheet image, then hold specific moments with `npx hyperframes snapshot 
 | Hook | Real game action in the first frame; the main promise readable by 5 s; no logo first |
 | Honesty | Everything shown exists in the game today (no cut features, no AI key art) |
 | Pacing | No shot over ~4 s in feature segments except a planned breather; a visible change every 3 s |
+| Dynamics | Loudness range (LRA) about 8 LU or more: a quiet opening, near silence before the peak, the climax clearly loudest |
 | Placeholders | None left (`PLACEHOLDER` tag would show in the frame) |
 | Titles | ≤ 5 words, spelled right, inside the title-safe 80 % box, on screen ≥ 1.5 s |
 | Captions | Match the voice; don't cover titles or the action; readable on a phone |
@@ -32,4 +33,4 @@ Read the sheet image, then hold specific moments with `npx hyperframes snapshot 
 
 ## Report
 
-Give the user a short verdict, then fixes as trailer.yaml edits (segment, shot, field, new value) ordered by impact. Re-render with `--quality draft` to check fixes; `delivery` only for the final. On delivery: the MP4 path, chapters to paste in the description, the SRT to upload as subtitles. Never upload it yourself.
+Give the user a short verdict, then fixes as trailer.yaml edits (segment, shot, field, new value) ordered by impact. `build`, then `export --quality draft` to check fixes; the final `delivery` export is the user's to start, after their own timeline edits. On delivery: the MP4 path, chapters to paste in the description, the SRT to upload as subtitles. Never upload it yourself.

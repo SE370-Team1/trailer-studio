@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=804" />
+    <title>The Gate Beneath · Internal GarageBand Integration</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 804px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1920px; height: 804px; overflow: hidden; background: #000; }
+      .shot { position: absolute; left: 0; top: 0; width: 1920px; height: 804px; object-fit: cover; }
+      .letterbox { position: absolute; left: 0; top: 0; width: 1920px; height: 804px; pointer-events: none; }
+      .bar-top, .bar-bottom { position: absolute; left: 0; right: 0; height: 0px; background: #000; }
+      .bar-top { top: 0; } .bar-bottom { bottom: 0; }
+      .placeholder { position: absolute; left: 40px; top: 40px; }
+      .placeholder span { font: 600 22px "JetBrains Mono", monospace; color: #fff; background: rgba(0, 0, 0, 0.55); padding: 6px 12px; border: 1px dashed rgba(255, 255, 255, 0.5); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="180" data-fps="30" data-width="1920" data-height="804">
+      <div id="internal-review-banner" aria-label="Internal audio review, reference picture only" style="position:absolute;right:22px;top:18px;z-index:100;pointer-events:none;padding:9px 13px;background:#14110cea;color:#ffd994;border:1px solid #bd854a;font:600 16px system-ui,sans-serif;letter-spacing:.025em">INTERNAL AUDIO REVIEW · REFERENCE PICTURE ONLY</div>
+      <video id="shot-v4-windfall-approach" class="clip shot" src="assets/shots/v4-windfall-approach.mp4" muted playsinline data-start="0" data-duration="4.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-v4-soul-sword-swing" class="clip shot" src="assets/shots/v4-soul-sword-swing.mp4" muted playsinline data-start="4.5" data-duration="4.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-v4-mma-hit-and-recovery" class="clip shot" src="assets/shots/v4-mma-hit-and-recovery.mp4" muted playsinline data-start="9" data-duration="6" data-track-index="0" style="z-index: 1"></video>
+      <div id="studio-name-only" class="clip" data-composition-id="studio-name-overlay" data-composition-src="assets/studio-name-overlay/index.html" data-start="0" data-duration="1.5" data-track-index="2" style="position:absolute;inset:0;z-index:20;pointer-events:none"></div>
+      <video id="shot-take_04" class="clip shot" src="assets/shots/take_04.mp4" muted playsinline data-segment="absence" data-start="15" data-duration="7" data-media-start="0.4" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-unseen-windfall-underside" class="clip shot" src="assets/shots/unseen-windfall-underside.mp4" muted playsinline data-start="22" data-duration="4.4" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-notebook-cropped-to-purpose" class="clip shot" src="assets/shots/take_05.mp4" muted playsinline data-start="26.4" data-duration="2.6" data-media-start="0.4" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_06" class="clip shot" src="assets/shots/take_06.mp4" muted playsinline data-segment="absence" data-start="29" data-duration="7" data-media-start="0.6" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_07" class="clip shot" src="assets/shots/take_07.mp4" muted playsinline data-segment="absence" data-start="36" data-duration="3" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_08" class="clip shot" src="assets/shots/take_08.mp4" muted playsinline data-segment="follow_trail" data-start="39" data-duration="7" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_09" class="clip shot" src="assets/shots/take_09.mp4" muted playsinline data-segment="follow_trail" data-start="46" data-duration="7" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_10" class="clip shot" src="assets/shots/take_10.mp4" muted playsinline data-segment="follow_trail" data-start="53" data-duration="7" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-unseen-warm-keep" class="clip shot" src="assets/shots/unseen-warm-keep.mp4" muted playsinline data-start="60" data-duration="3.2" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-unseen-keep-exchange" class="clip shot" src="assets/shots/unseen-keep-exchange.mp4" muted playsinline data-start="63.2" data-duration="2.3" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-unseen-red-threshold" class="clip shot" src="assets/shots/unseen-red-threshold.mp4" muted playsinline data-start="65.5" data-duration="2.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_12" class="clip shot" src="assets/shots/take_12.mp4" muted playsinline data-segment="combat_loop" data-start="68" data-duration="9" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_13" class="clip shot" src="assets/shots/take_13.mp4" muted playsinline data-segment="combat_loop" data-start="77" data-duration="6" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_14" class="clip shot" src="assets/shots/take_14.mp4" muted playsinline data-segment="combat_loop" data-start="83" data-duration="6" data-media-start="0.4" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_15" class="clip shot" src="assets/shots/take_15.mp4" muted playsinline data-segment="combat_loop" data-start="89" data-duration="6" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_16" class="clip shot" src="assets/shots/take_16.mp4" muted playsinline data-segment="combat_loop" data-start="95" data-duration="6" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_17" class="clip shot" src="assets/shots/take_17.mp4" muted playsinline data-segment="read_the_brute" data-start="101" data-duration="8" data-media-start="0.9" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_18" class="clip shot" src="assets/shots/take_18.mp4" muted playsinline data-segment="read_the_brute" data-start="109" data-duration="6" data-media-start="0.2" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_19" class="clip shot" src="assets/shots/take_19.mp4" muted playsinline data-segment="read_the_brute" data-start="115" data-duration="5" data-media-start="0.1" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_20" class="clip shot" src="assets/shots/take_20.mp4" muted playsinline data-segment="read_the_brute" data-start="120" data-duration="7" data-media-start="0.3" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-breath_before_payoff" class="clip shot" src="assets/shots/breath_before_payoff.mp4" muted playsinline data-segment="read_the_brute" data-start="127" data-duration="1" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_21" class="clip shot" src="assets/shots/take_21.mp4" muted playsinline data-segment="return" data-start="128" data-duration="9" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_22" class="clip shot" src="assets/shots/take_22.mp4" muted playsinline data-segment="return" data-start="137" data-duration="9" data-media-start="0.5" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_23" class="clip shot" src="assets/shots/take_23.mp4" muted playsinline data-segment="return" data-start="146" data-duration="8" data-media-start="0.3" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_24" class="clip shot" src="assets/shots/take_24.mp4" muted playsinline data-segment="return" data-start="154" data-duration="5" data-media-start="0.2" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_25" class="clip shot" src="assets/shots/take_25.mp4" muted playsinline data-segment="return" data-start="159" data-duration="2" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_26" class="clip shot" src="assets/shots/take_26.mp4" muted playsinline data-segment="threshold" data-start="161" data-duration="8" data-media-start="0.3" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_27" class="clip shot" src="assets/shots/take_27.mp4" muted playsinline data-segment="threshold" data-start="169" data-duration="5" data-media-start="0.2" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot-take_28" class="clip shot" src="assets/shots/take_28.mp4" muted playsinline data-segment="title" data-start="174" data-duration="6" data-media-start="0.6" data-track-index="0" style="z-index: 1"></video>
+      <div id="title-absence" data-composition-id="title-absence" data-composition-src="compositions/title-absence.html" data-segment="absence" data-start="17" data-duration="4" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="804" style="z-index: 10"></div>
+      <div id="title-combat_loop" data-composition-id="title-combat_loop" data-composition-src="compositions/title-combat_loop.html" data-segment="combat_loop" data-start="91" data-duration="3.8" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="804" style="z-index: 10"></div>
+      <div id="title-title" data-composition-id="title-title" data-composition-src="compositions/title-title.html" data-segment="title" data-start="174.15" data-duration="5.65" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="804" style="z-index: 10"></div>
+      <audio id="native-garageband-piano" class="clip" src="assets/score/garageband-acted-cue/01-piano.wav" data-start="0" data-duration="47.551474" data-track-index="8" data-volume="0.831763771103" data-timeline-label="GarageBand · Piano"></audio>
+      <audio id="native-garageband-flute" class="clip" src="assets/score/garageband-acted-cue/02-flute.wav" data-start="0" data-duration="47.551474" data-track-index="9" data-volume="0.660693448008" data-timeline-label="GarageBand · Flute"></audio>
+      <audio id="native-garageband-cajon" class="clip" src="assets/score/garageband-acted-cue/03-cajon-aligned.wav" data-start="0" data-duration="47.551474" data-track-index="10" data-volume="0.269153480393" data-timeline-label="GarageBand · Cajón"></audio>
+      <audio id="temp-prior-score-steinway-tail" class="clip" src="assets/score/steinway-piano.wav" data-start="47.551474" data-media-start="44.551474" data-duration="132.448526" data-track-index="4" data-volume="0.316228" data-timeline-label="TEMP · Prior Steinway tail"></audio>
+      <audio id="temp-prior-score-bowed-strings-tail" class="clip" src="assets/score/bowed-strings.wav" data-start="47.551474" data-media-start="44.551474" data-duration="132.448526" data-track-index="5" data-volume="0.199526" data-timeline-label="TEMP · Prior bowed-strings tail"></audio>
+      <audio id="windfall-field-wind" class="clip" src="assets/foley/wind-opening.wav" data-start="0" data-duration="19" data-track-index="6" data-volume="0.2" data-timeline-label="CC0 · Windfall field wind"></audio>
+      <audio id="airship-deck-wind" class="clip" src="assets/foley/wind-deck.wav" data-start="39" data-duration="19" data-track-index="6" data-volume="0.24" data-timeline-label="CC0 · Open-air deck"></audio>
+      <audio id="return-outdoor-wind" class="clip" src="assets/foley/wind-return.wav" data-start="140" data-duration="12" data-track-index="6" data-volume="0.18" data-timeline-label="CC0 · Exterior return"></audio>
+      <audio id="gate-wind-tail" class="clip" src="assets/foley/wind-threshold.wav" data-start="161" data-duration="8" data-track-index="6" data-volume="0.15" data-timeline-label="CC0 · Outdoor threshold"></audio>
+      <audio id="soul-sword-swish" class="clip" src="assets/foley/sword-through-air.wav" data-start="5.35" data-duration="0.463" data-track-index="7" data-volume="0.1" data-timeline-label="CC0 · Recorded blade swish"></audio>
+      <audio id="keep-native-swish" class="clip" src="assets/foley/sword-through-air.wav" data-start="63.76" data-duration="0.463" data-track-index="7" data-volume="0.11" data-timeline-label="CC0 · Recorded blade swish"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

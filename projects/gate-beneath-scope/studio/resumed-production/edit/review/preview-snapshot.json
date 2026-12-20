@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "outputDir": "/Users/sussy/dev/trailer-studio/projects/gate-beneath-scope/studio/resumed-production/edit/review/editor-preview-qc",
+  "frames": [
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/gate-beneath-scope/studio/resumed-production/edit/review/editor-preview-qc/frame-00-at-11.25s.png",
+      "time": 11.25
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/gate-beneath-scope/studio/resumed-production/edit/review/editor-preview-qc/frame-01-at-130.93s.png",
+      "time": 130.93
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/gate-beneath-scope/studio/resumed-production/edit/review/editor-preview-qc/frame-02-at-164s.png",
+      "time": 164
+    },
+    {
+      "path": "/Users/sussy/dev/trailer-studio/projects/gate-beneath-scope/studio/resumed-production/edit/review/editor-preview-qc/frame-03-at-177s.png",
+      "time": 177
+    }
+  ],
+  "contactSheets": [
+    "/Users/sussy/dev/trailer-studio/projects/gate-beneath-scope/studio/resumed-production/edit/review/editor-preview-qc/contact-sheet.jpg"
+  ],
+  "_meta": {
+    "version": "0.10.46",
+    "latestVersion": "0.10.46",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-18T09:37:30.768Z",
+    "skillsOutdated": 2,
+    "skillsMissing": 3,
+    "updateNotice": "For the user: 2 installed HyperFrames skills are out of date and 3 core skills are missing (this run is HyperFrames CLI 0.10.46). To update them, run: npx hyperframes update"
+  }
+}

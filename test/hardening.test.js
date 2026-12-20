@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { parseProject, fitErrors } from '../src/spec.js'
-import { mixArgs } from '../src/audio.js'
+import { masterFilter } from '../src/audio.js'
 import { offBeatCuts } from '../src/beats.js'
 
 test('ffmpeg-bound fields must be plain values', () => {
@@ -32,12 +32,12 @@ test('a stale voice length does not block regenerating the line', () => {
   assert.equal(fitErrors(p, { a: { text: 'short now', duration: 9 } }).length, 1)
 })
 
-test('ducked music keeps playing after the last line, and sfx ride on top', () => {
-  const args = mixArgs({ duration: 30, music: { volume: 1 }, musicFile: 'm.wav', lines: [{ file: 'v.wav', at: 1 }], sfx: [{ file: 'hit.wav', at: 4, volume: 0.7 }], out: 'o.wav' })
-  const graph = args[args.indexOf('-filter_complex') + 1]
-  assert.match(graph, /\[vo\]apad=whole_dur=30,asplit/)
-  assert.match(graph, /\[2:a\]adelay=4000\|4000.*volume=0.7\[x0\]/)
-  assert.match(graph, /\[pre\]\[x0\]amix=inputs=2/)
+test('mastering is one steady gain plus a peak ceiling, and needs real numbers', () => {
+  const f = masterFilter({ lufs: -20, peak: -6 })
+  assert.match(f, /volume=6(\.0+)?dB/)
+  assert.match(f, /alimiter/)
+  assert.doesNotMatch(f, /loudnorm|compress/)
+  assert.ok(!masterFilter({}))
 })
 
 test('off-beat cuts are reported in frames', () => {

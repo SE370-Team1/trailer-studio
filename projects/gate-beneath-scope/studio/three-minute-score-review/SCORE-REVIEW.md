@@ -1,0 +1,2 @@
+# Three-minute acoustic score review
+Separate timeline cloned from the verified 180-second scope picture cut. Picture is an existing rough cut, not a fresh v3 combat capture. The original timeline is unchanged. GarageBand audio should be aligned to frame zero on two independent tracks; if no WAV is present, leave its track out rather than supplying replacement audio. No draft is publication-ready until playback, contact synchronization, and the fuller mix have been reviewed.

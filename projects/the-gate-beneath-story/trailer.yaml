@@ -1,0 +1,179 @@
+# THE GATE BENEATH: story trailer for Chapter 1, "Grandpa's disappearance" (89 s).
+# Story and words: the game's own letters (src/content/Letters/Clue*.luau), its README and the team docs (features/story).
+# Picture: filmed for this trailer on 2026-12-16 in the live build f432abc0e, gameplay staged with the game's dev tools.
+# Sound: assets/score.wav is built by tools/score.py + tools/arrangement.py from the game's own assets/sound/*.wav only.
+# No voice-over: a synthetic voice is not in the game. 120 bpm, so 1b = 0.5 s.
+title: THE GATE BENEATH
+fps: 30
+size: [1920, 1080]
+captions: false
+
+music:
+  file: assets/score.wav
+  volume: 1
+  bpm: 120
+  offset: 0
+
+brand:
+  font: Montserrat
+  display: EB Garamond
+  display_file: assets/fonts/Merriweather-Regular.ttf   # the game's own title font
+  display_scale: 0.62
+  sub_scale: 1.5
+  color: "#ff8fb0"
+
+segments:
+  - id: hook
+    chapter: "The S gate"
+    shots:
+      - { id: hook_1, file: footage/g6.mp4, from: 1.2, length: 3b, label: "the S gate tears open" }
+      - { id: hook_2, file: footage/s7.mp4, from: 2.15, length: 3b, label: "a soul leaves the monster" }
+      - { id: hook_3, file: footage/k2.mp4, from: 0.95, length: 1b, label: "Brute charge" }
+      - { id: hook_4, file: footage/m2.mp4, from: 3.45, length: 1b, label: "Raiders" }
+      - { id: hook_5, file: footage/k4.mp4, from: 3.6, length: 1b, label: "wide strike" }
+      - { id: hook_6, source: black, length: 1b }
+
+  - id: disappearance
+    chapter: false
+    transition: fade
+    shots:
+      - { id: disappearance_1, file: footage/v5.mp4, from: 0.3, length: 8b, label: "the citadel at dusk" }
+    title: { text: "GRANDPA'S DISAPPEARANCE", style: card, at: 0.5, length: 3.2, sub: "Chapter 1" }
+
+  - id: heir
+    chapter: false
+    shots:
+      - { id: heir_1, file: footage/g1.mp4, from: 3.5, length: 8b, label: "the hero, lit by the gate" }
+    title: { text: "HIS POWER IS YOURS", style: card, at: 0.4, length: 3.2, place: top, sub: "He tore fighting arts out of monsters" }
+
+  - id: monsters
+    chapter: "Steal their moves"
+    transition: flash
+    shots:
+      - { id: monsters_1, file: footage/f1.mp4, from: 1.3, length: 6b, label: "slashes, then the launch" }
+      - { id: monsters_2, file: footage/f2.mp4, from: 4.15, length: 2b, label: "ground slam" }
+    title: { text: "EVERY MONSTER HOLDS A MOVE", style: feature, at: 0.4, length: 3, place: top }
+
+  - id: soul
+    chapter: false
+    shots:
+      - { id: soul_1, file: footage/s7.mp4, from: 1.4, length: 8b, rate: 0.65, label: "the soul rip, as the game plays it" }
+    title: { text: "TEAR OUT ITS SOUL", style: feature, at: 0.9, length: 2.8, place: top }
+
+  - id: keep
+    chapter: false
+    shots:
+      - { id: keep_1, file: footage/m1.mp4, from: 0.9, length: 2b, label: "Red Tail" }
+      - { id: keep_2, file: footage/m2.mp4, from: 3.3, length: 2b, label: "Raiders" }
+      - { id: keep_3, file: footage/f2.mp4, from: 2.9, length: 2b, label: "Ribbonwings" }
+    title: { text: "KEEP THE MOVE", style: feature, at: 0.2, length: 2.5, place: top }
+
+  - id: clue_sail
+    chapter: "A stitch on the sail"
+    shots:
+      - { id: clue_sail_1, file: footage/p1.mp4, from: 1.5, length: 10b, label: "Grandpa's notebook: A stitch on the sail" }
+
+  - id: sail
+    chapter: false
+    shots:
+      - { id: sail_1, file: footage/sh1.mp4, from: 3.2, length: 4b, label: "the airship" }
+      - { id: sail_2, file: footage/sh2.mp4, from: 2, length: 6b, label: "over the island to the citadel" }
+    title: { text: "FOLLOW HIS TRAIL", style: feature, at: 0.5, length: 3.5 }
+
+  - id: clue_brute
+    chapter: "The Brute's count"
+    shots:
+      - { id: clue_brute_1, file: footage/p2.mp4, from: 1.5, length: 10b, label: "Grandpa's notebook: The Brute's count" }
+
+  - id: one
+    chapter: false
+    shots:
+      - { id: one_1, file: footage/k2.mp4, from: 0.5, length: 3b, label: "charge" }
+    title: { text: "ONE", style: slam, at: 0.45, length: 1, place: top }
+
+  - id: two
+    chapter: false
+    shots:
+      - { id: two_1, file: footage/k1.mp4, from: 0.67, length: 3b, label: "haymaker" }
+    title: { text: "TWO", style: slam, at: 0.45, length: 1, place: top }
+
+  - id: three
+    chapter: false
+    shots:
+      - { id: three_1, file: footage/k5.mp4, from: 1.2, length: 3b, label: "fissure" }
+    title: { text: "THREE", style: slam, at: 0.45, length: 1, place: top }
+
+  - id: four
+    chapter: false
+    shots:
+      - { id: four_1, file: footage/k4.mp4, from: 3.25, length: 3b, label: "the hero answers" }
+    title: { text: "FOUR", style: slam, at: 0.45, length: 1, place: top }
+
+  - id: lesson
+    chapter: false
+    shots:
+      - { id: lesson_1, file: footage/k6.mp4, from: 0.9, length: 2b, label: "leap crash" }
+      - { id: lesson_2, file: footage/k4.mp4, from: 0.7, length: 4b, label: "two cuts" }
+      - { id: lesson_3, file: footage/k2.mp4, from: 3.3, length: 2b, label: "it hits back" }
+      - { id: lesson_4, file: footage/k4.mp4, from: 4.85, length: 2b, label: "another cut" }
+      - { id: lesson_5, file: footage/k4.mp4, from: 3.25, length: 2b, rate: 0.7, label: "the wide strike again, slowed" }
+    title: { text: "FINISH THE LESSON", style: feature, at: 0.4, length: 3, place: top }
+
+  - id: clue_below
+    chapter: "The view from below"
+    shots:
+      - { id: clue_below_1, file: footage/p3.mp4, from: 1.5, length: 10b, label: "Grandpa's notebook: The view from below" }
+
+  - id: below
+    chapter: false
+    transition: fade
+    shots:
+      - { id: below_1, file: footage/v2.mp4, from: 0.5, length: 12b, label: "Windfall seen from below" }
+    title: { text: "WINDFALL", style: card, at: 1, length: 4.2, place: top, sub: "Seen from below" }
+
+  - id: clue_ledge
+    chapter: "The ledge on the west edge"
+    shots:
+      - { id: clue_ledge_1, file: footage/p4.mp4, from: 1.9, length: 10b, label: "Grandpa's notebook: The ledge on the west edge" }
+      - { id: clue_ledge_2, source: black, length: 2b }
+
+  - id: alive
+    chapter: false
+    transition: flash
+    shots:
+      - { id: alive_1, file: footage/g5.mp4, from: 1.35, length: 6b, label: "the gate bursts in front of the hero" }
+    title: { text: "GRANDPA IS ALIVE", style: card, at: 0.3, length: 2.6, place: top }
+
+  - id: behind
+    chapter: false
+    out: white
+    shots:
+      - { id: behind_1, file: footage/g6.mp4, from: 3, length: 2b, label: "hero and gate" }
+      - { id: behind_2, file: footage/g5.mp4, from: 5.9, length: 4b, label: "the hero runs in" }
+    title: { text: "BEHIND THE S GATE", style: card, at: 0.1, length: 2.4, place: top }
+
+  - id: climax
+    chapter: "Tear the arts back"
+    out: white
+    shots:
+      - { id: climax_1, file: footage/k6.mp4, from: 0.75, length: 2b, label: "leap" }
+      - { id: climax_2, file: footage/f1.mp4, from: 3.1, length: 2b, label: "launch" }
+      - { id: climax_3, file: footage/m2.mp4, from: 3.45, length: 2b, label: "Raiders" }
+      - { id: climax_4, file: footage/sh2.mp4, from: 5.9, length: 2b, label: "the ship" }
+      - { id: climax_5, file: footage/k4.mp4, from: 0.75, length: 1b, label: "cut" }
+      - { id: climax_6, file: footage/m1.mp4, from: 1, length: 1b, label: "Red Tail" }
+      - { id: climax_7, file: footage/f1.mp4, from: 1.35, length: 1b, label: "slash" }
+      - { id: climax_8, file: footage/f2.mp4, from: 4.4, length: 1b, label: "slam" }
+      - { id: climax_9, file: footage/k5.mp4, from: 1.55, length: 1b, label: "fissure" }
+      - { id: climax_10, file: footage/s7.mp4, from: 2.4, length: 1b, label: "soul" }
+      - { id: climax_11, file: footage/k4.mp4, from: 3.5, length: 1b, label: "strike" }
+      - { id: climax_12, file: footage/g6.mp4, from: 1.15, length: 1b, label: "gate" }
+    title: { text: "TEAR THE ARTS BACK", style: card, at: 4, length: 3, place: top }
+
+  - id: logo
+    chapter: false
+    transition: white
+    out: black
+    shots:
+      - { id: logo_1, file: footage/v6.mp4, from: 0.5, length: 14b, label: "the citadel at night" }
+    title: { text: "THE GATE BENEATH", style: logo, at: 0.2, length: 6.4, sub: "Chapter 1 · Grandpa's disappearance" }

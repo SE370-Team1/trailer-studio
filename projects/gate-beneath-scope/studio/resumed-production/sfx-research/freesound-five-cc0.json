@@ -1,0 +1,82 @@
+{
+  "scope": "Five new third-party, non-Apple sound effects; distinct from existing audio/cc0 downloads. Discovery only.",
+  "evidence": "Original uploader pages declare CC0; each supplied audition URL was extracted from the corresponding public source page. Audition URLs point to an encoded preview, not the original WAV. No credentials, binary downloads, new compositions, or timeline insertions.",
+  "verified_local_date": "2026-12-18",
+  "sources": [
+    {
+      "tag": "gravel-steps",
+      "provider": "Freesound",
+      "id": "429182",
+      "title": "FOOTSTEP IN GRAVEL",
+      "creator": "SamuelGremaud",
+      "source_page": "https://freesound.org/people/SamuelGremaud/sounds/429182/",
+      "license_id": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "hq_audition_url": "https://cdn.freesound.org/previews/429/429182_8031303-hq.mp3",
+      "original_file_seconds": 47.868,
+      "author_description_paraphrased": "Gravel under actual footfalls, recorded in Monieux using a Zoom H4n Pro.",
+      "proposed_picture_use": "Choose individual tread events under visible contacts; do not apply to wood.",
+      "local_audio": null
+    },
+    {
+      "tag": "cloth",
+      "provider": "Freesound",
+      "id": "320137",
+      "title": "Blanket Movement 1",
+      "creator": "OwlStorm",
+      "source_page": "https://freesound.org/people/OwlStorm/sounds/320137/",
+      "license_id": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "hq_audition_url": "https://cdn.freesound.org/previews/320/320137_140737-hq.mp3",
+      "original_file_seconds": 9.945,
+      "author_description_paraphrased": "Down duvet being moved, stereo field recorder. Creator credits Ashe Kirk / Owlish Media.",
+      "proposed_picture_use": "Select a short subtle move for visible fabric; not for the stone tile.",
+      "local_audio": null
+    },
+    {
+      "tag": "chain-metal",
+      "provider": "Freesound",
+      "id": "401622",
+      "title": "Chain Rattling - 1",
+      "creator": "Roxis_Boy",
+      "source_page": "https://freesound.org/people/Roxis_Boy/sounds/401622/",
+      "license_id": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "hq_audition_url": "https://cdn.freesound.org/previews/401/401622_7516983-hq.mp3",
+      "original_file_seconds": 9.672,
+      "author_description_paraphrased": "Outdoor chain rattle performed at several intensities into a Zoom H6.",
+      "proposed_picture_use": "Use selected contact only if a mechanism moves; not a sword strike.",
+      "local_audio": null
+    },
+    {
+      "tag": "wooden-door",
+      "provider": "Freesound",
+      "id": "442488",
+      "title": "Church door opening and closing",
+      "creator": "BonnyOrbit",
+      "source_page": "https://freesound.org/people/BonnyOrbit/sounds/442488/",
+      "license_id": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "hq_audition_url": "https://cdn.freesound.org/previews/442/442488_5902878-hq.mp3",
+      "original_file_seconds": 62.187,
+      "author_description_paraphrased": "Wooden church door in Contra, Switzerland, captured with a Zoom H1.",
+      "proposed_picture_use": "Hinge or latch only when the film shows a corresponding wooden gate moving.",
+      "local_audio": null
+    },
+    {
+      "tag": "water-shore-wind",
+      "provider": "Freesound",
+      "id": "524688",
+      "title": "Water-lap-against-rocks-lake.wav",
+      "creator": "salilnair",
+      "source_page": "https://freesound.org/people/salilnair/sounds/524688/",
+      "license_id": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "hq_audition_url": "https://cdn.freesound.org/previews/524/524688_11540971-hq.mp3",
+      "original_file_seconds": 56.753,
+      "author_description_paraphrased": "Light water on rocks with low wind in Kerala, captured with a Zoom H4n.",
+      "proposed_picture_use": "Candidate ambience for visible shoreline, not a pure wind stem; omit for sky islands with no water.",
+      "local_audio": null
+    }
+  ]
+}

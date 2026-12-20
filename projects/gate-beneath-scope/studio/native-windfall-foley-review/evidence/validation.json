@@ -1,0 +1,34 @@
+{
+  "review_label": "Original combat animation baseline (not final or v3)",
+  "media_comparison": [
+    {
+      "name": "original-combat-baseline-A-score.mp4",
+      "picture": "SHA256=e87884215cb807e9e427d4ef684e5901b6dba1c58c3667f1641bd1e262e22835",
+      "frames": 450,
+      "audio": "48kHz stereo",
+      "duration": 15
+    },
+    {
+      "name": "original-combat-baseline-B-score-plus-cc0-foley.mp4",
+      "picture": "SHA256=e87884215cb807e9e427d4ef684e5901b6dba1c58c3667f1641bd1e262e22835",
+      "frames": 450,
+      "audio": "48kHz stereo",
+      "duration": 15
+    }
+  ],
+  "copy_sha256_unchanged": {
+    "piano-sketch.wav": true,
+    "bowed-strings-sketch.wav": true,
+    "shot-01.mp4": true,
+    "shot-02.mp4": true,
+    "shot-03.mp4": true,
+    "shot-04.mp4": true,
+    "studio-name-alpha.mov": true
+  },
+  "local_mix_checks": {
+    "render_B_sample_peak_dbfs": -8.97,
+    "wind_only_4s_to_6s_A_minus_B_rms_dbfs": -45.02,
+    "swish_7_38s_to_7_56s_A_minus_B_rms_dbfs": -32.79,
+    "strongest_A_minus_B_during_swish_s": 7.4644
+  }
+}

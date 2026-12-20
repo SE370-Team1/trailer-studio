@@ -1,0 +1,19 @@
+{
+  "name": "Lintel shield",
+  "use": "Cinematic trailer option, not a live item replacement.",
+  "triangle_count": 8292,
+  "mesh_parts_reimported": 44,
+  "material_count": 8,
+  "packed_texture_count": 1,
+  "dimensions_on_Blender_reimport_XYZ": [
+    2.1566,
+    0.7072,
+    2.9712
+  ],
+  "front": "Blender -Y",
+  "review_stills": [
+    "lintel-front.png",
+    "lintel-grip.png"
+  ],
+  "Roblox_Studio_playtest": false
+}

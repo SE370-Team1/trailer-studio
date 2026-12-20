@@ -1,0 +1,35 @@
+{
+  "candidate": "the-gate-beneath-native-windfall-rough-review.mp4",
+  "window_s": 25,
+  "half_second_sequence_matches_candidate_then_reference": {
+    "reused-footage-opening.mp4": [],
+    "the-gate-beneath-illustrated-opening.mp4": [],
+    "the-gate-beneath-native-windfall-rough-review.mp4": [
+      [
+        0.0,
+        15.0,
+        0.0,
+        15.0
+      ],
+      [
+        0.0,
+        4.0,
+        0.5,
+        4.5
+      ],
+      [
+        0.5,
+        4.5,
+        0.0,
+        4.0
+      ],
+      [
+        0.0,
+        3.5,
+        1.0,
+        4.5
+      ]
+    ]
+  },
+  "interpretation": "Review evidence, do not infer originality or rights from no match."
+}

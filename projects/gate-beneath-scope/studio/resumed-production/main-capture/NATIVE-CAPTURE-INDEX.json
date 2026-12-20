@@ -1,0 +1,143 @@
+{
+  "source": {
+    "git_branch": "live",
+    "commit": "254c552d12a9f1b9a886a206ef94d09a9ddcf264",
+    "project": "game.project.json",
+    "main_build_sha256": "98f3c1b308183d810e9bf65ac15e0d2d242aa9966a5f61cad6f7dc23d20f8263",
+    "capture": "Roblox Studio client native image, one local official main-place window; PlaceId=0, not a recording from published server. UI/camera adjusted for photography; no map/combat edits."
+  },
+  "native_clips": [
+    {
+      "clip": "MAIN-01-SpawnAndRidge.mp4",
+      "seconds": 28.583,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000010",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-02-WestwardApproach.mp4",
+      "seconds": 30.024,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000011",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-03-DescentAndLookBack.mp4",
+      "seconds": 30.01,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000012",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-04-ShorelineRun.mp4",
+      "seconds": 28.885,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000013",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-05-RoadToLakeWatch.mp4",
+      "seconds": 29.303,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000014",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-06-GateApproach.mp4",
+      "seconds": 23.818,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000015",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-07-GateInterior.mp4",
+      "seconds": 28.688,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000016",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-08-GraveGatePassage.mp4",
+      "seconds": 25.984,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000017",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-09-BarrowEntry.mp4",
+      "seconds": 28.908,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000019",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-10-HurtVolumeClean.mp4",
+      "seconds": 5.897,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000020",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-11-GraveyardEncounter.mp4",
+      "seconds": 26.638,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000021",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-12-RaiderExchange.mp4",
+      "seconds": 26.877,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000031",
+      "place_id": 0
+    },
+    {
+      "clip": "MAIN-13-CitadelRelease.mp4",
+      "seconds": 27.213,
+      "pixel_dimensions": [
+        2560,
+        1024
+      ],
+      "recording_id": "wob-79286000032",
+      "place_id": 0
+    }
+  ],
+  "optional_overlay": "MAIN-10-HurtVolume.overlay.png: projected from actual player Mover Pill in an identical planted position; body target volume not sword attack hitbox; clean source is MAIN-10-HurtVolumeClean.mp4.",
+  "exclusions": "MAIN-05 is an accidental fall; not a successful crossing. MAIN-11 post ~17s is wall; MAIN-12 does not depict a victory."
+}
