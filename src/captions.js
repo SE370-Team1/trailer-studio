@@ -39,6 +39,21 @@ export function filmCaptions(p, voices) {
   return out
 }
 
+// Reading limits for caption cards (Netflix timed-text guide; Game Accessibility Guidelines): at most 42 characters on a
+// line, 20 characters a second, and at least 0.83 s on screen.
+export function captionNotes(captions, { maxChars = 42, maxCps = 20, minSeconds = 0.83 } = {}) {
+  const out = []
+  for (const c of captions) {
+    const text = c.words.map(w => w.text).join(' ')
+    const span = c.end - c.start
+    const at = `${c.start.toFixed(2)}s "${text}"`
+    if (text.length > maxChars) out.push(`caption at ${at} has ${text.length} characters; keep ${maxChars} or fewer`)
+    else if (span > 0 && text.length / span > maxCps) out.push(`caption at ${at} needs ${Math.round(text.length / span)} characters a second; ${maxCps} is the most a viewer reads (slow the line or cut words)`)
+    else if (span < minSeconds) out.push(`caption at ${at} shows for ${span.toFixed(2)}s; under ${minSeconds}s it flickers past`)
+  }
+  return out
+}
+
 export function srt(captions) {
   const ts = s => {
     const ms = Math.round(s * 1000)

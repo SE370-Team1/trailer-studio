@@ -19,6 +19,10 @@ export async function fileErrors(p) {
   for (const [i, st] of (p.stems ?? []).entries()) await need(st.file, `stems[${i}].file`)
   if (p.brand.logo) await need(p.brand.logo, 'brand.logo')
   if (p.brand.display_file) await need(p.brand.display_file, 'brand.display_file')
+  for (const [i, m] of (p.capture?.modules ?? []).entries()) {
+    await need(m.file, `capture.modules[${i}].file`)
+    for (const [k, f] of Object.entries(m.values ?? {})) await need(f, `capture.modules[${i}].values.${k}`)
+  }
   for (const shot of allShots(p)) {
     if (shot.source !== 'file' || !shot.file) continue
     const file = path.resolve(p.dir, shot.file)

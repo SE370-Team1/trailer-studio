@@ -1,6 +1,6 @@
 ---
 name: roblox-rpg-trailer
-description: Dùng khi cần lên ý tưởng, viết kịch bản, lên danh sách cảnh quay (shot list), dựng camera và animation hoặc tạo template cho trailer game Roblox thể loại RPG (MMO RPG, action RPG, game có class, kỹ năng, boss, vùng đất, lore), dài khoảng 30 giây đến 2 phút. Có thư viện cảnh quay chi tiết (góc máy, máy quay đi từ đâu đến đâu, làm gì tiếp, animation nhân vật, cách làm trong Roblox Studio), ba biến thể độ dài kèm shot list mẫu, danh sách kiểm tra và tham số cho app tạo trailer.
+description: Dùng khi cần lên ý tưởng, viết kịch bản, lên danh sách cảnh quay (shot list), dựng camera và animation hoặc tạo template cho trailer game Roblox thể loại RPG (MMO RPG, action RPG, game có class, kỹ năng, boss, vùng đất, lore), dài khoảng 30 giây đến 2 phút. Có thư viện cảnh quay chi tiết (góc máy, máy quay đi từ đâu đến đâu, làm gì tiếp, animation nhân vật, cách làm trong Roblox Studio), luật mở màn và hook cho RPG, beat sheet bắt buộc cho từng cảnh hành động, luật hai video của Roblox (trailer và gameplay preview), ba biến thể độ dài kèm shot list mẫu, danh sách kiểm tra và tham số cho app tạo trailer.
 ---
 
 # Trailer RPG cho game Roblox
@@ -36,6 +36,9 @@ Trả lời ngắn trước khi dựng:
 7. **Chữ ít và to:** 3–5 cụm chữ cả trailer, mỗi cụm dưới 5 từ.
 8. **Camera luôn có ý đồ:** mỗi cảnh chỉ một chuyển động chính (đẩy vào, lia, xoay quanh hoặc đứng yên), không trộn nhiều chuyển động trong một cảnh ngắn.
 9. **Cảnh lớn dùng ống kính rộng ở gần; cảnh cảm xúc dùng ống kính hẹp và nền mờ.**
+10. **Mở màn và hook (luật gốc ở trailer-story §3).** RPG được mở bằng một cold open trong engine (cảnh thật của game: thế giới, nhân vật, một hình ảnh mạnh) dài tối đa khoảng 8 giây. Nhưng nhân vật phải làm gì đó (quay đầu, bước, rút kiếm, chém) hoặc có một thẻ chữ trước giây thứ 5, và hook (khoảnh khắc đinh đầu tiên: cú chạm, kỹ năng, boss) đến trong 10–15 giây đầu. `trailer validate` cảnh báo khi không có `action`/`hit` hay title nào trong 5 giây đầu (10 giây với `brief.type` teaser và cinematic). Không mở bằng logo hay màn đen.
+11. **Mỗi cảnh hành động có beat sheet cho từng rig và từng VFX**, viết trước khi dựng: mỗi rig trong khung có clip (idle, di chuyển, đòn, phản ứng) kèm thời điểm; mỗi VFX có thời điểm; một chuyển động camera; thời điểm cú chạm. Tóm tắt ghi vào `action` và `hit` của shot trong trailer.yaml. Mẫu và luật: trailer-shots → Beat sheet first. Đòn nào cũng có phản ứng ở mục tiêu; không rig nào đứng im như tượng (§6).
+12. **Hai video, hai bộ luật (Roblox).** Trailer cho YouTube và mạng xã hội được dùng cảnh dàn dựng, VO và thẻ chữ. Video trên trang game là *gameplay preview*: chỉ gameplay thật đang có trong game, không VO, không nhạc có lời, không chữ quảng cáo hay lời khen chủ quan, đồ họa không đẹp hơn những gì người chơi thấy, mặc định ≤ 30 giây. Góc máy khác nhau (kể cả free camera của Studio) và logo thì được phép. Cảnh game thật không làm được thì gắn `in_game: false` để không lọt vào bản preview. Chi tiết: roblox-trailer → Deliverables. Trong thư viện dưới đây, 4.12 (impact frame), 4.13 (flash, speed lines thêm trong dựng), 4.15 (bóng sáng bằng Highlight) và 4.17 (chữ sau chủ thể) thường là `in_game: false`.
 
 ## 3. Từ vựng camera (dùng trong thư viện)
 
@@ -52,8 +55,8 @@ Mỗi mục: **Mục đích · Camera (bắt đầu → di chuyển → kết th
 ### 4.1 Macro trôi chậm, lộ nhân vật dần
 - **Mục đích:** hook cảm xúc, gắn vật biểu tượng với nhân vật.
 - **Camera:** bắt đầu ECU một vật nhỏ (giọt nước, tàn lửa, viên đá loot), nền mờ hẳn → trượt ngang rất chậm theo vật đang rơi chậm, máy hơi đẩy vào → kết thúc khi mặt nhân vật lọt vào khung, giữ.
-- **Thời lượng:** 5–8 giây, có thể cắt 1 lần giữa chừng.
-- **Animation:** nhân vật gần như đứng yên, chỉ quay đầu chậm vào khung; tóc trôi nhẹ. Vật chuyển động slow motion.
+- **Thời lượng:** 5–8 giây, có thể cắt 1 lần giữa chừng. Khi dùng làm cảnh mở trailer: nhân vật quay đầu (hoặc có thẻ chữ) trước giây thứ 5, hook đến trước 10–15 giây (§2 quy tắc 10).
+- **Animation:** nhân vật gần như đứng yên, chỉ quay đầu chậm vào khung; tóc trôi nhẹ; vẫn thở (idle), không đứng như tượng. Vật chuyển động slow motion.
 - **Nguồn:** [Thấy] M 0:04–0:11.7: giọt nước hình thành trên mép đá, cắt, rồi trôi chậm qua tay áo, tóc, rồi nửa mặt nhân vật; nền mờ suốt cảnh.
 - **Studio:** FOV 20–30; DepthOfFieldEffect nét ở vật; tween CFrame camera 6 giây, Sine InOut, dịch 1–2 stud; vật dùng tween vị trí chậm hoặc ParticleEmitter.TimeScale thấp.
 
@@ -289,10 +292,10 @@ Hiệu ứng ánh sáng trong Lighting:
 - Áo choàng hoặc tà áo bay qua ống kính (F 0:14.3).
 
 **Nguyên tắc chung [Gợi ý]:**
-- **Chuẩn bị → đòn → theo đà:** mỗi đòn có 3–6 khung chuẩn bị ngược hướng, đòn thật nhanh, rồi giữ tư thế kết 4–8 khung trước khi trở về.
+- **Chuẩn bị → đòn → giữ → theo đà:** chuẩn bị ngược hướng, đòn thật nhanh, giữ tư thế chạm, hit-stop theo sức nặng của đòn, rồi theo đà và trở về. Số khung (chuẩn bị, giữ, hit-stop, theo đà, crossfade) nằm ở trailer-animation §6.
 - **Giữ tư thế đẹp:** tư thế mạnh nhất (vũ khí giơ cao, tay duỗi) giữ đủ lâu để người xem đọc được, nhất là khi có chữ hoặc flash.
 - **Chuyển động phụ:** tóc, áo choàng, phụ kiện trễ hơn thân 2–4 khung. Trong Roblox dùng mesh có xương (skinned mesh) hoặc phần tách rời để animate riêng.
-- **Idle không đứng im:** thở, lắc nhẹ, tóc lay, để cảnh tĩnh không chết.
+- **Idle không đứng im:** thở, lắc nhẹ, tóc lay, để cảnh tĩnh không chết. Luật này áp dụng cả cho rig nền: mỗi rig trong khung có ít nhất một clip idle, lệch pha nhau. Khi quay từng khung (capture frames), tư thế do driver frame hook đặt, nên rig nào không có clip sẽ đứng im (trailer-animation §11).
 - **Hướng chuyển động theo khung:** phe người chơi tiến trái sang phải; đòn mạnh hướng về máy.
 
 ## 7. Ba biến thể độ dài (tỉ lệ trên tổng thời lượng, co giãn ±5%)
@@ -311,7 +314,7 @@ Hiệu ứng ánh sáng trong Lighting:
 
 **Nhịp shot:** chậm 3–8 giây; hành động 1–3 giây; cao trào dưới 0,5 giây, cả chuỗi tối đa khoảng 2 giây; gameplay đều 2,5–3 giây; đồ họa thương hiệu 0,5–1 giây; poster và end card 5–7 giây. Giữa hai chặng nhanh luôn có một khoảng thở.
 
-**Âm thanh:** nền nhỏ ở hook; nhạc vào ở một chuyển cảnh mạnh (khoảng 20–25% thời lượng); đỉnh ở cao trào; lặng 0,5–2 giây trước title; nhạc vào lại cho gameplay; im hẳn ở màn đen; một cú nhấn khi logo hiện; tắt dần 5–7 giây cuối. Tối đa 3 câu thoại, mỗi câu dưới 12 từ.
+**Âm thanh:** nền nhỏ ở hook; nhạc vào ở một chuyển cảnh mạnh (khoảng 20–25% thời lượng); đỉnh ở cao trào; lặng 0,5–2 giây trước title; nhạc vào lại cho gameplay; im hẳn ở màn đen; một cú nhấn khi logo hiện; kết bằng một cú nhấn hoặc một hợp âm giữ trên end card, không để nhạc tắt dần lê thê (xem trailer-edit). Tối đa 3 câu thoại, mỗi câu dưới 12 từ.
 
 ## 8. Shot list mẫu
 
@@ -332,26 +335,27 @@ Game giả định để minh họa: RPG hai phe, phe người chơi màu xanh b
 ### 8.2 Bản 60 giây (ra mắt class mới)
 | # | Giây | Cảnh | Camera | Animation | Âm thanh |
 |---|---|---|---|---|---|
-| 1 | 0–7 | Macro tinh thể băng trôi (4.1) | ECU FOV 25, trượt chậm, lộ mặt | quay đầu vào khung | nền nhỏ, câu thoại 1 |
-| 2 | 7–9 | Cận mặt mắt mở (4.2) | CU đứng yên | mắt ngước | lặng |
-| 3 | 9–10 | Whip pan (4.3) | lia 0,3 giây | bước mạnh | nhạc vào |
-| 4 | 10–14 | Ném kỹ năng (4.5) | MCU góc thấp → bám theo | chuẩn bị, ném, theo đà | nhạc đầy |
-| 5 | 14–18 | Boss + vật che ống kính (4.8, 4.4) | bám cạnh, cánh quét qua | boss bay | nhạc đầy |
-| 6 | 18–21 | Hero shot (4.11) | EWS góc thấp → MS | đứng trên băng khổng lồ, lao về máy | tăng |
-| 7 | 21–23 | Đẩy nhanh vào tâm năng lượng (4.10) | crash zoom | năng lượng hội tụ | tăng |
-| 8 | 23–26 | Cao trào (4.12, 4.13) | impact frame + rung + flash | — | đỉnh |
-| 9 | 26–29 | Title "NEW CLASS" | tĩnh, hạt sáng | đứng yên, hạt trôi | lặng rồi câu thoại 2 |
-| 10 | 29–33 | Dolly zoom (4.22) | máy lùi, FOV hẹp lại | nhận ra kẻ thù | trầm |
-| 11 | 33–36 | Rack focus mờ dần (4.18) | CU, nét lùi xa | mắt buồn | nhẹ |
-| 12 | 36–40 | Qua vai nhân vật đỏ (4.19) | sau lưng, trượt chậm | đứng nhìn | gần im |
-| 13 | 40–44 | Màn đen | — | — | câu thoại 3, rồi im |
-| 14 | 44–50 | Đồ họa thương hiệu | wipe khối, 0,5 giây mỗi cảnh | — | cú nhấn |
-| 15 | 50–60 | Poster key art | tĩnh, parallax nhẹ | — | tắt dần |
+| 1 | 0–5 | Macro tinh thể băng trôi (4.1) | ECU FOV 25, trượt chậm, lộ mặt | nhân vật quay đầu vào khung ở khoảng giây 3 | nền nhỏ, câu thoại 1 |
+| 2 | 5–6,5 | Cận mặt mắt mở (4.2) | CU đứng yên | mắt ngước | lặng |
+| 3 | 6,5–7 | Whip pan (4.3) | lia 0,3 giây | bước mạnh | nhạc vào |
+| 4 | 7–11 | Ném kỹ năng (4.5) | MCU góc thấp → bám theo | chuẩn bị, ném (cú chạm khoảng giây 9: hook), theo đà | nhạc đầy |
+| 5 | 11–14 | Góc thấp lao về máy, top-down đáp đất (4.6, 4.7) | 2 cảnh 1,5 giây | chém về máy; đáp đất, vòng sóng tỏa | nhạc đầy |
+| 6 | 14–18 | Boss + vật che ống kính (4.8, 4.4) | bám cạnh, cánh quét qua | boss bay | nhạc đầy |
+| 7 | 18–21 | Hero shot (4.11) | EWS góc thấp → MS | đứng trên băng khổng lồ, lao về máy | tăng |
+| 8 | 21–23 | Đẩy nhanh vào tâm năng lượng (4.10) | crash zoom | năng lượng hội tụ | tăng |
+| 9 | 23–26 | Cao trào (4.12, 4.13) | impact frame + rung + flash | — | đỉnh |
+| 10 | 26–29 | Title "NEW CLASS" | tĩnh, hạt sáng | đứng yên, hạt trôi | lặng rồi câu thoại 2 |
+| 11 | 29–33 | Dolly zoom (4.22) | máy lùi, FOV hẹp lại | nhận ra kẻ thù | trầm |
+| 12 | 33–36 | Rack focus mờ dần (4.18) | CU, nét lùi xa | mắt buồn | nhẹ |
+| 13 | 36–40 | Qua vai nhân vật đỏ (4.19) | sau lưng, trượt chậm | đứng nhìn | gần im |
+| 14 | 40–44 | Màn đen | — | — | câu thoại 3, rồi im |
+| 15 | 44–50 | Đồ họa thương hiệu | wipe khối, 0,5 giây mỗi cảnh | — | cú nhấn |
+| 16 | 50–60 | Poster key art | tĩnh, parallax nhẹ | — | tắt dần |
 
 ### 8.3 Bản khoảng 100 giây (ra mắt game)
 | # | Giây | Cảnh | Camera | Animation | Âm thanh |
 |---|---|---|---|---|---|
-| 1 | 0–5 | Logo + tên chương | tĩnh, lóa ống kính quét ngang | — | tăng từ im lặng |
+| 1 | 0–5 | Lao xuống chém mở màn (4.6) + tên chương đè lên cảnh | góc thấp FOV 95, lóa ống kính quét ngang | lao xuống, đáp đất, chém về máy | tăng từ im lặng, cú nhấn ở cú chạm |
 | 2 | 5–20 | Lore hành động (4.6, 4.7, 4.8, 4.9, 4.4) | 8–10 cảnh 1–2 giây | xoay chém, lao xuống, đáp đất | nhạc to |
 | 3 | 20–24 | Đẩy chậm + cháy trắng (4.14) | MS đẩy vào 3 giây | quỳ, cúi đầu | giảm |
 | 4 | 24–36 | Bóng sáng (4.15) | chậm, đẩy nhẹ về boss | thế thủ, đấm về máy | nhạc trầm |
@@ -368,7 +372,8 @@ Game giả định để minh họa: RPG hai phe, phe người chơi màu xanh b
 ## 9. Danh sách kiểm tra
 
 - [ ] Trả lời đủ 5 câu "Bắt đầu từ game".
-- [ ] Hook bắt mắt trong 3–8 giây đầu.
+- [ ] Mở màn đúng §2 quy tắc 10: cold open ≤ khoảng 8 giây, nhân vật hành động (hoặc có thẻ chữ) trước giây 5, hook trước 10–15 giây, không mở bằng logo.
+- [ ] Mỗi cảnh hành động có beat sheet cho từng rig và VFX; shot có `action` và `hit`; không rig nào đứng im; đòn nào cũng có phản ứng.
 - [ ] Mỗi cảnh có một chuyển động camera chính và một mục đích.
 - [ ] Có ít nhất một cảnh góc thấp ống kính rộng, một cận mắt phát sáng, một vật che ống kính.
 - [ ] Đòn quan trọng có chuẩn bị, đòn, theo đà và giữ tư thế.
@@ -380,6 +385,7 @@ Game giả định để minh họa: RPG hai phe, phe người chơi màu xanh b
 - [ ] Chữ ít, to, condensed + dòng phụ nhỏ.
 - [ ] Kết bằng tên game + ngày hoặc "PLAY NOW" + nơi tham gia cộng đồng.
 - [ ] Không dùng nhân vật, logo hay hình ảnh của game khác.
+- [ ] Nếu cần video cho trang game: làm bản gameplay preview riêng (chỉ shot không có `in_game: false`, không VO, không nhạc có lời, không chữ quảng cáo, ≤ 30 giây) và chạy lint ở trailer-review.
 
 ## 10. Tham số cho app tạo trailer
 
@@ -396,6 +402,8 @@ Game giả định để minh họa: RPG hai phe, phe người chơi màu xanh b
   - `transitionOut`: `cut`, `flash_white`, `whiteout`, `impact_frame`, `foreground_wipe`, `whip_pan`, `black`, `block_wipe`.
   - `musicLevel`: `silent`, `bed`, `build`, `full`, `dip`, `hit`, `fade`.
 - `letterbox`: bật cho phần phim, tắt cho gameplay và thương hiệu.
+
+Đã có trong trailer.yaml của Trailer Studio: `brief` (`type`, `message`, `pillars`, `audience`; thay cho `goal` và lời hứa một câu), và trên mỗi shot `action` (thay cho `animation`: cái gì chuyển động trong khung, theo từng rig và VFX), `hit` (thời điểm cú chạm tính từ đầu shot, giây hoặc beat) và `in_game: false`. Các tham số còn lại ở mục này là thiết kế cho app, chưa có trong spec: ghi chúng vào `label` hoặc SHOTLIST.md.
 
 ## 11. Giới hạn
 

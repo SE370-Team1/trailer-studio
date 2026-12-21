@@ -9,6 +9,7 @@ import { exportFilm } from './export.js'
 import { renderScore } from './score.js'
 import { compose, editedFiles } from './compose.js'
 import { detectBeats, readBeats, offBeatCuts } from './beats.js'
+import { filmCaptions, captionNotes } from './captions.js'
 
 // A build ends with the film laid out on the timeline. Exporting a video is a separate step the user starts.
 export const STEPS = ['validate', 'voice', 'capture', 'sound', 'compose']
@@ -21,6 +22,14 @@ export async function validate(dir, { log = () => {} } = {}) {
   ch.warnings.push(...notes(p))
   const offBeat = p.errors.length ? [] : offBeatCuts(p, await readBeats(p))
   for (const c of offBeat) ch.warnings.push(`cut into ${c.shot} at ${c.at}s is ${c.frames} frames off the beat (${c.nearestBeat}s)`)
+  // Captions read from the voice timings already made (lines not spoken yet are checked on the next validate).
+  if (!p.errors.length && p.captions !== false) for (const n of captionNotes(filmCaptions(p, voices).filter(c => voices[c.segment]?.text === undefined || voices[c.segment]?.text === p.segments.find(s => s.id === c.segment)?.vo?.text))) ch.warnings.push(n)
+  // Footage captured from older inputs is still placed on the timeline, so say which shots no longer match the script.
+  if (!p.errors.length) {
+    const state = await shotState(p).catch(() => ({}))
+    const stale = Object.entries(state).filter(([, s]) => s === 'stale').map(([id]) => id)
+    if (stale.length) ch.warnings.push(`${stale.length} shot(s) were captured from older inputs and will be captured again: ${stale.join(', ')}`)
+  }
   for (const e of errors) log(`✗ ${e}`)
   for (const w of ch.warnings) log(`! ${w}`)
   if (!errors.length) log(`✓ ${p.title}: ${p.segments.length} segments, ${p.duration}s`)

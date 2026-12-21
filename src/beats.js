@@ -26,8 +26,15 @@ export async function readBeats(p) {
 }
 
 // Cuts more than maxFrames away from the nearest detected beat (3 frames is where viewers start to feel it).
+// With no detected beats (a generated score, or detection that found none) the grid of the film's bpm from 0:00 is used.
 export function offBeatCuts(p, beats, maxFrames = 3) {
-  if (!beats?.beats?.length) return []
+  let list = beats?.beats
+  if (!list?.length) {
+    const bpm = p.music?.bpm ?? (p.score?.engine === 'orchestra' ? p.score.bpm : null)
+    if (!bpm) return []
+    list = Array.from({ length: Math.ceil(p.duration * bpm / 60) + 1 }, (_, k) => +(k * 60 / bpm).toFixed(4))
+  }
+  beats = { ...beats, beats: list }
   const cuts = []
   for (const s of p.segments) for (const sh of s.shots) {
     const t = s.start + sh.start

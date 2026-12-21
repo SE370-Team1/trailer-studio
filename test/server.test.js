@@ -38,6 +38,19 @@ test('projects, style and export over the local API', async () => {
     const sfx = p.segments[0].sfx
     await call('PUT', '/ts/api/segment', { p: 'film', id: 'hook', vo: 'Hello', sfx })
     assert.deepEqual(parseProject(await readFile(file, 'utf8')).segments[0].sfx.map(x => x.kit), sfx.map(x => x.kit))
+    // A shot's action is written into its own entry; other fields and unknown keys stay.
+    const shot = p.segments[0].shots[0]
+    assert.deepEqual((await call('PUT', '/ts/api/segment', { p: 'film', id: 'hook', shots: [{ id: shot.id, action: 'Hero draws the sword' }] })).json, { saved: true })
+    let after = parseProject(await readFile(file, 'utf8')).segments[0].shots[0]
+    assert.equal(after.action, 'Hero draws the sword')
+    assert.deepEqual([after.id, after.source, after.length, after.label], [shot.id, shot.source, shot.length, shot.label])
+    assert.equal((await call('PUT', '/ts/api/segment', { p: 'film', id: 'hook', shots: [{ id: 'nope', action: 'x' }] })).status, 404)
+    await call('PUT', '/ts/api/segment', { p: 'film', id: 'hook', shots: [{ id: shot.id, action: '' }] })
+    after = parseProject(await readFile(file, 'utf8')).segments[0].shots[0]
+    assert.equal(after.action, undefined)
+    const status = (await call('GET', '/ts/api/project?p=film')).json
+    assert.equal(status.health[shot.id].state, 'missing')
+    assert.ok(status.notes.length === status.warnings.length && status.notes.every(n => n.group && Array.isArray(n.targets)))
     const style = (await call('GET', '/ts/api/style')).json
     assert.ok(style.genres.length >= 10 && style.fonts.length >= 50)
     assert.equal((await call('GET', style.fonts.find(f => f.url).url)).type, 'font/woff2')

@@ -1,0 +1,4178 @@
+[
+ {
+  "name": "gb60_hook",
+  "length": 9.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "customidle-withlegs",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       215,
+       414.83,
+       -40
+      ],
+      "yaw": -8
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      60,
+      520,
+      260
+     ],
+     "look": [
+      250,
+      480,
+      -290
+     ],
+     "fov": 50
+    },
+    {
+     "t": 6.2,
+     "eye": [
+      195,
+      428,
+      10
+     ],
+     "look": [
+      250,
+      480,
+      -290
+     ],
+     "fov": 50,
+     "ease": "sineInOut"
+    },
+    {
+     "t": 6.2,
+     "eye": [
+      213.6,
+      416.63,
+      -45.5
+     ],
+     "look_at": {
+      "target": "Workspace.Hero.Head"
+     },
+     "fov": 30,
+     "cut": true
+    },
+    {
+     "t": 9.4,
+     "eye": [
+      213.9,
+      416.53,
+      -44.6
+     ],
+     "look_at": {
+      "target": "Workspace.Hero.Head"
+     },
+     "fov": 28,
+     "ease": "sineInOut"
+    }
+   ]
+  },
+  "hits": [],
+  "acts": []
+ },
+ {
+  "name": "gb60_f1",
+  "length": 2,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "draw4",
+    "start": 0.25,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.03,
+       250
+      ],
+      "yaw": 180
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.12,
+       258
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -360,
+       296.9,
+       262
+      ],
+      "yaw": 27
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -368,
+       297.67,
+       272
+      ],
+      "yaw": 10
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -373,
+      298.6,
+      246
+     ],
+     "look": [
+      -385,
+      297,
+      236
+     ],
+     "fov": 50
+    },
+    {
+     "t": 0.3,
+     "eye": [
+      -373,
+      298.6,
+      246
+     ],
+     "look": [
+      -366,
+      297.53,
+      250
+     ],
+     "fov": 50,
+     "ease": "cubicIn"
+    },
+    {
+     "t": 2,
+     "eye": [
+      -372.6,
+      298.5,
+      246.6
+     ],
+     "look": [
+      -366,
+      297.53,
+      250
+     ],
+     "fov": 48
+    }
+   ]
+  },
+  "hits": [],
+  "acts": []
+ },
+ {
+  "name": "gb60_f2",
+  "length": 3.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "crimsonslash",
+    "start": 0.6,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       296.93,
+       240
+      ],
+      "yaw": 180
+     },
+     {
+      "t": 1,
+      "pos": [
+       -366,
+       296.93,
+       240
+      ]
+     },
+     {
+      "t": 1.35,
+      "pos": [
+       -366,
+       297.03,
+       251
+      ],
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -368,
+       297.67,
+       272
+      ],
+      "yaw": 10
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -360,
+       296.9,
+       262
+      ],
+      "yaw": 200
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -366.5,
+      295.02,
+      257
+     ],
+     "look": [
+      -366,
+      297.53,
+      240
+     ],
+     "fov": 88
+    }
+   ]
+  },
+  "events": [
+   {
+    "t": 1.5,
+    "type": "Shake"
+   },
+   {
+    "t": 1.5,
+    "type": "Flash"
+   }
+  ],
+  "hits": [
+   {
+    "t": 1.5,
+    "rig": "Workspace.Cast.SpringGiant",
+    "fall": false
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "t": 0.85,
+    "clip": "LightAttack3_KeyframeSequence",
+    "until": 1.5
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "t": 1.5,
+    "clip": "ParryHit1_KeyframeSequence",
+    "until": 1.95
+   }
+  ]
+ },
+ {
+  "name": "gb60_f3",
+  "length": 1.9,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "lightattack2",
+    "start": 0.4,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.03,
+       250
+      ],
+      "yaw": 180
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.12,
+       258
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -364.3,
+      298.23,
+      252.4
+     ],
+     "look": [
+      -366.6,
+      297.63,
+      256.5
+     ],
+     "fov": 62
+    },
+    {
+     "t": 1.9,
+     "eye": [
+      -364.1,
+      298.23,
+      252.7
+     ],
+     "look": [
+      -366.6,
+      297.63,
+      256.5
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  "events": [
+   {
+    "t": 0.83,
+    "type": "Shake"
+   }
+  ],
+  "hits": [
+   {
+    "t": 0.83,
+    "rig": "Workspace.Cast.SpringA",
+    "fall": true
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "t": 0.18,
+    "clip": "LightAttack1_KeyframeSequence",
+    "until": 0.83
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "t": 0.83,
+    "clip": "ParryHit2_KeyframeSequence"
+   }
+  ]
+ },
+ {
+  "name": "gb60_f4",
+  "length": 3.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "bladecounterslash",
+    "start": 1.4,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.03,
+       250
+      ],
+      "yaw": 180
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.12,
+       257.5
+      ],
+      "yaw": 0
+     },
+     {
+      "t": 1.63,
+      "pos": [
+       -366,
+       297.12,
+       257.5
+      ]
+     },
+     {
+      "t": 1.95,
+      "pos": [
+       -366,
+       297.92,
+       262
+      ],
+      "ease": "cubicOut"
+     },
+     {
+      "t": 2.3,
+      "pos": [
+       -366,
+       297.12,
+       263.5
+      ],
+      "ease": "cubicIn"
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -368,
+       297.67,
+       272
+      ],
+      "yaw": 10
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -355.5,
+      297.83,
+      249.5
+     ],
+     "look": [
+      -366,
+      297.53,
+      253
+     ],
+     "fov": 50
+    },
+    {
+     "t": 3.4,
+     "eye": [
+      -355.5,
+      297.83,
+      256
+     ],
+     "look": [
+      -366,
+      297.53,
+      256
+     ],
+     "fov": 50
+    }
+   ]
+  },
+  "time": [
+   {
+    "t": 1.6,
+    "rate": 0.3
+   },
+   {
+    "t": 1.75,
+    "rate": 1
+   }
+  ],
+  "events": [
+   {
+    "t": 1.63,
+    "type": "Shake"
+   },
+   {
+    "t": 1.63,
+    "type": "Impact"
+   }
+  ],
+  "hits": [
+   {
+    "t": 1.63,
+    "rig": "Workspace.Cast.SpringGiant",
+    "fall": false
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "t": 0.98,
+    "clip": "LightAttack3_KeyframeSequence",
+    "until": 1.63
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "t": 1.63,
+    "clip": "ParryHit1_KeyframeSequence",
+    "until": 2.08
+   }
+  ]
+ },
+ {
+  "name": "gb60_f5",
+  "length": 1.7,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "assaultslashes",
+    "start": 0.1,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.03,
+       250
+      ],
+      "yaw": 180
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.12,
+       258
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -372,
+       297.41,
+       252
+      ],
+      "yaw": -72
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -366,
+      313.03,
+      250.3
+     ],
+     "look": [
+      -366,
+      297.03,
+      250
+     ],
+     "fov": 62
+    },
+    {
+     "t": 1.7,
+     "eye": [
+      -366,
+      311.03,
+      250.3
+     ],
+     "look": [
+      -366,
+      297.03,
+      250
+     ],
+     "fov": 62
+    }
+   ]
+  },
+  "events": [
+   {
+    "t": 0.2,
+    "type": "Shake"
+   }
+  ],
+  "hits": [
+   {
+    "t": 0.2,
+    "rig": "Workspace.Cast.SpringB",
+    "fall": true
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "t": 0.2,
+    "clip": "ParryHit2_KeyframeSequence"
+   }
+  ]
+ },
+ {
+  "name": "gb60_f6",
+  "length": 3.3,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "conquerstartup",
+    "start": 1.2,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.03,
+       250
+      ],
+      "yaw": 180
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -368,
+       297.67,
+       272
+      ],
+      "yaw": 10
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -366.3,
+      298.43,
+      256.5
+     ],
+     "look": [
+      -366,
+      298.13,
+      250
+     ],
+     "fov": 34
+    },
+    {
+     "t": 3.3,
+     "eye": [
+      -366.2,
+      298.43,
+      254.6
+     ],
+     "look": [
+      -366,
+      298.13,
+      250
+     ],
+     "fov": 34,
+     "ease": "sineInOut"
+    }
+   ]
+  },
+  "events": [
+   {
+    "t": 2,
+    "type": "Flash"
+   }
+  ],
+  "hits": [],
+  "acts": []
+ },
+ {
+  "name": "gb60_f7",
+  "length": 1.8,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "divineslashes",
+    "start": 0,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.03,
+       250
+      ],
+      "yaw": 180
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.32,
+       257
+      ],
+      "yaw": 0
+     },
+     {
+      "t": 0.83,
+      "pos": [
+       -366,
+       297.32,
+       257
+      ]
+     },
+     {
+      "t": 1.2,
+      "pos": [
+       -366,
+       297.92,
+       263
+      ],
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -360,
+       296.93,
+       266
+      ],
+      "yaw": 200
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -371,
+      295.83,
+      245
+     ],
+     "look": [
+      -366,
+      297.53,
+      256
+     ],
+     "fov": 55
+    },
+    {
+     "t": 1.8,
+     "eye": [
+      -370.5,
+      295.83,
+      245.5
+     ],
+     "look": [
+      -366,
+      297.53,
+      256
+     ],
+     "fov": 55
+    }
+   ]
+  },
+  "events": [
+   {
+    "t": 0.83,
+    "type": "Shake"
+   }
+  ],
+  "hits": [
+   {
+    "t": 0.83,
+    "rig": "Workspace.Cast.RedTailA",
+    "fall": false
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "t": 0.18,
+    "clip": "LightAttack1_KeyframeSequence",
+    "until": 0.83
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "t": 0.83,
+    "clip": "ParryHit1_KeyframeSequence",
+    "until": 1.28
+   }
+  ]
+ },
+ {
+  "name": "gb60_c1",
+  "length": 1.8,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "customidle-withlegs",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -206,
+       283.19,
+       362
+      ],
+      "yaw": -169
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -204,
+       282.43,
+       372
+      ],
+      "yaw": 11
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -196,
+       282.62,
+       380
+      ],
+      "yaw": 29
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -212,
+       282.59,
+       382
+      ],
+      "yaw": -17
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -190,
+       282.33,
+       366
+      ],
+      "yaw": 76
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -218,
+       282.83,
+       368
+      ],
+      "yaw": -63
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -207.72,
+      283.39,
+      353.17
+     ],
+     "look": [
+      -203.33,
+      286.69,
+      375.74
+     ],
+     "fov": 70
+    },
+    {
+     "t": 1.8,
+     "eye": [
+      -207.43,
+      283.39,
+      354.64
+     ],
+     "look": [
+      -203.33,
+      286.69,
+      375.74
+     ],
+     "fov": 70
+    }
+   ]
+  },
+  "hits": [],
+  "acts": [
+   {
+    "rig": "Workspace.Hero",
+    "t": 0,
+    "clip": "AirDash_KeyframeSequence",
+    "until": 0.75,
+    "fall": {
+     "h": 11,
+     "land": 0.75
+    }
+   },
+   {
+    "rig": "Workspace.Hero",
+    "t": 0.75,
+    "clip": "ParryLand_KeyframeSequence"
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 0.8480054764595729,
+    "clip": "BlockReact_KeyframeSequence",
+    "until": 1.5
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "t": 0.8786488604537075,
+    "clip": "BlockReact_KeyframeSequence",
+    "until": 1.5
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "t": 0.8239627662719348,
+    "clip": "BlockReact_KeyframeSequence",
+    "until": 1.5
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "t": 0.8050553806323915,
+    "clip": "BlockReact_KeyframeSequence",
+    "until": 1.5
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "t": 0.859176213332743,
+    "clip": "BlockReact_KeyframeSequence",
+    "until": 1.5
+   }
+  ]
+ },
+ {
+  "name": "gb60_c2",
+  "length": 1.2,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "angelcharge",
+    "start": 0,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -206,
+       283.19,
+       362
+      ],
+      "yaw": -169
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -204,
+       282.43,
+       372
+      ],
+      "yaw": 11
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -196,
+       282.62,
+       380
+      ],
+      "yaw": 29
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -212,
+       282.59,
+       382
+      ],
+      "yaw": -17
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -190,
+       282.33,
+       366
+      ],
+      "yaw": 76
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -218,
+       282.83,
+       368
+      ],
+      "yaw": -63
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -204.86,
+      284.39,
+      367.89
+     ],
+     "look": [
+      -206,
+      284.19,
+      362
+     ],
+     "fov": 70
+    },
+    {
+     "t": 0.2,
+     "eye": [
+      -204.86,
+      284.39,
+      367.89
+     ],
+     "look": [
+      -206,
+      284.19,
+      362
+     ],
+     "fov": 70
+    },
+    {
+     "t": 0.5,
+     "eye": [
+      -204.86,
+      284.39,
+      367.89
+     ],
+     "look": [
+      -206,
+      283.79,
+      362
+     ],
+     "fov": 20,
+     "ease": "cubicIn"
+    }
+   ]
+  },
+  "hits": [],
+  "acts": []
+ },
+ {
+  "name": "gb60_c3",
+  "length": 1.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "berserkrush",
+    "start": -2.4,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -206.38,
+       283.19,
+       360.04
+      ],
+      "yaw": -169
+     },
+     {
+      "t": 0.25,
+      "pos": [
+       -206.38,
+       283.19,
+       360.04
+      ]
+     },
+     {
+      "t": 0.8,
+      "pos": [
+       -204.47,
+       283.19,
+       369.85
+      ],
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -204,
+       282.43,
+       372
+      ],
+      "yaw": 11
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -196,
+       282.62,
+       380
+      ],
+      "yaw": 29
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -212,
+       282.59,
+       382
+      ],
+      "yaw": -17
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -190,
+       282.33,
+       366
+      ],
+      "yaw": 76
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -218,
+       282.83,
+       368
+      ],
+      "yaw": -63
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -199,
+      283.69,
+      366
+     ],
+     "look_at": {
+      "target": "Workspace.Hero.Torso"
+     },
+     "fov": 60
+    }
+   ]
+  },
+  "events": [
+   {
+    "t": 0.4,
+    "type": "Shake"
+   }
+  ],
+  "hits": [
+   {
+    "t": 0.4,
+    "rig": "Workspace.Cast.GreyA",
+    "fall": true
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 0.4,
+    "clip": "ParryHit2_KeyframeSequence"
+   }
+  ]
+ },
+ {
+  "name": "gb60_c4",
+  "length": 2,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "crimsonrapid",
+    "start": 0,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -205.05,
+       283.19,
+       366.91
+      ],
+      "yaw": -169
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -204,
+       282.43,
+       372
+      ],
+      "yaw": 11
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -196,
+       282.62,
+       380
+      ],
+      "yaw": 29
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -212,
+       282.59,
+       382
+      ],
+      "yaw": -17
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -190,
+       282.33,
+       366
+      ],
+      "yaw": 76
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -218,
+       282.83,
+       368
+      ],
+      "yaw": -63
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -208.75,
+      284.19,
+      363.55
+     ],
+     "look": [
+      -204.66,
+      283.59,
+      368.87
+     ],
+     "fov": 60
+    },
+    {
+     "t": 2,
+     "eye": [
+      -209.34,
+      284.19,
+      363.67
+     ],
+     "look": [
+      -204.66,
+      283.59,
+      368.87
+     ],
+     "fov": 60
+    }
+   ]
+  },
+  "events": [
+   {
+    "t": 1,
+    "type": "Shake"
+   },
+   {
+    "t": 1.23,
+    "type": "Shake"
+   }
+  ],
+  "hits": [
+   {
+    "t": 1,
+    "rig": "Workspace.Cast.GreyA",
+    "fall": true
+   },
+   {
+    "t": 1.23,
+    "rig": "Workspace.Cast.GreyA",
+    "fall": true
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 0.35,
+    "clip": "LightAttack1_KeyframeSequence",
+    "until": 1
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 1,
+    "clip": "ParryHit2_KeyframeSequence"
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 0.58,
+    "clip": "LightAttack1_KeyframeSequence",
+    "until": 1.23
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 1.23,
+    "clip": "ParryHit2_KeyframeSequence"
+   }
+  ]
+ },
+ {
+  "name": "gb60_c5",
+  "length": 1.6,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "bladesmash",
+    "start": 0,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -204.86,
+       283.19,
+       367.89
+      ],
+      "yaw": -169
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -204,
+       282.54,
+       372
+      ],
+      "yaw": 11
+     },
+     {
+      "t": 0.57,
+      "pos": [
+       -204,
+       282.54,
+       372
+      ]
+     },
+     {
+      "t": 0.9,
+      "pos": [
+       -204,
+       281.14,
+       374.5
+      ],
+      "ease": "cubicOut"
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -196,
+       282.62,
+       380
+      ],
+      "yaw": 29
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -212,
+       282.59,
+       382
+      ],
+      "yaw": -17
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -190,
+       282.33,
+       366
+      ],
+      "yaw": 76
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -218,
+       282.83,
+       368
+      ],
+      "yaw": -63
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -212,
+      281.59,
+      367
+     ],
+     "look": [
+      -204,
+      282.54,
+      372
+     ],
+     "fov": 78
+    }
+   ]
+  },
+  "events": [
+   {
+    "t": 0.57,
+    "type": "Shake"
+   },
+   {
+    "t": 0.57,
+    "type": "Flash"
+   }
+  ],
+  "hits": [
+   {
+    "t": 0.57,
+    "rig": "Workspace.Cast.GreyA",
+    "fall": false
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 0.57,
+    "clip": "ParryHit1_KeyframeSequence",
+    "until": 1.02
+   }
+  ]
+ },
+ {
+  "name": "gb60_c6",
+  "length": 2.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "critical-4",
+    "start": 0,
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -204.86,
+       283.19,
+       367.89
+      ],
+      "yaw": -169
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -204,
+       282.43,
+       372
+      ],
+      "yaw": 11
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -196,
+       282.62,
+       380
+      ],
+      "yaw": 29
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -212,
+       282.59,
+       382
+      ],
+      "yaw": -17
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -190,
+       282.33,
+       366
+      ],
+      "yaw": 76
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -218,
+       282.83,
+       368
+      ],
+      "yaw": -63
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -201,
+      283.39,
+      371
+     ],
+     "look": [
+      -204.66,
+      283.69,
+      368.87
+     ],
+     "fov": 45
+    },
+    {
+     "t": 2.4,
+     "eye": [
+      -201.4,
+      283.39,
+      370.6
+     ],
+     "look": [
+      -204.66,
+      283.69,
+      368.87
+     ],
+     "fov": 42
+    }
+   ]
+  },
+  "time": [
+   {
+    "t": 0.9,
+    "rate": 0.3
+   },
+   {
+    "t": 1.05,
+    "rate": 1
+   }
+  ],
+  "events": [
+   {
+    "t": 0.93,
+    "type": "Impact"
+   },
+   {
+    "t": 0.93,
+    "type": "Shake"
+   },
+   {
+    "t": 1.6,
+    "type": "Flash"
+   }
+  ],
+  "hits": [
+   {
+    "t": 0.93,
+    "rig": "Workspace.Cast.GreyA",
+    "fall": true
+   }
+  ],
+  "acts": [
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 0.28,
+    "clip": "LightAttack1_KeyframeSequence",
+    "until": 0.93
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "t": 0.93,
+    "clip": "ParryHit2_KeyframeSequence"
+   }
+  ]
+ },
+ {
+  "name": "gb60_title",
+  "length": 3.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "customidle-withlegs",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       297.03,
+       250
+      ],
+      "yaw": 160
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -361.5,
+      296.63,
+      258
+     ],
+     "look": [
+      -366,
+      297.63,
+      250
+     ],
+     "fov": 40
+    },
+    {
+     "t": 3.4,
+     "eye": [
+      -362.6,
+      296.73,
+      256.2
+     ],
+     "look": [
+      -366,
+      297.63,
+      250
+     ],
+     "fov": 40,
+     "ease": "sineInOut"
+    }
+   ]
+  },
+  "hits": [],
+  "acts": []
+ },
+ {
+  "name": "gb60_g1",
+  "length": 3.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "customidle-withlegs",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       215,
+       411.57,
+       -20
+      ],
+      "yaw": -180
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      215,
+      413.07,
+      -12
+     ],
+     "look": [
+      215,
+      413.07,
+      -20
+     ],
+     "fov": 50,
+     "ease": "sineInOut"
+    },
+    {
+     "t": 1.1,
+     "eye": [
+      215,
+      413.07,
+      -8
+     ],
+     "look": [
+      215,
+      413.07,
+      -20
+     ],
+     "fov": 34.54,
+     "ease": "sineInOut"
+    },
+    {
+     "t": 2.2,
+     "eye": [
+      215,
+      413.07,
+      -3
+     ],
+     "look": [
+      215,
+      413.07,
+      -20
+     ],
+     "fov": 24.75,
+     "ease": "sineInOut"
+    },
+    {
+     "t": 3.4,
+     "eye": [
+      215,
+      413.07,
+      2
+     ],
+     "look": [
+      215,
+      413.07,
+      -20
+     ],
+     "fov": 19.25,
+     "ease": "sineInOut"
+    }
+   ]
+  },
+  "hits": [],
+  "acts": []
+ },
+ {
+  "name": "gb60_g2",
+  "length": 6.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "customidle-withlegs",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       215,
+       414.83,
+       -40
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      -760,
+      470,
+      560
+     ],
+     "look": [
+      -420,
+      320,
+      240
+     ],
+     "fov": 55
+    },
+    {
+     "t": 6.4,
+     "eye": [
+      -520,
+      430,
+      420
+     ],
+     "look": [
+      -300,
+      330,
+      120
+     ],
+     "fov": 55,
+     "ease": "sineInOut"
+    }
+   ]
+  },
+  "hits": [],
+  "acts": []
+ },
+ {
+  "name": "gb60_logo",
+  "length": 9.4,
+  "cast": [
+   {
+    "rig": "Workspace.Hero",
+    "clip": "customwalk",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       215,
+       414.83,
+       -40
+      ],
+      "yaw": 14
+     },
+     {
+      "t": 4.5,
+      "pos": [
+       205,
+       419.05,
+       -80
+      ],
+      "yaw": -18
+     },
+     {
+      "t": 9.4,
+      "pos": [
+       225,
+       419.5,
+       -140
+      ]
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringGiant",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.SpringB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.RedTailB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.GreyC",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossA",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   },
+   {
+    "rig": "Workspace.Cast.MossB",
+    "clip": "gameidle",
+    "path": [
+     {
+      "t": 0,
+      "pos": [
+       -366,
+       200,
+       250
+      ],
+      "yaw": 0
+     }
+    ]
+   }
+  ],
+  "camera": {
+   "keys": [
+    {
+     "t": 0,
+     "eye": [
+      216,
+      415.83,
+      -26
+     ],
+     "look": [
+      245,
+      475,
+      -290
+     ],
+     "fov": 50
+    },
+    {
+     "t": 9.4,
+     "eye": [
+      214,
+      420.55,
+      -70
+     ],
+     "look": [
+      248,
+      478,
+      -290
+     ],
+     "fov": 46,
+     "ease": "sineInOut"
+    }
+   ]
+  },
+  "hits": [],
+  "acts": []
+ }
+]

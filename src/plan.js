@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { GENRES } from './genres.js'
-import { clock, parseProject } from './spec.js'
+import { clock, parseProject, readTime } from './spec.js'
 
 // A first cut for any length and genre: the same arc whether it runs 15 seconds or 5 minutes (a quiet pull, the name,
 // proof, near silence, the peak, a way in), with as many parts as the time can hold. Every shot starts as a labelled
@@ -13,11 +13,18 @@ const q = s => JSON.stringify(s)
 // Cut a stretch into shots near a wanted length, in whole beats. accelerate: later shots get shorter.
 export function cuts(total, want, accelerate = false) {
   const count = Math.max(1, Math.min(total, Math.round(total / want)))
-  const weight = Array.from({ length: count }, (_, i) => (accelerate ? 1.5 - i / Math.max(1, count - 1) : i % 2 ? 0.85 : 1.15))
+  const weight = Array.from({ length: count }, (_, i) => (accelerate ? (1.5 - i / Math.max(1, count - 1)) * (i % 2 ? 0.88 : 1.12) : i % 2 ? 0.85 : 1.15))
   const out = weight.map(w => Math.max(1, Math.round((total * w) / sum(weight))))
   for (let i = 0, d = total - sum(out); d !== 0 && i < 10000; i++) {
     const k = accelerate ? i % count : count - 1 - (i % count)
     if (d > 0) { out[k]++; d-- } else if (out[k] > 1) { out[k]--; d++ }
+  }
+  // Rounding can leave a run of equal lengths, which plateaus; nudge pairs inside it apart (the total stays).
+  for (let i = 0; i + 1 < count; i++) {
+    let j = i
+    while (j + 1 < count && out[j + 1] === out[i]) j++
+    if (j - i >= 3 && out[i] >= 2) for (let k = i; k + 1 <= j; k += 2) { out[k]++; out[k + 1]-- }
+    i = j
   }
   return out
 }
@@ -31,13 +38,14 @@ export function outline(seconds, genreName = 'cinematic') {
   if (T < 8) throw new Error('a planned trailer needs at least 8 seconds')
   const N = Math.round((T * g.bpm) / 60), bpm = +((N * 60) / T).toFixed(4), beat = T / N
   const beats = s => Math.max(1, Math.round(s / beat))
+  const atLeast = s => Math.max(1, Math.ceil(s / beat - 1e-9)) // whole beats covering s seconds
   const within = (lo, s, hi) => beats(Math.min(hi, Math.max(lo, s)))
   const pace = (g.battle ? 1.4 : g.mood === 'warm' ? 1.8 : 2.8) / beat
   const seg = (id, length, o) => ({ id, length, ...o })
-  const hook = within(1.5, T * (T < 20 ? 0.2 : 0.13), 14)
+  const hook = Math.max(within(1.5, T * (T < 20 ? 0.2 : 0.13), 14), atLeast(readTime(g.text.hook)))
   const title = T >= 20 ? within(2.5, T * 0.06, 5) : 0
   const story = g.story && T >= 45 ? within(0, T * 0.17, 40) : 0
-  const end = within(2, T * 0.1, 10)
+  const end = within(T < 15 ? 2 : 3.5, T * 0.1, 10)
   const breath = beats(T >= 90 ? 1.5 : T >= 25 ? 1 : 0.5)
   const climax = within(2, T * 0.18, 35)
   const rest = N - hook - title - story - end - breath - climax
@@ -49,11 +57,11 @@ export function outline(seconds, genreName = 'cinematic') {
   each.forEach((d, i) => parts.push(seg(`feature_${i + 1}`, d, { music: i === 0 && each.length > 1 ? 'build' : 'drive', energy: +(0.5 + 0.3 * (i / Math.max(1, each.length - 1 || 1))).toFixed(2), pace, shots: g.shots.feature, title: 'feature', index: i + 1 })))
   parts.push(seg('climax', climax + breath, { music: 'climax', energy: 1, pace: pace * 0.6, breath, shots: g.shots.climax, title: 'climax' }))
   parts.push(seg('end', end, { music: 'resolve', energy: 0.9, pace: end, shots: ['wide, still: behind the end card'], title: 'end' }))
-  return { T, N, bpm, beat, beats, genre: genreName, g, parts }
+  return { T, N, bpm, beat, beats, atLeast, genre: genreName, g, parts }
 }
 
 export function planYaml({ title = 'My Game', seconds = 60, genre = 'cinematic', kit = true, font, display } = {}) {
-  const { T, bpm, beat, beats, g, parts } = outline(seconds, genre)
+  const { T, bpm, beat, beats, atLeast, g, parts } = outline(seconds, genre)
   const L = []
   const add = (...x) => L.push(...x)
   add(`# ${title}: ${T} second trailer, ${genre}. A starting cut to rewrite, not a finished script.`,
@@ -62,6 +70,9 @@ export function planYaml({ title = 'My Game', seconds = 60, genre = 'cinematic',
     `title: ${q(title)}`, `length: ${T}`, `genre: ${genre}`, 'fps: 30', 'size: [1920, 1080]',
     `look: ${g.look}              # clean, epic, grief, dread, anime, tactical, neon, candy, warm, none; also per segment or shot`,
     `letterbox: ${g.letterbox ?? false}`, '',
+    '# What the film must prove. One message a viewer can repeat; pillars in the order the film shows them.',
+    'brief:', `  type: ${T <= 60 ? 'teaser' : T <= 120 ? 'launch' : 'gameplay'}        # teaser, announce, gameplay, launch, update, cinematic`,
+    '  message: "Say in one sentence what the player does and why"', '  pillars: [the core verb, what makes it different, the biggest moment]', '  audience: "who plays it"', '',
     'brand:', `  color: "${g.color}"`, `  display: ${q(display ?? g.display)}     # titles; also good here: ${g.alts.join(', ')}`, `  font: ${q(font ?? g.font)}        # small text and captions`, '  cta: "PLAY FREE ON ROBLOX"', '  # logo: assets/logo.png', '',
     '# The orchestra writes music to this cut: every downbeat meets a segment. Remove this and set music.file to use your own track.',
     `score: { engine: orchestra, mood: ${g.mood}, key: ${g.mood === 'warm' ? 'D' : g.key}, bpm: ${bpm}${g.battle ? ', battle: true' : ''}, seed: ${[...title].reduce((a, c) => (a * 31 + c.codePointAt(0)) % 997, 7)} }   # another seed, another tune`, '',
@@ -85,7 +96,7 @@ export function planYaml({ title = 'My Game', seconds = 60, genre = 'cinematic',
     list.forEach((d, j) => add(`      - { id: ${s.id}_${j + 1}, source: placeholder, length: ${d}b, label: ${q(s.shots[j % s.shots.length])} }`))
     const show = (at, length) => `at: ${at}b, length: ${length}b`
     if (s.title === 'hook') {
-      const len = Math.max(1, Math.min(beats(3), Math.max(beats(1.5), Math.round(s.length / 2)), s.length - 1)), at = Math.max(0, s.length - len - (s.length - len > 1 ? 1 : 0))
+      const len = Math.min(s.length, Math.max(atLeast(readTime(g.text.hook)), Math.min(beats(3), Math.max(beats(1.5), Math.round(s.length / 2)), s.length - 1))), at = Math.max(0, s.length - len - (s.length - len > 1 ? 1 : 0))
       add(`    title: { text: ${q(g.text.hook)}, style: ${g.mood === 'warm' || g.battle ? 'impact' : 'type'}, ${show(at, len)} }`)
       if (S.bed) fx(S.bed, 0, 0.45)
       fx(S.rise, s.length, 0.55)
@@ -93,24 +104,26 @@ export function planYaml({ title = 'My Game', seconds = 60, genre = 'cinematic',
     if (s.title === 'title') { add(`    title: { text: ${q(title)}, style: logo, ${show(0, s.length)} }`); fx(S.title, 0, 0.7) }
     if (s.title === 'story') {
       const at = Math.round(s.length * 0.35)
-      add(`    title: { text: ${q(g.text.story)}, style: ${g.battle ? 'impact' : 'card'}, ${show(at, Math.max(1, Math.min(beats(3), s.length - at)))} }`)
+      add(`    title: { text: ${q(g.text.story)}, style: ${g.battle ? 'impact' : 'card'}, ${show(at, Math.max(1, Math.min(Math.max(beats(3), atLeast(readTime(g.text.story))), s.length - at)))} }`)
       fx(S.move, 0, 0.4)
     }
     if (s.title === 'feature') {
-      const at = s.length > 2 ? 1 : 0
-      add(`    title: { kicker: "Feature ${s.index}", text: "NAME IT IN THREE WORDS", style: feature, ${show(at, Math.min(beats(3), s.length - at))} }`)
+      const at = s.length > atLeast(2) + 1 ? 1 : 0
+      // A part too short to read a card in shows the footage alone.
+      if (s.length >= atLeast(readTime('THREE WORDS HERE'))) add(`    title: { kicker: "Feature ${s.index}", text: "THREE WORDS HERE", style: feature, ${show(at, Math.min(Math.max(beats(3), atLeast(readTime('THREE WORDS HERE Feature 1'))), s.length - at))} }`)
       fx(S.move, 0, 0.5); fx(S.accent, at, 0.45)
     }
     if (s.title === 'climax') {
       fx(S.rise, 0, 0.7); fx(S.hit, s.breath, 0.85)
       // The word slams in on a cut, with the last big hit under it.
       const starts = list.map((d, j) => s.breath + sum(list.slice(0, j)))
-      const slam = starts.filter(b => s.length - b >= beats(1.2)).at(-1) ?? starts[0]
+      const slamNeed = g.text.climax.trim().split(/\s+/).length <= 2 ? beats(1.2) : atLeast(readTime(g.text.climax))
+      const slam = starts.filter(b => s.length - b >= slamNeed).at(-1) ?? starts[0]
       starts.forEach((b, j) => { if (j && (b === slam || (j % 3 === 0 && b < slam))) fx(b === slam ? S.hit : S.accent, b, 0.6) })
       add(`    title: { text: ${q(g.text.climax)}, style: slam, ${show(slam, s.length - slam)} }`)
     }
     if (s.title === 'end') {
-      const at = s.length > 2 ? 1 : 0
+      const at = s.length - 1 >= atLeast(3) ? 1 : 0
       add(`    title: { style: cta, text: "PLAY FREE ON ROBLOX", ${show(at, s.length - at)} }`)
       fx(g.mood === 'warm' ? S.hit : 'hit-final', 0, 0.8)
     }

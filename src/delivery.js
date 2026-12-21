@@ -27,11 +27,17 @@ export async function assetInventory(p) {
   }))
 }
 
-export function releaseIssues(p, assets, { allowScenes = false, useTimeline = false } = {}) {
+// health: shotHealth(p) from capture.js. A release from the timeline must not ship footage captured from older inputs,
+// and a shot that declares action must not come out frozen (the Eclipse pose leak, a stuck camera, an expired hold).
+export function releaseIssues(p, assets, { allowScenes = false, useTimeline = false, health = null, stillMotion = 0.4 } = {}) {
   const failed = assets.filter(a => !a.ready).map(a => `missing, empty, or unreadable: ${a.file} (${a.usedBy.join(', ')})`)
   for (const shot of allShots(p)) {
     if (shot.source === 'placeholder') failed.push(`placeholder shot ${shot.id}: add actual footage or a Studio scene`)
     if (shot.source === 'scene' && !allowScenes && !useTimeline) failed.push(`Studio scene ${shot.id}: pass --capture-scenes, or use --timeline for a ready cut`)
+    const h = health?.[shot.id]
+    if (!h || shot.source !== 'scene') continue
+    if (useTimeline && h.state !== 'ready') failed.push(`Studio scene ${shot.id} is ${h.state}: capture it again (trailer capture ${shot.id}) before releasing`)
+    if (shot.action && h.motion != null && h.motion < stillMotion) failed.push(`Studio scene ${shot.id} barely moves (${h.motion}) although it declares action: check its frames and capture it again`)
   }
   return failed
 }

@@ -38,9 +38,9 @@ flowchart LR
 
 | Step | What it does |
 |---|---|
-| `validate` | Checks the spec, chapter lengths, voice timing and off-beat cuts |
+| `validate` | Checks the spec, chapter lengths, voice timing and off-beat cuts, and warns about craft problems (see [Validate warnings](#validate-warnings)) |
 | `voice` | Generates each line and its word timings |
-| `capture` | Records Roblox scenes and prepares gameplay files and placeholders |
+| `capture` | Backs up the Studio-side work, then records Roblox scenes and prepares gameplay files and placeholders |
 | `sound` | Writes the orchestral score to the cut, or finds the beats in your own music |
 | `compose` | Lays out the timeline: one clip per shot, title, caption, voice line, sound and the music |
 | `export` | Not part of a build. Renders the timeline as it stands to `out/`, next to earlier exports |
@@ -78,11 +78,12 @@ To work in the browser instead, run:
 
 ```bash
 npm run studio
+node bin/trailer.js studio --project projects/my-game   # open one project, from any checkout
 ```
 
 ## The studio
 
-The studio opens at `http://localhost:4180`. Its interface is in Vietnamese. Switch views with `Alt+1` to `Alt+5`, or press `?` for all shortcuts.
+The studio opens at `http://localhost:4180`. Without `--project` it lists the `projects/` folder of the checkout whose code runs, so a project in another worktree needs `--project <dir>`; `--projects <dir>` points it at another folder of projects. `--port` refuses ports that browsers block (4190 and the rest of Chrome's unsafe-port list), and when the port is taken the message names the studio already running there. Its interface is in Vietnamese. Switch views with `Alt+1` to `Alt+5`, or press `?` for all shortcuts.
 
 | View | Use it to |
 |---|---|
@@ -111,12 +112,29 @@ Run commands from the repository root. Add `--project <dir>` to choose a project
 | `node bin/trailer.js export --quality draft` | Make the video: `draft`, `looks` (default) or `delivery` |
 | `node bin/trailer.js export --max-mb 20` | Keep the file under a size |
 | `node bin/trailer.js capture <id...>` | Capture specific shots or segments |
+| `node bin/trailer.js backup` | Copy the Studio-side work into the project's `studio/` folder (also runs before each capture) |
+| `node bin/trailer.js shotlist [--force]` | Write SHOTLIST.md from trailer.yaml (brief, times, action, hit); a hand-written one is left alone and the list goes to `.trailer/SHOTLIST.md` |
+| `node bin/trailer.js check <video.mp4>` | Review aids for a render: contact sheet, first 6 s, microtrailer strip, loudness, flash count, frozen stretches |
+| `node bin/trailer.js deliver roblox-preview\|vertical\|thumbs` | Deliverables from the newest export (see below) |
+| `node bin/trailer.js studio --project <dir>` | Open the studio on one project; `--projects <dir>` for a folder of projects, `--port` to move it |
+| `node bin/trailer.js animatic` | Render a silent timing preview with a card per shot |
+| `node bin/trailer.js review` | Write the shot board `out/shot-review.html` |
 | `node bin/trailer.js beats` | Detect beats in the music |
 | `node bin/trailer.js calibrate` | Grab a frame for setting `capture.crop` |
 | `node bin/trailer.js doctor` | Check tools and connections |
 | `node bin/trailer.js help` | Show every command and option |
 
 Use `--force` to capture shots again even when nothing changed.
+
+### Deliverables from an export
+
+`trailer deliver <kind> [--project <dir>] [--from out/<file>.mp4]` works from the newest MP4 in `out/` and never overwrites a file. You start it; build and export never do.
+
+| Kind | Output | Notes |
+|---|---|---|
+| `roblox-preview` | `out/<name>.roblox-preview.mp4`, 1920×1080, ≤ 30 s | Lints the range against Roblox's gameplay-preview rules (no `in_game: false` shots, no voice-over, no promo or long titles) and cuts only when it passes (`--force` for a draft). Picks the 30 s with the most in-game footage, or `--from-sec` / `--length`. Keeps the sound only for the orchestra score without voice-over; otherwise silent. |
+| `vertical` | `out/<name>.vertical.mp4`, 1080×1920 | Draft re-frame: a 9:16 window per shot (centre, `--focus 0..1`, or `studio/vertical.json` mapping shot id to 0..1), letterbox dropped. Baked-in titles get cropped. |
+| `thumbs` | `out/<name>.thumb-1..5.png`, `out/<name>.thumbs.jpg` | Five sharp, contrasty frames from different shots, away from titles, captions, black and flash frames; contact sheet with a 168×94 row. |
 
 ### Sound library
 
@@ -168,13 +186,19 @@ title: My Roblox Game
 fps: 30
 voice: { engine: kokoro, voice: am_michael }
 brand: { color: "#ffd400", cta: PLAY FREE ON ROBLOX }
+brief:
+  type: announce
+  message: "Steal a boss's moves and turn them on the next one."
+  pillars: [combat, bosses, the world]
+  audience: "13+ action RPG players"
 
 segments:
   - id: hook
     chapter: Intro
     shots:
       - { id: hook_wide, source: placeholder, label: "wide shot", length: 5 }
-      - { id: hook_clash, source: placeholder, label: "clash", length: 5 }
+      - { id: hook_clash, source: placeholder, label: "clash", length: 5, hit: 1.2,
+          action: "Hero dash into a slash on the Brute; Brute flinches and staggers; sparks" }
     vo: { text: "They said no one could survive the arena.", at: 0.5 }
     title: { text: "No one survives.", style: impact, at: 5, length: 3 }
 ```
@@ -184,6 +208,7 @@ Write times in seconds (`2.5` or `"2.5s"`) or in beats (`"8b"`). Beats need `mus
 | Field | Values |
 |---|---|
 | `length` | The length you want. It is checked, and never re-cuts the film. |
+| `brief` | Optional. `{ type, message, pillars, audience }`: `type` is `teaser`, `announce`, `gameplay`, `launch`, `update` or `cinematic`; `message` is the one sentence a viewer should repeat (20 words or fewer); `pillars` are 2–3 short phrases the film proves, in order; `audience` says who it is for. `validate` warns when it is missing. |
 | `genre`, `look`, `letterbox` | See `trailer genres`. `look` also works on a segment or shot. `letterbox: 2.39` adds cinema bars. |
 | `score` | `{ engine: orchestra, mood, key, bpm, battle, seed }`, or `suno` / `acestep` |
 | `segments[].music`, `energy` | What the orchestra plays: `lament`, `build`, `drive`, `climax`, `breath`, `resolve`; energy 0 to 1 |
@@ -191,6 +216,9 @@ Write times in seconds (`2.5` or `"2.5s"`) or in beats (`"8b"`). Beats need `mus
 | `segments[].chapter` | YouTube chapter name. `false` keeps the segment in the previous chapter. |
 | `segments[].shots[].source` | `scene`, `file`, `placeholder` or `black` |
 | `segments[].shots[].capture` | `realtime` (default) or `frames`, for scenes |
+| `segments[].shots[].action` | What moves in frame, per rig and effect, e.g. `"Hero LightAttack1 into SpringA; SpringA flinch + knockback; sword smear"`. `validate` warns about scene shots without it. |
+| `segments[].shots[].hit` | When the key contact or moment happens, from the start of the shot, in seconds or beats (`"2b"`). Used for the hook check and to line up sound effects. |
+| `segments[].shots[].in_game` | `false` marks staging the live game cannot produce (a Blender render, a cinematic-only move or effect). A Roblox gameplay preview uses only in-game shots. |
 | `segments[].lighting`, `shots[].lighting` | Name of a lighting preset. A shot overrides its segment. |
 | `segments[].vo` | Dialogue `text` and its start time, `at`. `voice` and `speed` override the project settings. |
 | `segments[].title.style` | `impact`, `feature`, `cta`, `card`, `slam`, `chapter`, `logo` or `type` (typed out letter by letter) |
@@ -199,11 +227,72 @@ Write times in seconds (`2.5` or `"2.5s"`) or in beats (`"8b"`). Beats need `mus
 | `segments[].out` | `white` or `black`, to fade out at the end of a segment |
 | `segments[].sfx[]` | `{ kit, at, volume }` or `{ file, at, volume, align }`. `align: hit` puts the loudest moment on `at`; kit sounds do this already. |
 | `music` | `{ file, bpm, offset, volume, duck }` |
+| `capture` | How scenes are filmed; see [Frames capture](#frames-capture-and-studio-side-code). |
 | `brand.font`, `brand.display` | Any font from `trailer fonts`. `display` is for titles, `font` for small text and captions. The fonts cover Latin letters, not Vietnamese. |
 
 ### Lighting presets
 
 Store presets in `ServerStorage.TrailerLighting.<name>`. Their attributes set Lighting properties such as `ClockTime` and `Ambient`; their children can be a Sky, an Atmosphere or post-processing effects. Trailer Studio applies the preset before it captures the scene.
+
+### Frames capture and Studio-side code
+
+`capture: frames` holds the Eclipse scene at each frame's time and screenshots the Studio viewport. It is exact but slow: about 3 seconds per frame with a frame hook, so a 60-second film can take more than an hour. Studio can sit behind other windows but must not be minimized.
+
+```yaml
+capture:
+  mode: frames
+  crop: [704, 0, 2026, 1140]
+  full_size: true
+  modules:
+    - { name: TrailerDriver, file: studio/TrailerDriver.luau, values: { Scenes: studio/trailer-scenes.json } }
+  setup_hook: 'return require(game.ServerStorage.TrailerDriver).setup()'
+  frame_hook: 'return require(game.ServerStorage.TrailerDriver).frame({scene}, {t}, {i})'
+```
+
+| Field | Values |
+|---|---|
+| `capture.mode` | `realtime` (default) or `frames`, for scene shots that don't set their own `capture` |
+| `capture.crop` | `[x, y, width, height]` of the Studio viewport. `trailer calibrate` grabs a frame to measure it. |
+| `capture.full_size` | `true` takes full-size viewport screenshots |
+| `capture.modules` | Project Luau to install before a capture: `{ name, file, values }`. Each becomes `ServerStorage.<name>` (a ModuleScript), with a StringValue child for each entry in `values` (name → file in the project). A module whose files haven't changed is left in place, using its `TrailerHash` attribute. |
+| `capture.setup_hook` | Luau run once per capture run, after the modules |
+| `capture.frame_hook` | Luau run on every held frame. `{scene}`, `{t}` (scene time) and `{i}` (frame index) are filled in. |
+| `capture.hold_s` | How long Eclipse holds each frame; default 30. A frame that takes longer is taken again, because Eclipse puts the editor camera back when a hold ends. |
+| `capture.retries` | Tries per frame; default 3 |
+| `capture.settle_ms`, `capture.hook_settle_ms` | Waits after the hold (default 60) and after the frame hook (default 250), in milliseconds |
+| `capture.motion_blur` | `true` captures twice the frames and blends them |
+| `capture.backup` | `false` turns off the backup before each capture run; default `true` |
+
+Frames capture can be resumed. Frames already taken for a shot are kept, so running `capture` again continues where a run stopped. When a shot fails, the other shots still run; once Studio itself fails, the remaining Studio shots are skipped. Capture warns when a finished shot barely moves, which usually means frozen poses or a stuck camera.
+
+Module code, hooks, `full_size` and `settle_ms` are part of a shot's cache key: change the driver and the shots that use it are captured again.
+
+In Edit mode, `Motor6D.Transform` doesn't move parts, and Eclipse can leave animation tracks behind that freeze poses between frames. The example driver in `projects/gate-beneath-60/studio/TrailerDriver.luau` poses each rig from its clip by forward kinematics on every frame. Particles render in Edit mode only when the camera's `CameraType` is `Scriptable`.
+
+### Studio backup
+
+Scenes, rigs, lighting presets and modules live in the open Studio place, and they are lost if Studio quits without saving. `trailer backup` copies them into the project, and `capture` runs it first:
+
+- `studio/scenes.json`: every Eclipse scene as JSON (safe to commit)
+- `studio/backup-<stamp>/*.rbxm`: the `Trailer*` and `Eclipse*` folders in ServerStorage, the project modules and every rig a scene casts. The whole `backup-<stamp>/` folder is ignored by Git, because rigs and clips can contain paid animation packs. The newest five backups are kept.
+
+The MCP can't save the place itself, so save it in Studio as well (File > Save to File, or Cmd+S).
+
+### Validate warnings
+
+`validate` warns, without failing the build, when:
+
+- there is no `brief`, or `brief.message` is empty
+- the hook is late: no shot `action`, `hit` or title in the first 5 seconds (10 seconds for `teaser` and `cinematic`)
+- a scene shot has no `action`
+- a title is shorter than 0.5 s plus 0.3 s per word (at least 1.2 s), or has more than 6 words
+- there are more than 3 full-frame accents (`flash` or `white` transitions plus `slam` titles)
+- 5 or more shots in a row are nearly the same length
+- the end card is shorter than 3 seconds
+- the film's length is outside the usual range for `brief.type`: teaser 6–60 s, announce 60–90 s, gameplay 60–180 s, launch 60–120 s, update 30–150 s, cinematic 20–120 s
+- a caption card over 42 characters, faster than 20 characters a second, or on screen under 0.83 s
+
+`release --timeline` also refuses Studio shots that are stale, or that declare `action` but came out barely moving.
 
 ### Voices
 

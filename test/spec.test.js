@@ -84,3 +84,45 @@ test('chapters start at 0:00 and warn under 10 s', () => {
 test('spokenText drops speech marks', () => {
   assert.equal(spokenText('[whisper] Run.  [shout] Now!'), 'Run. Now!')
 })
+
+import { craftNotes, readTime } from '../src/spec.js'
+
+test('craft notes: brief, still scene shots, late hook, unreadable titles, too many accents, flat rhythm, short end card', () => {
+  const base = parseProject(`
+title: T
+brief: { type: gameplay, message: "Fight monsters", pillars: [a, b] }
+segments:
+  - id: a
+    transition: flash
+    shots:
+      - { id: s1, scene: x, length: 7 }
+      - { id: s2, scene: x, length: 2, action: "Hero slash; wolf falls", hit: 1.2 }
+      - { id: s3, length: 2 }
+      - { id: s4, length: 2 }
+      - { id: s5, length: 2 }
+      - { id: s6, length: 2 }
+    title: { text: "ONE TWO THREE FOUR FIVE SIX SEVEN", at: 0, length: 1 }
+  - id: b
+    transition: white
+    shots: [{ id: s7, length: 1 }]
+    title: { text: BOOM, style: slam, at: 0, length: 1 }
+  - id: c
+    transition: flash
+    shots: [{ id: s8, length: 2 }]
+    title: { text: "PLAY FREE", style: cta, at: 0, length: 2 }
+`)
+  assert.deepEqual(base.errors, [])
+  const n = craftNotes(base).join('\n')
+  assert.match(n, /a gameplay usually runs 60-180s/)
+  assert.match(n, /1 scene shot\(s\) have no action.*s1/)
+  assert.match(n, /first action comes at 8.2s/)
+  assert.match(n, /has 7 words/)
+  assert.match(n, /on screen 1s; 7 word\(s\) need about 2.6s/)
+  assert.match(n, /4 full-frame accents/)
+  assert.match(n, /5 shots in a row are about 2s long \(s2 to s6\)/)
+  assert.match(n, /end card "PLAY FREE" is on screen 2s; hold it 3s/)
+  assert.doesNotMatch(n, /BOOM/)
+  assert.match(craftNotes(parseProject('title: T\nsegments:\n  - id: a\n    shots: [{ id: s, length: 2 }]')).join(), /no brief/)
+  assert.equal(readTime('ENTER THE DEPTHS'), 1.4)
+  assert.match(parseProject('title: T\nsegments:\n  - id: a\n    shots: [{ id: s, length: 2, hit: 3 }]').errors.join(), /hit must be inside the shot/)
+})
