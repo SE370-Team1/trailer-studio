@@ -207,6 +207,15 @@ function select(id, focusStrip = false) {
   drawDetail()
 }
 
+// Contact times as typed: "0.4, 1.2 mạnh". No word means a normal heavy blow.
+const HIT_WORDS = { light: 'nhẹ', finisher: 'mạnh' }
+const hitText = c => (c?.hits ?? []).map(h => `${h.at}${HIT_WORDS[h.power] ? ' ' + HIT_WORDS[h.power] : ''}`).join(', ')
+const readHits = text => text.split(/[,;]/).map(x => x.trim()).filter(Boolean).map(x => {
+  const [n, ...rest] = x.split(/\s+/), word = rest.join(' ').toLowerCase()
+  const power = word === '' ? 'heavy' : Object.keys(HIT_WORDS).find(k => HIT_WORDS[k] === word)
+  if (!(Number(n) >= 0) || !power) throw new Error(`Không hiểu “${x}”. Viết như: 0.4, 1.2 mạnh`)
+  return power === 'heavy' ? Number(n) : { at: Number(n), power }
+})
 const sfxName = f => (f.kit ? `${f.kit} (bộ dàn nhạc)` : f.file.split('/').pop())
 function drawDetail() {
   const d = state.data
@@ -216,7 +225,7 @@ function drawDetail() {
   const s = p.segments[i]
   const [cls, label] = kindOf(s, i, p.segments.length)
   const v = d.voices[s.id]
-  const shotState = x => x.source === 'placeholder' ? ['warn', 'alert', 'Giữ chỗ'] : d.shots[x.id] === 'ready' ? ['ok', 'check', 'Sẵn sàng'] : d.shots[x.id] === 'stale' ? ['warn', 'refresh', 'Cần quay lại'] : ['bad', 'x', 'Chưa có']
+  const shotState = x => x.source === 'placeholder' ? ['warn', 'alert', 'Giữ chỗ'] : d.shots[x.id] === 'ready' ? ['ok', 'check', 'Sẵn sàng'] : d.shots[x.id] === 'stale' ? ['warn', 'refresh', 'Cần quay lại'] : d.shots[x.id] === 'camera' ? ['warn', 'refresh', 'Cần build lại camera'] : ['bad', 'x', 'Chưa có']
   const srcText = x => x.source === 'scene' ? `Cảnh Eclipse “${x.scene}”, ${x.capture === 'frames' ? 'chụp từng khung' : 'quay thời gian thực'}` : x.source === 'file' ? `File ${x.file}` : x.source === 'black' ? 'Màn đen' : 'Giữ chỗ'
   $('#detail').innerHTML = `
     <div class="dhead"><span class="chip ${cls}" aria-hidden="true">${pad2(i + 1)}</span><div><h2 id="detailTitle">${esc(s.id)}</h2><p class="meta">${label} · ${mmss(s.start)}–${mmss(s.start + s.duration)} · ${secs(s.duration)}</p></div></div>
@@ -228,12 +237,25 @@ function drawDetail() {
       <label class="field"><span>Dòng nhỏ phía trên chữ</span><input id="fKicker" value="${esc(s.title?.kicker ?? '')}" placeholder="Không bắt buộc"></label>
       <fieldset class="sfx"><legend>Hiệu ứng âm thanh</legend><ul id="sfxList" class="shots"></ul>
         <button type="button" id="addSfx" class="ghost">${icon('plus')}Thêm từ thư viện</button></fieldset>
+      ${s.shots.some(x => x.source !== 'black') ? `<fieldset class="sfx"><legend>Camera</legend>
+        <ul class="shots">${s.shots.filter(x => x.source !== 'black').map(x => `<li class="cam" data-shot="${esc(x.id)}"><span class="grow" title="${esc(x.label)}">${esc(x.label)}</span>
+          <select class="camMove" aria-label="Chuyển động camera của ${esc(x.label)}"><option value="">Giữ nguyên</option>${Object.entries(d.cameraMoves).map(([k, v]) => `<option value="${k}"${x.camera?.move === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
+          <input class="camHits" value="${esc(hitText(x.camera))}" placeholder="Trúng đòn: 0.4, 1.2 mạnh" aria-label="Các lúc trúng đòn của ${esc(x.label)}, giây tính từ đầu cảnh"></li>`).join('')}</ul>
+        <p class="meta">Giây tính từ đầu cảnh. Thêm “nhẹ” hoặc “mạnh” sau số để đổi lực đòn.</p></fieldset>` : ''}
       <div class="actions"><button type="submit" class="primary-2" aria-keyshortcuts="Control+S Meta+S">Lưu đoạn này</button><span id="segState" class="meta" aria-live="polite"></span></div>
     </form>
     <div class="block tight"><h3>Cảnh quay</h3><ul class="shots">${s.shots.map(x => { const [c, ic, t] = shotState(x); return `<li>${icon('film')}<span class="grow" title="${esc(srcText(x))}">${esc(x.label)} <span class="meta">· ${esc(srcText(x))} · ${secs(x.length)}</span></span><span class="state ${c}">${icon(ic)}${t}</span></li>` }).join('')}</ul>
     <div class="row wrap"><button type="button" id="capSeg" class="ghost">${icon('refresh')}Quay lại đoạn này</button></div></div>
 `
   const form = $('#segForm')
+  // Only cameras that were touched are sent, so times written in beats stay in beats.
+  const cameras = () => $$('.cam').flatMap(li => {
+    const was = s.shots.find(x => x.id === li.dataset.shot).camera
+    const move = li.querySelector('.camMove').value, text = li.querySelector('.camHits').value.trim()
+    if (move === (was?.move ?? '') && text === hitText(was)) return []
+    if (!move && !text) return [{ id: li.dataset.shot, camera: null }]
+    return [{ id: li.dataset.shot, camera: { move: move || 'still', hits: readHits(text) } }]
+  })
   const sfx = s.sfx.map(f => ({ ...f }))
   const drawSfx = () => {
     $('#sfxList').innerHTML = sfx.length ? sfx.map((f, k) => `<li>${icon('music')}<span class="grow" title="${esc(sfxName(f))}">${esc(sfxName(f))}</span>
@@ -250,7 +272,7 @@ function drawDetail() {
     e.preventDefault()
     $('#segState').textContent = 'Đang lưu…'
     try {
-      const r = await api('/ts/api/segment', { method: 'PUT', body: { p: state.project, id: s.id, vo: $('#fVo').value.trim(), title: $('#fTitle').value.trim(), kicker: $('#fKicker').value.trim(), sfx } })
+      const r = await api('/ts/api/segment', { method: 'PUT', body: { p: state.project, id: s.id, vo: $('#fVo').value.trim(), title: $('#fTitle').value.trim(), kicker: $('#fKicker').value.trim(), sfx, shots: cameras() } })
       if (!r.saved) { $('#segState').innerHTML = `<span class="err">Chưa lưu: ${esc(r.errors.join(' · '))}</span>`; return }
       state.dirty = false
       await loadProject()

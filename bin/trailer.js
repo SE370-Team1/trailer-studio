@@ -21,6 +21,8 @@ import { readVoices } from '../src/voice.js'
 import { assetInventory, releaseIssues, verifyVideo } from '../src/delivery.js'
 import { createAnimatic } from '../src/animatic.js'
 import { renderBumper } from '../src/bumper.js'
+import { checkScenes, parseHits, planCamera } from '../src/camera-studio.js'
+import { MOVES, POWERS } from '../src/shot-camera.js'
 
 const argv = process.argv.slice(2)
 const flags = {}
@@ -67,6 +69,11 @@ const HELP = `trailer — Roblox trailer studio
   trailer garageband stems <stems.json> [--apply]        batch import named full-length WAV bounces
   trailer garageband foley <assets/cue.wav> --at 1.32 [--apply]  place a short recorded cue
 
+  trailer camera check [scene|scene.json]                what keeps a scene's camera flat (every scene when none is named)
+  trailer camera plan <scene> [--hits 0.9,1.6:finisher] [--hero Hero] [--foe Boss]   film a fight: chase, cuts on the swing, finisher
+                  [--film 3.4] [--from 0] [--energy 1] [--side 1|-1] [--as <name>] [--force] [--preview] [--dry]   saved as <scene>_cam
+  trailer camera moves                                   camera moves for any shot (shots: camera: in trailer.yaml)
+
   trailer music brief                                    write .trailer/music-brief.md: Suno prompt timed to the segments
   trailer music generate [--takes 2]                     render the score with a local ACE-Step server (score.engine: acestep)
 
@@ -111,6 +118,35 @@ async function audioCommand([sub, ...args]) {
     }
     default:
       throw new Error('trailer audio import|find|show|use')
+  }
+}
+
+async function cameraCommand([sub, source]) {
+  switch (sub) {
+    case 'check': {
+      const list = await checkScenes(source)
+      for (const s of list) console.log(s.problems.length ? `! ${s.name}\n${s.problems.map(x => '    ' + x).join('\n')}` : `✓ ${s.name}`)
+      break
+    }
+    case 'plan': {
+      if (!source) throw new Error('trailer camera plan <scene> [--hits 0.9,1.6:finisher]')
+      const n = (k, lo, hi) => { const v = num(flags[k]); if (flags[k] !== undefined && !(v >= lo && v <= hi)) throw new Error(`--${k} must be a number from ${lo} to ${hi}`); return v }
+      const side = n('side', -1, 1)
+      if (side === 0) throw new Error('--side must be 1 or -1')
+      const r = await planCamera(source, { hero: flags.hero, foe: flags.foe, hits: flags.hits === undefined ? undefined : parseHits(flags.hits), side: side && Math.sign(side),
+        energy: n('energy', 0.2, 2), film: n('film', 0.3, 60), from: n('from', 0, 600), as: flags.as, force: !!flags.force, dry: !!flags.dry, preview: !!flags.preview, log })
+      for (const s of r.plan.shots) console.log(`  ${String(s.t).padEnd(7)} ${s.name}`)
+      for (const x of r.notes) console.log(`  ! ${x}`)
+      if (!r.saved) console.log(JSON.stringify(r.scene, null, 2))
+      console.log(`${r.saved ? '✓ saved' : 'not saved:'} ${r.name}. In trailer.yaml: { source: scene, scene: ${r.name}, from: ${r.plan.from}, length: ${Math.floor(r.film * 100) / 100} }`)
+      break
+    }
+    case 'moves':
+      for (const [k, v] of Object.entries(MOVES)) console.log(`${k.padEnd(10)} ${v.about ?? v.label ?? v}`)
+      console.log(`hits: [0.4, { at: 1.2, power: finisher }]   power: ${Object.keys(POWERS).join(', ')}`)
+      break
+    default:
+      throw new Error('trailer camera check|plan|moves')
   }
 }
 
@@ -305,6 +341,9 @@ try {
       console.log(`✓ ${r.file} (${r.size}). Open it, find the Studio viewport, and set capture.crop: [x, y, width, height] in trailer.yaml.`)
       break
     }
+    case 'camera':
+      await cameraCommand(rest)
+      break
     case 'anim':
       await animCommand(rest)
       break

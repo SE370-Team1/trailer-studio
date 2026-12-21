@@ -23,7 +23,7 @@ capture:
   mode: realtime                # realtime (screen recording while the scene plays) | frames (one screenshot per frame)
   screen: "Capture screen 0"    # avfoundation screen name; run `trailer calibrate` to set crop
   # crop: [x, y, width, height] # the Studio viewport, in screen pixels
-  motion_blur: false            # frames mode: shoot twice the frames and blend pairs
+  motion_blur: false            # frames mode: shoot twice the frames and blend pairs (or 2-8 per frame)
 
 brand:
   font: Oswald

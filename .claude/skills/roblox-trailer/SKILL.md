@@ -1,6 +1,6 @@
 ---
 name: roblox-trailer
-description: Make or edit a Roblox game trailer with Trailer Studio in this repo (trailer.yaml → voice → Roblox capture → HyperFrames → MP4 + YouTube chapters + SRT). Use for any request to plan, build, re-cut, voice, render or publish a trailer for a Roblox game, including "make a trailer", "add a voice line", "capture the scenes", "render the video". Load trailer-story for the script, trailer-shots for Roblox Studio scenes, trailer-animation for R6 moves and the reference packs, trailer-edit for cut rhythm, beat sync and sound, trailer-review before handing over a render.
+description: Make or edit a Roblox game trailer with Trailer Studio in this repo (trailer.yaml → voice → Roblox capture → HyperFrames → MP4 + YouTube chapters + SRT). Use for any request to plan, build, re-cut, voice, render or publish a trailer for a Roblox game, including "make a trailer", "add a voice line", "capture the scenes", "render the video". Load trailer-story for the script, trailer-shots for Roblox Studio scenes, trailer-camera for fight cameras and camera moves, trailer-animation for R6 moves and the reference packs, trailer-edit for cut rhythm, beat sync and sound, trailer-review before handing over a render.
 ---
 
 # Roblox trailer workflow
@@ -33,7 +33,7 @@ Commands (from the repo root): `node bin/trailer.js <step|build> --project proje
 - Top level: `length` (only checked, never re-cuts), `genre`, `look` (also per segment/shot), `letterbox: 2.39`, `score: { engine: orchestra, mood: lament|dread|warm, key, bpm, battle, seed }` (another seed = another tune).
 - `segments[].music: lament|build|drive|climax|breath|resolve` and `energy: 0..1` steer the score; a shot with `silence: true` stops all music before the next hit.
 - Times: `2.5` / `"2.5s"` seconds, `"8b"` beats at `music.bpm` (or `score.bpm`). Cut on beats: shot lengths in beats keep cuts on the music.
-- `segments[].shots[]`: `{ id, source: scene|file|placeholder, scene, file, from, length, rate, capture: realtime|frames, label }`.
+- `segments[].shots[]`: `{ id, source: scene|file|placeholder, scene, file, from, length, rate, capture: realtime|frames, camera, label }`. `camera` is a move or `{ move, hits, energy }` (trailer-camera).
 - `segments[].vo`: `{ text, at, voice?, speed? }`. Speech marks (`[whisper] [shout] [sad] [slow]`) work in Mimvox only; other engines get them stripped.
 - `segments[].sfx`: `[{ kit: impact-grand, at, volume }]` from the orchestra kit (`at` is when it peaks) or `[{ file, at, volume, align? }]`. `source: black` makes a pure black shot (silence beat).
 - `trailer beats` detects the music's beats; `validate` then warns about cuts > 3 frames off a beat.

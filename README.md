@@ -20,6 +20,7 @@ Voice lines and shots are cached. Change one line of dialogue and only that line
 ## Features
 
 - **Roblox capture.** Film Eclipse Animator scenes in real time or frame by frame, with a lighting preset per shot. Gameplay recordings work too, and placeholders stand in for footage you haven't shot yet.
+- **Fight cameras.** `camera plan` films an Eclipse fight for you: it chases the attacker, changes angle on the swing, kicks on every blow and slows down for the last one. Any shot, recorded gameplay included, can take a camera move with zoom punches, hit-stop and motion blur.
 - **Any length, any genre.** Ask for 20 seconds or 5 minutes. The planner builds the arc in whole beats, and the genre brings title fonts, colour, a film look and the mood of the music.
 - **Recorded orchestra.** The score and the impacts, risers and whooshes are played by recorded instruments (CC0), not synthesised.
 - **Voice and captions.** Generate speech with Kokoro, Mimvox or macOS `say`. Whisper times the captions word by word.
@@ -111,6 +112,8 @@ Run commands from the repository root. Add `--project <dir>` to choose a project
 | `node bin/trailer.js export --quality draft` | Make the video: `draft`, `looks` (default) or `delivery` |
 | `node bin/trailer.js export --max-mb 20` | Keep the file under a size |
 | `node bin/trailer.js capture <id...>` | Capture specific shots or segments |
+| `node bin/trailer.js camera check [scene]` | Say what keeps a scene's camera flat |
+| `node bin/trailer.js camera plan <scene> --hits 0.9,1.6:finisher` | Plan a fight camera and save it as `<scene>_cam` |
 | `node bin/trailer.js beats` | Detect beats in the music |
 | `node bin/trailer.js calibrate` | Grab a frame for setting `capture.crop` |
 | `node bin/trailer.js doctor` | Check tools and connections |
@@ -191,6 +194,7 @@ Write times in seconds (`2.5` or `"2.5s"`) or in beats (`"8b"`). Beats need `mus
 | `segments[].chapter` | YouTube chapter name. `false` keeps the segment in the previous chapter. |
 | `segments[].shots[].source` | `scene`, `file`, `placeholder` or `black` |
 | `segments[].shots[].capture` | `realtime` (default) or `frames`, for scenes |
+| `segments[].shots[].camera` | A move (`still`, `handheld`, `push`, `pull`, `drift`, `tilt`, `crash`, `whip`) or `{ move, hits, energy, stop }`. `hits` are contact times in the shot: `[0.4, { at: 1.2, power: finisher }]`, power `light`, `heavy` or `finisher`. |
 | `segments[].lighting`, `shots[].lighting` | Name of a lighting preset. A shot overrides its segment. |
 | `segments[].vo` | Dialogue `text` and its start time, `at`. `voice` and `speed` override the project settings. |
 | `segments[].title.style` | `impact`, `feature`, `cta`, `card`, `slam`, `chapter`, `logo` or `type` (typed out letter by letter) |

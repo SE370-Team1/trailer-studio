@@ -5,6 +5,7 @@ import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { STUDIO_ROOT, HF_BIN } from './exec.js'
 import { parseProject, clock, SCORE_FILE } from './spec.js'
+import { MOVES } from './shot-camera.js'
 import { build, runStep, projectStatus, STEPS } from './pipeline.js'
 import { createProject } from './plan.js'
 import { GENRES } from './genres.js'
@@ -243,12 +244,23 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
       const target = await yamlPath(q.get('p'))
       const yaml = await readFile(target, 'utf8')
       watchYaml(q.get('p'), target, yaml)
-      return { ...s, name: q.get('p'), yaml }
+      return { ...s, name: q.get('p'), yaml, cameraMoves: MOVES }
     },
     // Plain-field edits for one segment (voice line, title, kicker, sound effects), written through the YAML
     // document so comments stay. Everything is re-validated by parseProject before the file is replaced.
-    'PUT /ts/api/segment': async (q, b) => editYaml(b.p, doc => {
+    'PUT /ts/api/segment': async (q, b) => editYaml(b.p, (doc, current) => {
       const seg = segmentNode(doc, b.id)
+      // shots: [{ id, camera }], only the ones whose camera changed. null takes the camera off.
+      if ('shots' in b) {
+        if (!Array.isArray(b.shots)) throw Object.assign(new Error('shots must be a list'), { status: 400 })
+        for (const { id, camera } of b.shots) {
+          const node = seg.get('shots')?.items?.[current.segments.find(x => x.id === b.id)?.shots.findIndex(x => x.id === id)]
+          if (!YAML.isMap(node)) throw Object.assign(new Error(`no shot "${id}"`), { status: 404 })
+          if (!camera) { node.delete('camera'); continue }
+          const was = node.toJSON().camera
+          node.set('camera', doc.createNode({ ...(was && typeof was === 'object' ? was : {}), move: String(camera.move), hits: camera.hits ?? [] }, { flow: true }))
+        }
+      }
       const setText = (key, value, extra = {}) => {
         const node = seg.get(key, true)
         if (value == null || value === '') { seg.delete(key); return }

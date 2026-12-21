@@ -24,6 +24,7 @@ Pick or make the moves first with the trailer-animation skill: `trailer anim fin
 1. `list_rigs` → find or place the R6 rigs. Name scenes after the shot: `<segment>_<beat>` (e.g. `hook_clash`), so trailer.yaml reads `scene: hook_clash`.
 2. Clips: `import_r6_kit` for stance/run/jab/hook/kick/dash/hit/land; `save_r6_animation` for signature moves; `smooth_r6_animation` if stiff. Put markers (`Hit`, `Land`) on contacts.
 3. Plan the beat sheet (time · rig A · rig B · VFX · camera · treatment), then `save_scene` with `cast`, `path`, `camera.keys`, `time` and `events`. Use `look_at` on moving subjects; `cut: true` keys for new angles.
+   For a fight, let `trailer camera plan <scene> --hits ...` write the camera, slow motion and kicks (trailer-camera skill), then adjust.
 4. Check contacts with `preview_scene` `at:<time>`, then at full speed. Fix, `save_scene` with `overwrite: true`.
 5. VFX on rigs: `list_vfx`, then `add_vfx_cues` on the clip markers.
 
@@ -47,7 +48,7 @@ In trailer.yaml: `{ id, scene: <name>, from: <scene seconds>, length, capture }`
 | Capture | Speed | Use when |
 |---|---|---|
 | `realtime` (default) | real time | most shots; particles and physics run naturally. Needs Screen Recording permission for the terminal and `capture.crop` set to the Studio viewport (`trailer calibrate`). |
-| `frames` | ~1 s per frame (a 5 s shot at 30 fps ≈ 2.5 min) | short hero shots that must be exact; `capture.motion_blur: true` doubles frames and blends them. Particles may not match a held time: check the result. |
+| `frames` | ~1 s per frame (a 5 s shot at 30 fps ≈ 2.5 min) | short hero shots that must be exact; `capture.motion_blur: true` doubles frames and blends them; a number from 2 to 8 shoots that many per frame for smoother blur. Particles may not match a held time: check the result. |
 
 Lighting per shot: `lighting: <preset>` on a shot (or its segment) copies `ServerStorage.TrailerLighting.<preset>` onto Lighting before the capture. A preset's attributes are Lighting properties (ClockTime, Ambient, ExposureCompensation...) and its children are the Sky, Atmosphere and post effects to use. Use it when one scene file cuts between sets (street by day, graveyard at dusk) or when a close-up needs a brighter variant of the same look (`projects/the-gate-beneath` uses `gate_night` and `gate_night_close`).
 
@@ -55,4 +56,4 @@ Realtime sync: capture starts the scene 0.5 s before the shot (`from`) and lets 
 
 Before capturing: resize the Studio window so the viewport is 16:9, deselect everything, hide SpawnLocations and editor gizmos, close the Output panel overlay. `trailer capture <shot-or-segment-id>` captures only those; `--force` redoes them.
 
-Slow motion: prefer the scene's `time` rates (keeps the camera smooth). `rate` on a shot plays the scene at that speed in realtime mode, or slows a `file` shot in ffmpeg.
+Slow motion: prefer the scene's `time` rates (keeps the camera smooth); both capture modes follow them, so `length` is seconds of film, not of the scene's clock. `rate` on a shot plays the scene at that speed in realtime mode, or slows a `file` shot in ffmpeg.

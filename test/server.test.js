@@ -38,6 +38,13 @@ test('projects, style and export over the local API', async () => {
     const sfx = p.segments[0].sfx
     await call('PUT', '/ts/api/segment', { p: 'film', id: 'hook', vo: 'Hello', sfx })
     assert.deepEqual(parseProject(await readFile(file, 'utf8')).segments[0].sfx.map(x => x.kit), sfx.map(x => x.kit))
+    const shotId = p.segments[0].shots[0].id
+    const cams = async () => parseProject(await readFile(file, 'utf8')).segments[0].shots[0].camera
+    await call('PUT', '/ts/api/segment', { p: 'film', id: 'hook', shots: [{ id: shotId, camera: { move: 'crash', hits: [{ at: 0.1, power: 'finisher' }] } }] })
+    assert.deepEqual(await cams(), { move: 'crash', hits: [{ at: 0.1, power: 'finisher' }], energy: 1, stop: true })
+    assert.equal((await call('PUT', '/ts/api/segment', { p: 'film', id: 'hook', shots: [{ id: shotId, camera: { move: 'spin' } }] })).json.saved, false)
+    await call('PUT', '/ts/api/segment', { p: 'film', id: 'hook', shots: [{ id: shotId, camera: null }] })
+    assert.equal(await cams(), undefined)
     const style = (await call('GET', '/ts/api/style')).json
     assert.ok(style.genres.length >= 10 && style.fonts.length >= 50)
     assert.equal((await call('GET', style.fonts.find(f => f.url).url)).type, 'font/woff2')

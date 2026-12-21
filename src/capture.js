@@ -7,6 +7,8 @@ import { run } from './exec.js'
 import { paths, ensure } from './paths.js'
 import { allShots } from './spec.js'
 import * as roblox from './roblox.js'
+import { sceneClock } from './scene-clock.js'
+import { cameraFilter } from './shot-camera.js'
 
 const exists = f => access(f).then(() => true, () => false)
 const encode = ['-an', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-g', '30', '-pix_fmt', 'yuv420p', '-movflags', '+faststart']
@@ -36,6 +38,25 @@ async function shotKey(p, shot) {
 
 export const shotFile = (p, shot) => path.join(paths(p).shots, `${shot.id}.mp4`)
 
+// A shot with a camera has a second file: the footage with the camera on it. The footage itself stays as it was shot,
+// so trying another camera never films anything again. Bump CAMERA when shot-camera.js draws the same settings differently.
+const CAMERA = 1
+export const cutFile = (p, shot) => (shot.camera ? path.join(paths(p).shots, `${shot.id}.cam.mp4`) : shotFile(p, shot))
+const cameraKey = (key, shot) => createHash('sha1').update(JSON.stringify([key, CAMERA, shot.camera])).digest('hex').slice(0, 16)
+const storedKey = file => readFile(file.replace(/\.mp4$/, '.json'), 'utf8').then(t => JSON.parse(t).key, () => null)
+
+async function applyCamera(p, shot, key, { force, log }) {
+  const file = cutFile(p, shot)
+  const want = cameraKey(key, shot)
+  if (!force && await exists(file) && await storedKey(file) === want) return
+  const { in: from, rate } = await shotMedia(p, shot)
+  log(`  camera: ${shot.camera.move}${shot.camera.hits.length ? `, ${shot.camera.hits.length} hit(s)` : ''}`)
+  const { out } = await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=avg_frame_rate', '-of', 'csv=p=0', shotFile(p, shot)], { quiet: true })
+  const [a, b] = out.trim().split('/').map(Number)
+  await run('ffmpeg', ['-y', '-v', 'error', '-i', shotFile(p, shot), '-vf', cameraFilter(shot.camera, { length: shot.length, fps: Math.round(a / (b || 1)) || p.fps, from, rate }), ...encode, file], { log })
+  await writeFile(file.replace(/\.mp4$/, '.json'), JSON.stringify({ key: want, at: new Date().toISOString() }))
+}
+
 // Where the shot starts inside its file, and its speed (footage only; everything else is cut to length).
 export async function shotMedia(p, shot) {
   const m = await readFile(shotFile(p, shot).replace(/\.mp4$/, '.json'), 'utf8').then(JSON.parse, () => ({}))
@@ -45,10 +66,10 @@ export async function shotMedia(p, shot) {
 export async function shotState(p) {
   const out = {}
   for (const shot of allShots(p)) {
-    const file = shotFile(p, shot)
-    let stored = null
-    try { stored = JSON.parse(await readFile(file.replace(/\.mp4$/, '.json'), 'utf8')).key } catch {}
-    out[shot.id] = !(await exists(file)) ? 'missing' : stored === await shotKey(p, shot) ? 'ready' : 'stale'
+    const file = shotFile(p, shot), key = await shotKey(p, shot)
+    const fresh = async (f, k) => await exists(f) && await storedKey(f) === k
+    out[shot.id] = !(await exists(file)) ? 'missing' : !(await fresh(file, key)) ? 'stale'
+      : shot.camera && !(await fresh(cutFile(p, shot), cameraKey(key, shot))) ? 'camera' : 'ready'
   }
   return out
 }
@@ -61,10 +82,10 @@ export async function captureAll(p, { only, force = false, log = () => {}, progr
     const file = shotFile(p, shot)
     const key = await shotKey(p, shot)
     const meta = file.replace(/\.mp4$/, '.json')
-    if (!force && await exists(file)) {
-      try {
-        if (JSON.parse(await readFile(meta, 'utf8')).key === key) { log(`shot ${shot.id}: up to date`); continue }
-      } catch {}
+    if (!force && await exists(file) && await storedKey(file) === key) {
+      log(`shot ${shot.id}: up to date`)
+      if (shot.camera) await applyCamera(p, shot, key, { log })
+      continue
     }
     log(`shot ${shot.id} (${i + 1}/${shots.length}): ${shot.source}${shot.source === 'scene' ? ' / ' + shot.capture : ''}, ${shot.length}s`)
     progress({ step: 'capture', shot: shot.id, index: i, total: shots.length })
@@ -75,6 +96,7 @@ export async function captureAll(p, { only, force = false, log = () => {}, progr
     else if (shot.capture === 'frames') await framesCapture(p, shot, file, log, progress)
     else await realtimeCapture(p, shot, file, log)
     await writeFile(meta, JSON.stringify({ key, at: new Date().toISOString(), ...extra }))
+    if (shot.camera) await applyCamera(p, shot, key, { force: true, log })
   }
 }
 
@@ -141,9 +163,14 @@ async function applyLighting(shot, log) {
 
 // Deterministic: hold the scene at each frame time, screenshot the viewport. ~1 s per frame.
 async function framesCapture(p, shot, file, log, progress) {
-  const sub = p.capture.motion_blur ? 2 : 1
+  const sub = p.capture.motion_blur === true ? 2 : p.capture.motion_blur || 1
   const rate = p.fps * sub
   const n = Math.ceil(shot.length * rate)
+  // The scene's own slow motion: a held frame knows nothing of it, so each frame's scene time is worked out here.
+  const { length: sceneLen, clock } = await sceneInfo(shot.scene)
+  const first = clock.film(shot.from)
+  const end = clock.scene(first + shot.length * shot.rate)
+  if (sceneLen != null && end > sceneLen + 0.01) throw new Error(`shot ${shot.id}: ends at ${end.toFixed(2)}s but scene ${shot.scene} is ${sceneLen}s long`)
   const dir = path.join(paths(p).frames, shot.id)
   await rm(dir, { recursive: true, force: true })
   await ensure(dir)
@@ -151,7 +178,7 @@ async function framesCapture(p, shot, file, log, progress) {
   const started = Date.now()
   try {
     for (let i = 0; i < n; i++) {
-      const at = shot.from + (i / rate) * shot.rate
+      const at = clock.scene(first + (i / rate) * shot.rate)
       await roblox.eclipse('preview_scene', { name: shot.scene, at, seconds: 5, vfx: true }, 30_000)
       await sleep(p.capture.settle_ms)
       await writeFile(path.join(dir, `f${String(i).padStart(5, '0')}.png`), await roblox.screenshot())
@@ -181,22 +208,23 @@ const PRE_ROLL = 0.5
 const TAIL = 0.3
 const JUMP = 5 // mean absolute difference per pixel (0-255) between consecutive 64x36 grey thumbnails
 
-async function sceneLength(name) {
-  const res = await roblox.eclipse('list_scenes', {}, 15_000)
-  return (Array.isArray(res.json) ? res.json : []).find(s => s.name === name)?.length ?? null
+async function sceneInfo(name) {
+  const { json } = await roblox.eclipse('get_scene', { name }, 15_000)
+  return { length: json?.length ?? null, clock: sceneClock(json?.scene?.time) }
 }
 
 async function realtimeCapture(p, shot, file, log) {
   const raw = file.replace(/\.mp4$/, '.raw.mp4')
   await applyLighting(shot, log)
-  const sceneLen = await sceneLength(shot.scene)
-  const end = shot.from + shot.length * shot.rate
+  // Seconds of video and seconds of scene differ wherever the scene has slow motion.
+  const { length: sceneLen, clock } = await sceneInfo(shot.scene)
+  const seconds = (a, b) => (clock.film(b) - clock.film(a)) / shot.rate
+  const end = clock.scene(clock.film(shot.from) + shot.length * shot.rate)
   if (sceneLen != null && end > sceneLen + 0.01) throw new Error(`shot ${shot.id}: ends at ${end.toFixed(2)}s but scene ${shot.scene} is ${sceneLen}s long`)
   const pre = Math.min(shot.from, PRE_ROLL)
-  const to = sceneLen == null ? end : Math.min(sceneLen, end + TAIL)
+  const to = sceneLen == null ? end : Math.min(sceneLen, clock.scene(clock.film(end) + TAIL * shot.rate))
   await roblox.eclipse('stop_scene', {}).catch(() => {})
-  // Studio plays the scene at speed=rate, so the shot covers length*rate of scene time in length seconds of video.
-  const preSec = pre / shot.rate
+  const preSec = seconds(shot.from - pre, shot.from)
   const recordFor = preSec + shot.length + 4
   const args = ['-y', '-v', 'error', '-progress', 'pipe:1', '-f', 'avfoundation', '-capture_cursor', '0', '-framerate', '60', '-i', `${p.capture.screen}:none`,
     '-t', String(recordFor), '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '12', '-pix_fmt', 'yuv420p', raw]
@@ -237,7 +265,7 @@ async function realtimeCapture(p, shot, file, log) {
   if (jumps.length) {
     // The last jump is Studio leaving the scene when it reaches `to`; it is steadier than the first frame, which can
     // appear a few frames after the scene clock started. Count back from it, then snap to a cut within 3 frames.
-    s = jumps.at(-1) - Math.round(((to - shot.from) / shot.rate) * fps)
+    s = jumps.at(-1) - Math.round(seconds(shot.from, to) * fps)
     const cut = near(s, -3, 3)
     notes.push(cut === undefined ? 'synced to the scene end' : 'synced to the scene end and a cut')
     if (cut !== undefined) s = cut

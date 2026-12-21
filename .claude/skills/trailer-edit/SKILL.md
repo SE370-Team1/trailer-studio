@@ -22,7 +22,7 @@ Alternate energy inside the features: a fast montage chapter, then a calmer one 
 ## Cutting rules
 
 1. **Cuts land on beats.** Write shot lengths in beats (`4b`, `2b`); set `music.offset` so 0:00 is a beat (`trailer beats` tells you). Planned projects with the orchestra score are already on the beat: keep whole beats when re-timing. `validate` warns about any cut more than 3 frames off a detected beat — the threshold where viewers feel it.
-2. **The beat sets timing, not amplitude.** Full-frame accents (flash, shake, impact frame, crash zoom) are big slams: **≤ 3 in the whole film**, on the strongest hits, ≥ 16 beats apart. Other beats get plain cuts.
+2. **The beat sets timing, not amplitude.** Full-frame accents (flash, shake, impact frame, crash zoom) are big slams: **≤ 3 in the whole film**, on the strongest hits, ≥ 16 beats apart. Other beats get plain cuts. A camera kick on a blow (trailer-camera skill) is part of the action, not a full-frame accent: every contact may have one, scaled to its power.
 3. **Slow is safer than fast.** Every piece of feedback in the source projects asked for more time, never less. Give a hero action ≥ 3 s; let a landed title or key image sit still ≥ 1 s; after a burst of fast cuts, hold twice as long as usual.
 4. **Speed comes from acceleration, not constant speed.** Montage cuts that tighten (2b → 1b → ½b) build; even spacing plateaus.
 5. **One technique once.** A flash-cut burst, a freeze-frame, a crash zoom: each appears at most once or twice per film, or it stops meaning anything.
@@ -91,6 +91,6 @@ The team wants trailers that do not sound like stock EDM. Default to acoustic an
 |---|---|---|
 | Rushed | no holds after landings | add 0.5–1 s holds; lengthen the hero action |
 | Flat | even shot lengths, no contrast | vary lengths; a breather before the climax; one silence beat |
-| Noisy / shaky | accents on every beat | keep ≤ 3 full-frame accents; plain cuts elsewhere |
+| Noisy / shaky | accents on every beat | keep ≤ 3 full-frame accents; plain cuts elsewhere; lower `camera.energy` |
 | Disconnected | cuts off the beat | `trailer beats`, fix `music.offset`, lengths in beats |
 | Confusing | screen direction flips between shots | keep the 180° line in scenes; one subject per shot |

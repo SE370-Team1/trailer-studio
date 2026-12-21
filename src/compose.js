@@ -3,7 +3,7 @@ import path from 'node:path'
 import { STUDIO_ROOT, probeDuration } from './exec.js'
 import { paths, ensure } from './paths.js'
 import { filmCaptions } from './captions.js'
-import { shotFile, shotMedia } from './capture.js'
+import { cutFile, shotMedia } from './capture.js'
 import { FONTS_DIR, font, fontFace, fitSize, typed, upper } from './fonts.js'
 import { GENRES } from './genres.js'
 import { grading } from './looks.js'
@@ -93,7 +93,7 @@ export async function compose(p, voices, { log = () => {}, reset = false } = {})
   const media = {}
   for (const s of p.segments) for (const shot of s.shots) {
     media[shot.id] = await shotMedia(p, shot)
-    await place(shotFile(p, shot), path.join(hf, 'assets', 'shots', `${shot.id}.mp4`))
+    await place(cutFile(p, shot), path.join(hf, 'assets', 'shots', `${shot.id}.mp4`))
   }
   const stemLayout = stemSlots(p.stems ?? [], gen.stemFiles)
   const audio = await soundClips(p, voices, stemLayout.slots)

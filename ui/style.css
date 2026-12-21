@@ -186,6 +186,9 @@ button.small { min-height: 32px; padding: 4px 10px; font-size: var(--fs-1); }
 .jobstrip .progress div { background: var(--s-yellow); }
 fieldset.sfx { min-width: 0; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px 12px; margin: 0; display: grid; gap: 8px; }
 fieldset.sfx legend { font-size: var(--fs-1); font-weight: 600; color: var(--muted); padding: 0 4px; }
+.shots .cam { flex-wrap: wrap; }
+.shots .cam .grow { flex-basis: 100%; }
+.shots .cam select, .shots .cam .camHits { flex: 1 1 130px; min-width: 0; width: auto; min-height: 32px; border: 1px solid var(--line-strong); border-radius: var(--r); padding: 4px 6px; font: inherit; }
 .shots input[type=number] { width: 76px; min-height: 32px; border: 1px solid var(--line-strong); border-radius: var(--r); padding: 4px 6px; font: inherit; }
 details summary { cursor: pointer; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
 .progress { height: 10px; background: #e3e7ee; border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }

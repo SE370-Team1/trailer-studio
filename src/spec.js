@@ -4,6 +4,7 @@ import YAML from 'yaml'
 import { BUNDLED_FONTS, FONT_NAMES, font, missingGlyphs } from './fonts.js'
 import { GENRES, GENRE_NAMES } from './genres.js'
 import { LOOK_NAMES } from './looks.js'
+import { MOVE_NAMES, POWER_NAMES } from './shot-camera.js'
 
 export const SHOT_SOURCES = ['scene', 'file', 'placeholder', 'black']
 // Lighting preset names end up inside Luau source (capture.js), so keep them to plain identifiers.
@@ -150,6 +151,7 @@ export function normalize(raw, dir) {
   if (p.brand.display_scale !== undefined) num(p.brand.display_scale, 'brand.display_scale', 0.2, 2)
   // Goes into a CSS url(), so only a plain relative path to a font inside the project is accepted.
   if (p.brand.display_file !== undefined && !(/^[\w./-]+\.(ttf|otf|woff2)$/i.test(String(p.brand.display_file)) && !/^\/|\.\./.test(String(p.brand.display_file)))) errors.push('brand.display_file must be a .ttf, .otf or .woff2 path inside the project')
+  if (typeof p.capture.motion_blur !== 'boolean' && !(Number.isInteger(p.capture.motion_blur) && p.capture.motion_blur >= 2 && p.capture.motion_blur <= 8)) errors.push('capture.motion_blur must be true, false or a whole number from 2 to 8')
   if (!CAPTURE_MODES.includes(p.capture.mode)) errors.push(`capture.mode must be one of ${CAPTURE_MODES.join(', ')}`)
   const bpm = p.music?.bpm ?? (p.score?.engine === 'orchestra' ? p.score.bpm : undefined)
   const ids = new Set()
@@ -219,6 +221,8 @@ export function normalize(raw, dir) {
       if (rsh.lighting != null && !LIGHTING_NAME.test(String(rsh.lighting))) errors.push(`${hwhere}: lighting must be a preset name (letters, digits, _ or -)`)
       const lighting = rsh.lighting ?? rs.lighting ?? null
       lookOk(rsh.look, `${hwhere}.look`)
+      const camera = shotCamera(rsh.camera, { bpm, length, where: hwhere, errors, at })
+      if (camera && source === 'black') errors.push(`${hwhere}.camera: a black shot has no picture to move`)
       seg.shots.push({
         id: hid,
         source,
@@ -233,6 +237,7 @@ export function normalize(raw, dir) {
         color: rsh.color ?? null,
         look: rsh.look ?? rs.look ?? p.look,
         silence: rsh.silence === true,
+        ...(camera ? { camera } : {}),
         start: round(st),
         length: round(length),
       })
@@ -286,6 +291,28 @@ export function normalize(raw, dir) {
     if (st.duration !== undefined && start + st.duration > p.duration + 1e-6) errors.push(`stems[${i}] ends after the cut`)
   }
   return p
+}
+
+// camera: push, or { move, hits: [0.4, { at: 1.2, power: finisher }], energy, stop }. Times count from the shot's start.
+function shotCamera(raw, { bpm, length, where, errors, at }) {
+  if (raw == null || raw === false) return null
+  const c = typeof raw === 'string' ? { move: raw } : raw
+  if (typeof c !== 'object' || Array.isArray(c)) { errors.push(`${where}.camera must be a move (${MOVE_NAMES.join(', ')}) or { move, hits, energy, stop }`); return null }
+  const move = c.move ?? 'handheld', energy = c.energy ?? 1, stop = c.stop ?? true
+  if (!MOVE_NAMES.includes(move)) errors.push(`${where}.camera.move must be one of ${MOVE_NAMES.join(', ')}`)
+  if (typeof energy !== 'number' || !(energy >= 0.2 && energy <= 2)) errors.push(`${where}.camera.energy must be a number from 0.2 to 2`)
+  if (typeof stop !== 'boolean') errors.push(`${where}.camera.stop must be true or false`)
+  if (c.hits !== undefined && !Array.isArray(c.hits)) errors.push(`${where}.camera.hits must be a list such as [0.4, { at: 1.2, power: finisher }]`)
+  const hits = (Array.isArray(c.hits) ? c.hits : []).map((h, i) => {
+    const hit = h && typeof h === 'object' ? h : { at: h }
+    const hwhere = `${where}.camera.hits[${i}]`
+    const time = at(() => toSeconds(hit.at, bpm, hwhere), 0), power = hit.power ?? 'heavy'
+    if (!POWER_NAMES.includes(power)) errors.push(`${hwhere}.power must be one of ${POWER_NAMES.join(', ')}`)
+    if (!(time >= 0 && time < length)) errors.push(`${hwhere} must be inside the shot (0 to ${round(length)}s)`)
+    return { at: round(time), power }
+  }).sort((a, b) => a.at - b.at)
+  if (hits.length > 12) errors.push(`${where}.camera.hits: 12 at most`)
+  return { move, hits, energy, stop }
 }
 
 // Text a caption shows: speech marks such as [whisper] are for the voice engine only.
