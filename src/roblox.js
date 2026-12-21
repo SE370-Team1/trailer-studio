@@ -71,8 +71,21 @@ export async function luau(code, timeout = 30_000) {
 }
 
 // One viewport frame as a Buffer, from the robloxstudio MCP.
-export async function screenshot() {
-  const res = await callTool('robloxstudio', 'capture_screenshot', { format: 'png' }, 30_000)
+// full: the viewport at its own size; the MCP halves it by default.
+// A full-size PNG of a detailed frame can pass the MCP's inline image limit; then the frame comes back as JPEG (quality 95).
+// Once a full-size PNG has hit the limit, later frames go straight to JPEG (one call per frame instead of two).
+let fullAsJpeg = false
+const JPEG = { format: 'jpeg', quality: 95, full_size: true }
+export async function screenshot({ full = false } = {}) {
+  let res
+  try {
+    res = await callTool('robloxstudio', 'capture_screenshot', full && fullAsJpeg ? JPEG : { format: 'png', ...(full ? { full_size: true } : {}) }, 30_000)
+  } catch (err) {
+    if (!full || !/inline image limit/.test(String(err?.message ?? err))) throw err
+    fullAsJpeg = true
+    res = await callTool('robloxstudio', 'capture_screenshot', JPEG, 30_000)
+  }
+  if (full && /inline image limit/.test(res.text ?? '')) { fullAsJpeg = true; res = await callTool('robloxstudio', 'capture_screenshot', JPEG, 30_000) }
   const image = res.content.find(x => x.type === 'image')
   if (image) return Buffer.from(image.data, 'base64')
   const file = res.json?.path ?? res.json?.file ?? res.text.match(/(\/[^\s"']+\.(?:png|jpe?g))/i)?.[1]

@@ -1,0 +1,122 @@
+# THE GATE BENEATH - 60 s RPG teaser (2026-12-21). Ends on COMING SOON.
+# Story and words: the team docs (se370 docs/features/story: the-opening, grandpa, story-map).
+#   The game's one line: "They stole Grandpa's moves. Go take them back."
+# Picture: every shot is filmed new in Studio (Eclipse scenes) in a copy of the live game place (live c8be7deb6): the sky
+#   island, its town, trees and Citadel as the game builds them at run time; the Springbacks, Red Tails, raiders and
+#   goblins rebuilt from the game's own client-drawn models with their recorded idle motion. No NPCs, no greybox.
+# Combat animation: the game's combat is not finished, so fights use the Soul Sword Combat Pack (R6), a paid pack:
+#   it stays in the local Studio place and refs/anim, never committed or published.
+# Palette: aether pink-white (the hero, the gate's light) against corruption violet-black (what came through).
+# Music: assets/score.wav = music/the-gate-beneath-60.py, the game's theme on the CC0 orchestra plus the game's own
+#   combat sounds. No synthesis, no electronic sound. 80 bpm, 4/4: 1b = 0.75 s, one bar = 4b = 3 s.
+#   Every segment starts on a section of the score; keep segment lengths when swapping shots.
+# Shot types (macro_drift, low_wide_lunge, ...) refer to the roblox-rpg-trailer shot library; see SHOTLIST.md.
+title: THE GATE BENEATH
+length: "1:00"
+brief:
+  type: teaser
+  message: "They stole Grandpa's moves. Go take them back."
+  pillars: [a world worth exploring, sword fights against its monsters, the gate beneath]
+  audience: Roblox RPG and combat players, 13+
+genre: rpg
+letterbox: 2.39
+fps: 30
+size: [1920, 1080]
+captions: false
+
+capture:
+  mode: frames
+  full_size: true                 # full-size viewport screenshots (Studio stays in the background)
+  crop: [704, 0, 2026, 1140]      # centred 16:9 of the 3434x1140 Studio viewport
+  settle_ms: 350
+  # The driver lives in studio/ and is pushed into ServerStorage before each capture, so closing Studio loses nothing.
+  # It poses the Soul Sword clips (forward kinematics), draws smears, hit reactions and the gate rift.
+  modules:
+    - { name: TrailerDriver, file: studio/TrailerDriver.luau, values: { Scenes: studio/trailer-scenes.json } }
+  setup_hook: 'return require(game.ServerStorage.TrailerDriver).setup()'
+  frame_hook: 'return require(game.ServerStorage.TrailerDriver).frame({scene}, {t}, {i})'
+
+music:
+  file: assets/score.wav
+  volume: 1
+  bpm: 80
+  offset: 0
+
+brand:
+  display_file: assets/fonts/Merriweather-Regular.ttf   # the game's own title font
+  display_scale: 0.62
+  sub_scale: 1.5
+  color: "#ff8fb0"
+
+segments:
+  - id: hook
+    chapter: "Take them back"
+    cue: "Bars 0-2: pedal D, far sea, low horn names the gate. Solo violin as the eyes open (0:06)."
+    shots:
+      - { id: hook_1, source: scene, scene: gb60_hook, from: 0.1, length: 8b, capture: frames, action: "Hero customidle-withlegs; gate rift glowing; monsters idle in place", label: "world: slow drift over the sky island to the Citadel; the hero small on the hill (customidle-withlegs)" }
+      - { id: hook_2, source: scene, scene: gb60_hook, from: 6.25, length: 4b, capture: frames, action: "Hero customidle-withlegs; gate rift glowing; monsters idle in place", label: "static_cu: the hero looks up at the Citadel, slow push (FOV 30)" }
+    title: { text: "THE FIRST GATE TORE OPEN", style: card, at: 1.2, length: 3.4, place: top }
+
+  - id: fight
+    chapter: false
+    cue: "Bars 3-7: drums in on the whip pan (0:09). A game blade swing + hit on beat 4 of every bar."
+    transition: flash
+    shots:
+      - { id: fight_1, source: scene, scene: gb60_f1, from: 0, length: 2b, capture: frames, action: "Hero draw4; monsters idle in place", label: "whip_pan onto the hero drawing the Claymore among Springbacks (soul-sword/draw4)" }
+      - { id: fight_2, source: scene, scene: gb60_f2, from: 0.2, length: 4b, capture: frames, action: "Hero crimsonslash; SpringGiant LightAttack3 then ParryHit1; hit on SpringGiant: sparks, flash, knocked back; sword smear", hit: 1.3, label: "low_wide_lunge: dash slash at the lens, FOV 88 (soul-sword/crimsonslash)" }
+      - { id: fight_3, source: scene, scene: gb60_f3, from: 0.2, length: 2b, capture: frames, action: "Hero lightattack2; SpringA LightAttack1 then ParryHit2; hit on SpringA: sparks, flash, falls; sword smear", hit: 0.63, label: "foreground_wipe: the blade sweeps past the lens at a Springback (soul-sword/lightattack2)" }
+      - { id: fight_4, source: scene, scene: gb60_f4, from: 0, length: 4b, capture: frames, action: "Hero bladecounterslash; SpringGiant LightAttack3 then ParryHit1; hit on SpringGiant: sparks, flash, knocked back; sword smear", hit: 1.63, label: "side_track: counter on the Giant Springback, knockback, impact frame (soul-sword/bladecounterslash)" }
+      - { id: fight_5, source: scene, scene: gb60_f5, from: 0.1, length: 2b, capture: frames, action: "Hero assaultslashes; SpringB ParryHit2; hit on SpringB: sparks, flash, falls; sword smear", hit: 0.1, label: "top_down: spinning cuts between two Springbacks (soul-sword/assaultslashes)" }
+      - { id: fight_6, source: scene, scene: gb60_f6, from: 0.2, length: 4b, capture: frames, action: "Hero conquerstartup; monsters idle in place", label: "MCU front, slow push; the power gathers, flash (soul-sword/conquerstartup)" }
+      - { id: fight_7, source: scene, scene: gb60_f7, from: 0.2, length: 2b, capture: frames, action: "Hero divineslashes; RedTailA LightAttack1 then ParryHit1; hit on RedTailA: sparks, flash, knocked back; sword smear", hit: 0.63, label: "the move used at once on a Red Tail, knockback (soul-sword/divineslashes)" }
+    title: { text: "THEY STOLE GRANDPA'S MOVES", style: feature, at: 1.6, length: 2.6, place: top }
+
+  - id: climax
+    chapter: false
+    cue: "Bars 8-9: full orchestra, drums on every beat; ends dead on the white flash at 0:29.5."
+    out: white
+    shots:
+      - { id: climax_1, source: scene, scene: gb60_c1, from: 0.2, length: 2b, capture: frames, action: "Hero AirDash (drop-in) then ParryLand; GreyA BlockReact; GreyB BlockReact; GreyC BlockReact; MossA BlockReact; MossB BlockReact", label: "hero_scale: low wide behind the hero facing the raiders and goblins (customidle-withlegs)" }
+      - { id: climax_2, source: scene, scene: gb60_c2, from: 0.05, length: 1b, capture: frames, action: "Hero angelcharge; monsters idle in place", label: "fast_push: crash zoom FOV 70 -> 20 (soul-sword/angelcharge)" }
+      - { id: climax_3, source: scene, scene: gb60_c3, from: 0.25, length: 1b, capture: frames, action: "Hero berserkrush; GreyA ParryHit2; hit on GreyA: sparks, flash, falls; sword smear", hit: 0.15, label: "rush through the pack, shake (soul-sword/berserkrush)" }
+      - { id: climax_4, source: scene, scene: gb60_c4, from: 0.8, length: 1b, capture: frames, action: "Hero crimsonrapid; GreyA LightAttack1 then ParryHit2; hit on GreyA: sparks, flash, falls; sword smear", hit: 0.2, label: "rapid slashes over the shoulder (soul-sword/crimsonrapid)" }
+      - { id: climax_5, source: scene, scene: gb60_c5, from: 0.2, length: 1b, capture: frames, action: "Hero bladesmash; GreyA ParryHit1; hit on GreyA: sparks, flash, knocked back; sword smear", hit: 0.37, label: "overhead smash knocks a raider down, low wide (soul-sword/bladesmash)" }
+      - { id: climax_6, source: scene, scene: gb60_c6, from: 0.5, length: 1b, capture: frames, action: "Hero critical-4; GreyA LightAttack1 then ParryHit2; hit on GreyA: sparks, flash, falls; sword smear", hit: 0.43, label: "finisher lands: slow-mo and impact frame (soul-sword/critical-4)" }
+      - { id: climax_7, source: scene, scene: gb60_c6, from: 1.3, length: 1b, capture: frames, action: "Hero critical-4; sword smear; monsters idle in place", label: "follow-through into the white flash (soul-sword/critical-4)" }
+
+  - id: title
+    chapter: false
+    cue: "Bar 10: one blow in D minor, left ringing."
+    shots:
+      - { id: title_1, source: scene, scene: gb60_title, from: 0.2, length: 4b, capture: frames, action: "Hero customidle-withlegs; monsters idle in place", label: "the hero alone on the meadow after the fight, slow push (soul-sword/customidle-withlegs)" }
+    title: { text: "GO TAKE THEM BACK", style: slam, at: 0.1, length: 2.8 }
+
+  - id: gate
+    chapter: "The sky island"
+    cue: "Bars 11-13: low strings, harp; the cello sings Grandpa's theme quietly over the world."
+    transition: fade
+    shots:
+      - { id: gate_1, source: scene, scene: gb60_g1, from: 0.2, length: 4b, capture: frames, action: "Hero customidle-withlegs; gate rift glowing; monsters idle in place", label: "dolly_zoom: the hero with the Citadel behind; the Citadel swells" }
+      - { id: gate_2, source: scene, scene: gb60_g2, from: 0.2, length: 8b, capture: frames, action: "Hero customidle-withlegs; monsters idle in place", label: "flyover: the town, the lake and the sky island" }
+
+  - id: black
+    chapter: false
+    cue: "Bar 14: black; one violin asks the gate's question."
+    shots:
+      - { id: black_1, source: black, length: 4b }
+
+  - id: logo
+    chapter: "The Gate Beneath"
+    cue: "Bars 15-17: Bb, C, D major: the gate opens."
+    transition: white
+    shots:
+      - { id: logo_1, source: scene, scene: gb60_logo, from: 0.2, length: 12b, capture: frames, action: "Hero customwalk; gate rift glowing; monsters idle in place", label: "the hero walks up the hill to the Citadel, slow push behind (soul-sword/customwalk)" }
+    title: { text: "THE GATE BENEATH", style: logo, at: 0.3, length: 8 }
+
+  - id: soon
+    chapter: false
+    cue: "Bars 18-19: the hall rings out, one last minor gate on the violin."
+    out: black
+    shots:
+      - { id: soon_1, source: black, length: 8b }
+    title: { text: "COMING SOON", style: cta, at: 0.4, length: 5.2, sub: "Roblox" }

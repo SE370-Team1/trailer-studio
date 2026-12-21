@@ -4,6 +4,8 @@ import { access, cp, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { build, runStep, STEPS } from '../src/pipeline.js'
 import { loadProject } from '../src/spec.js'
 import { calibrate } from '../src/capture.js'
+import { backupStudio } from '../src/studio-backup.js'
+import { checkVideo } from '../src/review-check.js'
 import { doctor } from '../src/doctor.js'
 import { closeAll } from '../src/roblox.js'
 import { STUDIO_ROOT } from '../src/exec.js'
@@ -23,6 +25,7 @@ import { createAnimatic } from '../src/animatic.js'
 import { renderBumper } from '../src/bumper.js'
 import { checkScenes, parseHits, planCamera } from '../src/camera-studio.js'
 import { MOVES, POWERS } from '../src/shot-camera.js'
+import { deliver } from '../src/deliverables.js'
 
 const argv = process.argv.slice(2)
 const flags = {}
@@ -40,7 +43,7 @@ const log = line => console.log(line)
 
 const HELP = `trailer — Roblox trailer studio
 
-  trailer studio [--port 4180] [--projects ./projects]   open the studio in your browser
+  trailer studio [--port 4180] [--projects ./projects | --project <dir>]   open the studio in your browser
   trailer new <folder> [--length 45|1:30] [--genre rpg] [--title "My Game"]   plan a first cut of any length
   trailer new <folder> --preset gameplay|rpg-3min [--title "My Game"]  capture-ready trailer
   trailer bumper --studio-name "Sussy Studio" --project <dir>  render a reusable studio intro
@@ -50,12 +53,18 @@ const HELP = `trailer — Roblox trailer studio
   trailer release [--timeline] [--capture-scenes] [--max-mb 20]  check, build and verify a delivery MP4
                   [--garageband-only] [--require-stems Bass,Percussion]   validate authored audio before build
   trailer inspect <video.mp4> [--max-mb 20]                check an existing export
+  trailer check <video.mp4>                              review aids: contact sheet, first 6 s, loudness, flashes, frozen stretches
+  trailer deliver roblox-preview [--from out/<file>.mp4] [--from-sec 12] [--length 30] [--force]   lint + a ≤30 s Roblox gameplay-preview cut
+  trailer deliver vertical [--from out/<file>.mp4] [--focus 0.5]   draft 1080x1920 re-frame (per shot: studio/vertical.json)
+  trailer deliver thumbs [--from out/<file>.mp4]          5 distinct 1920x1080 thumbnail candidates and a contact sheet
   trailer genres | trailer fonts [--genre horror]        what each genre brings; the title fonts
   trailer build [--until <step>]                         everything up to the editable timeline (no video is made)
   trailer export [--quality draft|looks|delivery] [--max-mb 20]   make the MP4 from the timeline as it stands
   trailer <step> [shot or segment ids...]                one step: ${STEPS.join(', ')}
   trailer beats                                          detect the music's beats; warns about off-beat cuts
   trailer calibrate                                      grab one screen frame to set capture.crop
+  trailer shotlist [--force]                             write SHOTLIST.md from trailer.yaml (brief, times, action, hit)
+  trailer backup                                         copy the Studio-side work (scenes, rigs, lighting, modules) into studio/
   trailer doctor                                         check ffmpeg, HyperFrames, Kokoro, Studio, Mimvox
 
   trailer audio import <folder> [--name <lib>] [--no-whisper] [--lang en]   measure a sound folder (SFX/VO/VOX/music)
@@ -267,7 +276,18 @@ try {
     }
     case 'studio': {
       const { startServer } = await import('../src/server.js')
-      await startServer({ port: Number(flags.port ?? 4180), projectsRoot: path.resolve(flags.projects ?? path.join(STUDIO_ROOT, 'projects')), open: !flags['no-open'] })
+      if (flags.projects === true || flags.project === true || flags.p === true) throw new Error('trailer studio [--projects <folder of projects>] [--project <folder with trailer.yaml>]')
+      let projectsRoot = path.resolve(flags.projects ?? path.join(STUDIO_ROOT, 'projects')), project
+      // --project <dir> opens one project from anywhere: its parent folder becomes the projects root.
+      if ((flags.project ?? flags.p) !== undefined) {
+        if (!(await access(path.join(dir, 'trailer.yaml')).then(() => true, () => false))) throw new Error(`${dir} has no trailer.yaml; for a folder of projects use --projects ${dir}`)
+        if (flags.projects !== undefined && path.dirname(dir) !== projectsRoot) throw new Error(`${dir} is not inside ${projectsRoot}; pass --project or --projects, not both`)
+        projectsRoot = path.dirname(dir)
+        project = path.basename(dir)
+        if (!/^[\w.-]+$/.test(project) || project.startsWith('.')) throw new Error(`rename the folder "${project}": project names use letters, digits, - _ . only`)
+      }
+      if (!(await access(projectsRoot).then(() => true, () => false))) throw new Error(`projects folder ${projectsRoot} does not exist`)
+      await startServer({ port: Number(flags.port ?? 4180), projectsRoot, project, open: !flags['no-open'] })
       break
     }
     case 'review': {
@@ -290,7 +310,8 @@ try {
       }
       const maxMB = flags['max-mb'] === undefined ? undefined : Number(flags['max-mb'])
       if (flags['max-mb'] === true || (maxMB !== undefined && !(maxMB >= 2 && maxMB <= 4000))) throw new Error('use --max-mb with a number from 2 to 4000')
-      const issues = releaseIssues(p, inventory, { allowScenes: !!flags['capture-scenes'], useTimeline: !!flags.timeline })
+      const { shotHealth } = await import('../src/shot-review.js')
+      const issues = releaseIssues(p, inventory, { allowScenes: !!flags['capture-scenes'], useTimeline: !!flags.timeline, health: await shotHealth(p) })
       if (issues.length) throw new Error(issues.join('\n'))
       if (flags['garageband-only'] || flags['require-stems'] !== undefined) {
         if (flags.timeline) throw new Error('GarageBand-only release needs a fresh build to validate the actual audio sources; omit --timeline')
@@ -320,6 +341,17 @@ try {
       log(`✓ ${await createAnimatic(p, { log })}`)
       break
     }
+    case 'check': {
+      if (!rest[0]) throw new Error('trailer check <video.mp4>')
+      const r = await checkVideo(path.resolve(rest[0]), { log })
+      console.log(r.issues.length ? `${r.issues.length} thing(s) to look at; then watch it muted and on a phone.` : '✓ no automatic issues; now watch it muted and on a phone.')
+      break
+    }
+    case 'deliver': {
+      const r = await deliver(rest[0], dir, { from: flags.from, fromSec: flags['from-sec'], length: flags.length, focus: flags.focus, force: !!flags.force, log })
+      if (!r.ok) process.exitCode = 1
+      break
+    }
     case 'inspect': {
       if (!rest[0]) throw new Error('trailer inspect <video.mp4>')
       const maxMB = flags['max-mb'] === undefined ? undefined : Number(flags['max-mb'])
@@ -336,6 +368,19 @@ try {
     case 'export':
       await runStep('export', dir, { log, quality: flags.quality, maxMB: num(flags['max-mb']) })
       break
+    case 'shotlist': {
+      const { writeShotlist } = await import('../src/shotlist.js')
+      const p = await loadProject(dir)
+      if (p.errors.length) throw new Error(p.errors.join('\n'))
+      const r = await writeShotlist(p, { force: !!flags.force })
+      console.log(`✓ ${r.file}${r.handWritten ? ' (SHOTLIST.md is hand-written, so it was left alone; --force replaces it)' : ''}`)
+      break
+    }
+    case 'backup': {
+      const r = await backupStudio(await loadProject(dir), { log })
+      console.log(`✓ ${r.scenes} scene(s) and ${r.files.length} Studio instance file(s) saved in ${r.dir}`)
+      break
+    }
     case 'calibrate': {
       const r = await calibrate(await loadProject(dir), log)
       console.log(`✓ ${r.file} (${r.size}). Open it, find the Studio viewport, and set capture.crop: [x, y, width, height] in trailer.yaml.`)

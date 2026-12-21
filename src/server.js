@@ -7,6 +7,7 @@ import { STUDIO_ROOT, HF_BIN } from './exec.js'
 import { parseProject, clock, SCORE_FILE } from './spec.js'
 import { MOVES } from './shot-camera.js'
 import { build, runStep, projectStatus, STEPS } from './pipeline.js'
+import { shotHealth, sortWarnings } from './shot-review.js'
 import { createProject } from './plan.js'
 import { GENRES } from './genres.js'
 import { LOOKS } from './looks.js'
@@ -26,7 +27,38 @@ import YAML from 'yaml'
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.flac': 'audio/flac', '.m4a': 'audio/mp4', '.aif': 'audio/aiff', '.aiff': 'audio/aiff', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.srt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.mid': 'audio/midi' }
 const exists = f => access(f).then(() => true, () => false)
 
-export async function startServer({ port = 4180, projectsRoot, open = true } = {}) {
+// Ports browsers refuse to open (WHATWG Fetch "bad port" list): Chrome and Zen show ERR_UNSAFE_PORT, Firefox "This address is restricted".
+export const BAD_PORTS = new Set([0, 1, 7, 9, 11, 13, 15, 17, 19, 20, 21, 22, 23, 25, 37, 42, 43, 53, 69, 77, 79, 87, 95, 101, 102, 103, 104, 109, 110, 111, 113, 115, 117, 119, 123, 135, 137, 139, 143, 161, 179, 389, 427, 465, 512, 513, 514, 515, 526, 530, 531, 532, 540, 548, 554, 556, 563, 587, 601, 636, 989, 990, 993, 995, 1719, 1720, 1723, 2049, 3659, 4045, 4190, 5060, 5061, 6000, 6566, 6665, 6666, 6667, 6668, 6669, 6679, 6697, 10080])
+// Why the studio cannot use this port, or null. It also takes port + 1 for HyperFrames Studio.
+export function portProblem(port) {
+  if (!Number.isInteger(port) || port < 1 || port > 65534) return 'the port must be a whole number from 1 to 65534'
+  const bad = [port, port + 1].find(p => BAD_PORTS.has(p))
+  return bad === undefined ? null : `port ${bad}${bad === port ? '' : ` (port + 1, used by HyperFrames Studio)`} is on the browsers' restricted list, so Chrome, Firefox and Zen refuse to open it (ERR_UNSAFE_PORT)`
+}
+const canListen = port => new Promise(resolve => {
+  const s = http.createServer()
+  s.once('error', () => resolve(false))
+  s.listen(port, '127.0.0.1', () => s.close(() => resolve(true)))
+})
+// The first port from `from` up that browsers accept and that is free, together with port + 1.
+export async function nearbyPort(from) {
+  for (let p = Number.isInteger(from) ? Math.max(1024, from) : 4180; p < 65534; p++) if (!portProblem(p) && (await canListen(p)) && (await canListen(p + 1))) return p
+  return 4180
+}
+// The projects root a Trailer Studio on this port serves, or null when something else (or nothing) answers.
+const studioAt = port => new Promise(resolve => {
+  const r = http.get({ host: '127.0.0.1', port, path: '/ts/api/projects', timeout: 1500 }, res => {
+    let text = ''
+    res.on('data', c => (text += c))
+    res.on('end', () => { try { resolve(JSON.parse(text).root ?? null) } catch { resolve(null) } })
+  })
+  r.on('error', () => resolve(null))
+  r.on('timeout', () => { r.destroy(); resolve(null) })
+})
+
+export async function startServer({ port = 4180, projectsRoot, project, open = true } = {}) {
+  const problem = portProblem(port)
+  if (problem) throw new Error(`${problem}. Use another port: trailer studio --port ${await nearbyPort(Number.isInteger(port) ? port + 1 : 4180)}`)
   const clients = new Set()
   let job = null
   const history = []
@@ -55,6 +87,13 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
     const real = await realpath(dir)
     if (!real.startsWith((await realpath(projectsRoot)) + path.sep)) throw Object.assign(new Error('project outside the projects folder'), { status: 400 })
     return path.join(real, 'trailer.yaml')
+  }
+  // Folders under projectsRoot that hold a trailer.yaml.
+  const listProjects = async () => {
+    const names = (await readdir(projectsRoot, { withFileTypes: true }).catch(() => [])).filter(d => d.isDirectory() && !d.name.startsWith('.')).map(d => d.name)
+    const list = []
+    for (const name of names) if (await exists(path.join(projectsRoot, name, 'trailer.yaml'))) list.push(name)
+    return list
   }
 
   async function body(req) {
@@ -154,7 +193,8 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
     if (!seen.has(target)) seen.set(target, text)
     if (watchers.has(target)) return
     let timer = null
-    const w = watch(path.dirname(target), (event, file) => {
+    // Not persistent: the server keeps the process alive, a watcher alone must not (tests close the server and exit).
+    const w = watch(path.dirname(target), { persistent: false }, (event, file) => {
       if (file && file !== path.basename(target)) return
       clearTimeout(timer)
       timer = setTimeout(async () => {
@@ -177,7 +217,7 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
       if (!o) { out.push({ id, what: 'thêm đoạn' }); continue }
       if ((o.vo?.text ?? '') !== (s.vo?.text ?? '')) out.push({ id, what: 'lời thoại' })
       if ((o.title?.text ?? '') !== (s.title?.text ?? '') || (o.title?.kicker ?? '') !== (s.title?.kicker ?? '')) out.push({ id, what: 'tiêu đề' })
-      if (JSON.stringify(o.shots.map(x => [x.id, x.source, x.scene, x.file, x.length])) !== JSON.stringify(s.shots.map(x => [x.id, x.source, x.scene, x.file, x.length]))) out.push({ id, what: 'cảnh quay' })
+      if (JSON.stringify(o.shots.map(x => [x.id, x.source, x.scene, x.file, x.length, x.action, x.hit])) !== JSON.stringify(s.shots.map(x => [x.id, x.source, x.scene, x.file, x.length, x.action, x.hit]))) out.push({ id, what: 'cảnh quay' })
       if (JSON.stringify(o.sfx) !== JSON.stringify(s.sfx)) out.push({ id, what: 'âm thanh' })
     }
     for (const id of A.keys()) if (!B.has(id)) out.push({ id, what: 'xoá đoạn' })
@@ -191,12 +231,7 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
       const clips = anim.find(cat, { q: q.get('q') ?? '', tag: q.get('tag') || undefined, pack: q.get('pack') || undefined, maxLength: num('max'), limit: 300 })
       return { packs: Object.keys(cat.packs), tags: [...new Set(cat.clips.flatMap(c => c.tags))].sort(), total: cat.clips.length, style: anim.style(cat, { q: q.get('q') ?? '', tag: q.get('tag') || undefined, pack: q.get('pack') || undefined, maxLength: num('max') }), clips }
     },
-    'GET /ts/api/projects': async () => {
-      const names = (await readdir(projectsRoot, { withFileTypes: true }).catch(() => [])).filter(d => d.isDirectory() && !d.name.startsWith('.')).map(d => d.name)
-      const list = []
-      for (const name of names) if (await exists(path.join(projectsRoot, name, 'trailer.yaml'))) list.push(name)
-      return { root: projectsRoot, projects: list, job: job?.label ?? null, steps: STEPS }
-    },
+    'GET /ts/api/projects': async () => ({ root: projectsRoot, projects: await listProjects(), job: job?.label ?? null, steps: STEPS }),
     'POST /ts/api/projects': async (q, b) => {
       const dir = projectDir(b.name)
       if (await exists(dir)) throw Object.assign(new Error('a project with that name exists'), { status: 409 })
@@ -244,23 +279,14 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
       const target = await yamlPath(q.get('p'))
       const yaml = await readFile(target, 'utf8')
       watchYaml(q.get('p'), target, yaml)
-      return { ...s, name: q.get('p'), yaml, cameraMoves: MOVES }
+      // Shot health (state, motion) and validate's warnings grouped for the board, so nobody needs the CLI for them.
+      const health = s.project.errors.length ? {} : await shotHealth(s.project)
+      return { ...s, name: q.get('p'), yaml, cameraMoves: MOVES, health, notes: sortWarnings(s.warnings, s.project, health) }
     },
-    // Plain-field edits for one segment (voice line, title, kicker, sound effects), written through the YAML
+    // Plain-field edits for one segment (voice line, title, kicker, sound effects, a shot's action), written through the YAML
     // document so comments stay. Everything is re-validated by parseProject before the file is replaced.
     'PUT /ts/api/segment': async (q, b) => editYaml(b.p, (doc, current) => {
       const seg = segmentNode(doc, b.id)
-      // shots: [{ id, camera }], only the ones whose camera changed. null takes the camera off.
-      if ('shots' in b) {
-        if (!Array.isArray(b.shots)) throw Object.assign(new Error('shots must be a list'), { status: 400 })
-        for (const { id, camera } of b.shots) {
-          const node = seg.get('shots')?.items?.[current.segments.find(x => x.id === b.id)?.shots.findIndex(x => x.id === id)]
-          if (!YAML.isMap(node)) throw Object.assign(new Error(`no shot "${id}"`), { status: 404 })
-          if (!camera) { node.delete('camera'); continue }
-          const was = node.toJSON().camera
-          node.set('camera', doc.createNode({ ...(was && typeof was === 'object' ? was : {}), move: String(camera.move), hits: camera.hits ?? [] }, { flow: true }))
-        }
-      }
       const setText = (key, value, extra = {}) => {
         const node = seg.get(key, true)
         if (value == null || value === '') { seg.delete(key); return }
@@ -274,6 +300,26 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
         if (!Array.isArray(b.sfx)) throw Object.assign(new Error('sfx must be a list'), { status: 400 })
         const list = b.sfx.map(f => ({ ...(f.kit ? { kit: String(f.kit), ...(f.align && f.align !== 'hit' ? { align: String(f.align) } : {}) } : { file: String(f.file), ...(f.align && f.align !== 'start' ? { align: String(f.align) } : {}) }), at: Number(f.at) || 0, ...(f.volume != null && f.volume !== 1 ? { volume: Number(f.volume) } : {}) }))
         if (list.length) seg.set('sfx', doc.createNode(list, { flow: false })); else seg.delete('sfx')
+      }
+      // shots: [{ id, action?, camera? }]: only the fields sent are written. camera: null takes the camera off.
+      if ('shots' in b) {
+        if (!Array.isArray(b.shots)) throw Object.assign(new Error('shots must be a list'), { status: 400 })
+        const parsed = current.segments?.find(x => x.id === b.id)?.shots ?? []
+        const nodes = seg.get('shots', true)
+        for (const x of b.shots) {
+          const i = parsed.findIndex(s => s.id === x?.id)
+          const node = i >= 0 && YAML.isSeq(nodes) ? nodes.items[i] : null
+          if (!YAML.isMap(node)) throw Object.assign(new Error(`no shot "${x?.id}" in segment "${b.id}"`), { status: 404 })
+          if ('camera' in x) {
+            const was = node.toJSON().camera
+            if (!x.camera) node.delete('camera')
+            else node.set('camera', doc.createNode({ ...(was && typeof was === 'object' ? was : {}), move: String(x.camera.move), hits: x.camera.hits ?? [] }, { flow: true }))
+          }
+          if (!('action' in x)) continue
+          const action = String(x.action ?? '').trim().slice(0, 400)
+          if (action === (parsed[i].action ?? '')) continue
+          if (action) node.set('action', action); else node.delete('action')
+        }
       }
     }),
     'GET /ts/api/audio': async q => {
@@ -446,9 +492,19 @@ export async function startServer({ port = 4180, projectsRoot, open = true } = {
       return json(res, e.status ?? 500, { error: e.message })
     }
   })
-  await new Promise(resolve => server.listen(port, '127.0.0.1', resolve))
-  const link = `http://localhost:${port}`
-  console.log(`Trailer Studio: ${link}  (projects: ${projectsRoot})`)
+  await new Promise((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(port, '127.0.0.1', () => { server.off('error', reject); resolve() })
+  }).catch(async e => {
+    if (e.code !== 'EADDRINUSE') throw e
+    const other = await studioAt(port), next = await nearbyPort(port + 2)
+    throw new Error(other
+      ? `port ${port} is taken by another Trailer Studio serving ${other}. Open http://localhost:${port}, stop that studio (Ctrl+C in its terminal), or use another port: trailer studio --port ${next}`
+      : `port ${port} is already in use by another program. Stop it or use another port: trailer studio --port ${next}`)
+  })
+  const link = `http://localhost:${port}/${project ? `?p=${encodeURIComponent(project)}` : ''}`
+  const found = await listProjects()
+  console.log(`Trailer Studio: ${link}\n  projects folder: ${projectsRoot}\n  ${found.length ? `${found.length} project${found.length === 1 ? '' : 's'}: ${found.join(', ')}` : 'no projects here yet: create one in the studio, or start it with --projects <dir> or --project <dir>'}`)
   if (open) spawn('open', [link], { stdio: 'ignore' }).on('error', () => {})
   const stop = () => { previewProc?.kill(); for (const w of watchers.values()) w.close(); roblox.closeAll(); process.exit(0) }
   process.on('SIGINT', stop)

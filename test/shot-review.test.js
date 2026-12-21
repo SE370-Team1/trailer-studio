@@ -4,7 +4,7 @@ import path from 'node:path'
 import os from 'node:os'
 import { mkdtemp, mkdir, realpath, readFile, writeFile, symlink, rm } from 'node:fs/promises'
 import { normalize } from '../src/spec.js'
-import { writeShotReview } from '../src/shot-review.js'
+import { writeShotReview, shotHealth, sortWarnings } from '../src/shot-review.js'
 
 async function fixture(t, segments) {
   const box = await mkdtemp(path.join(os.tmpdir(), 'shot-review-'))
@@ -52,8 +52,9 @@ test('does not follow media outside the project and marks scene readiness honest
   await writeFile(path.join(dir,'.trailer','shots','cam.mp4'),'fixture')
   const html = await readFile(await writeShotReview(p),'utf8')
   assert.doesNotMatch(html,/src="[^"]*outlet|private\.take-2\.mov|elsewhere/)
-  assert.match(html,/2 need footage or capture/)
-  assert.match(html,/Capture on disk/)
+  // cam.mp4 has no meta, so its key is unknown: it is stale, not ready.
+  assert.match(html,/3 need footage or capture/)
+  assert.match(html,/Capture stale/)
   assert.match(html,/Capture needed/)
 })
 test('refuses a symlinked output folder or a user-authored review file', async t => {
@@ -67,4 +68,51 @@ test('refuses a symlinked output folder or a user-authored review file', async t
   await writeFile(target,'my notes')
   await assert.rejects(writeShotReview(p), /non-generated/)
   assert.equal(await readFile(target,'utf8'),'my notes')
+})
+
+test('shot health reads state, motion and frames; the board flags still shots and shows action and hit', async t => {
+  const {dir,p} = await fixture(t, [
+    {id:'act',shots:[{id:'cam',scene:'Camera A',length:2,action:'Hero slashes <Giant>',hit:0.5},{id:'other',scene:'Camera B',length:2},{id:'temp',source:'placeholder',length:1}]}
+  ])
+  const shots = path.join(dir,'.trailer','shots')
+  await mkdir(shots,{recursive:true})
+  await writeFile(path.join(shots,'cam.mp4'),'fixture')
+  await writeFile(path.join(shots,'cam.json'),JSON.stringify({key:'old',motion:0.12,frames:60}))
+  const h = await shotHealth(p)
+  assert.deepEqual(h.cam,{state:'stale',motion:0.12,still:true,frames:60})
+  assert.deepEqual(h.other,{state:'missing',motion:null,still:false,frames:null})
+  // A board for a fresh capture that moves.
+  const ready = await readFile(await writeShotReview(p,{health:{...h,cam:{state:'ready',motion:3.2,still:false,frames:60}}}),'utf8')
+  assert.match(ready,/Capture ready/)
+  assert.match(ready,/motion 3\.2 · 60 frames/)
+  assert.match(ready,/Action: Hero slashes &lt;Giant&gt; · hit at 0\.5s/)
+  assert.doesNotMatch(ready,/barely moves/)
+  assert.match(ready,/2 need footage or capture/)
+  const still = await readFile(await writeShotReview(p,{health:h}),'utf8')
+  assert.match(still,/Capture stale · barely moves\?/)
+  assert.match(still,/3 need footage or capture/)
+})
+test('warnings are grouped and point at the segments and shots they name', async t => {
+  const {p} = await fixture(t, [
+    {id:'hook',shots:[{id:'h1',scene:'A',length:2},{id:'h2',scene:'A',length:2}]},
+    {id:'fight',shots:[{id:'f1',scene:'B',length:2}]},
+  ])
+  const notes = sortWarnings([
+    'no brief: add brief { type, message, pillars, audience } so the film has one message to prove',
+    '2 scene shot(s) have no action (what moves in frame: clips, reactions, VFX): h1, f1',
+    'segments[fight].title "GO" is on screen 0.5s; 1 word(s) need about 1.2s to read',
+    '5 shots in a row are about 2s long (h2 to f1); vary the lengths so the cut builds',
+    'cut into f1 at 4s is 3 frames off the beat (4.1s)',
+    '1 shot(s) were captured from older inputs and will be captured again: h2',
+    'something new',
+  ], p, {h1:{still:true,motion:0.1},f1:{still:false,motion:2}})
+  assert.deepEqual(notes.map(n => n.group), ['story','shots','titles','rhythm','rhythm','capture','other','capture'])
+  assert.deepEqual(notes[0].targets, [])
+  assert.deepEqual(notes[1].targets, [{segment:'hook',shot:'h1'},{segment:'fight',shot:'f1'}])
+  assert.deepEqual(notes[2].targets, [{segment:'fight',shot:null}])
+  assert.deepEqual(notes[3].targets, [{segment:'hook',shot:'h2'},{segment:'fight',shot:'f1'}])
+  assert.deepEqual(notes[4].targets, [{segment:'fight',shot:'f1'}])
+  assert.deepEqual(notes[5].targets, [{segment:'hook',shot:'h2'}])
+  assert.match(notes[7].text, /^shot h1 barely moves \(motion 0\.1 < 0\.4\)/)
+  assert.deepEqual(notes[7].targets, [{segment:'hook',shot:'h1'}])
 })

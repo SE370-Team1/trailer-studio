@@ -57,14 +57,18 @@ tablist('.views [role=tab]', 'view', v => setView(v))
 // ---------- projects ----------
 async function loadProjects(select) {
   const r = await api('/ts/api/projects')
-  $('#project').innerHTML = r.projects.map(p => `<option>${esc(p)}</option>`).join('')
-  const want = select ?? localStorage.getItem('project') ?? r.projects[0]
+  $('#project').innerHTML = `<optgroup label="${esc(r.root)}">${r.projects.map(p => `<option>${esc(p)}</option>`).join('')}</optgroup>`
+  $('#project').title = `Thư mục dự án: ${r.root}`
+  // trailer studio --project <dir> opens with ?p=<name>; drop it so a reload keeps the user's later choice.
+  const asked = new URLSearchParams(location.search).get('p')
+  if (asked) history.replaceState(null, '', location.pathname)
+  const want = select ?? asked ?? localStorage.getItem('project') ?? r.projects[0]
   if (want && r.projects.includes(want)) $('#project').value = want
   state.project = $('#project').value || null
   setJob(r.job)
   drawSteps(r.steps)
   if (state.project) await loadProject()
-  else $('#strips').innerHTML = `<li class="empty"><h2>Chưa có dự án</h2><p>Chọn thể loại và độ dài, studio sẽ lên sẵn bản cắt đầu tiên.</p><button class="primary" onclick="document.getElementById('newProject').click()">Tạo dự án</button></li>`
+  else $('#strips').innerHTML = `<li class="empty"><h2>Chưa có dự án</h2><p>Chọn thể loại và độ dài, studio sẽ lên sẵn bản cắt đầu tiên.</p><p>Không có dự án nào trong <code>${esc(r.root)}</code>. Dự án ở thư mục khác? Mở studio với <code>trailer studio --projects &lt;thư mục&gt;</code> hoặc <code>--project &lt;thư mục dự án&gt;</code>.</p><button class="primary" onclick="document.getElementById('newProject').click()">Tạo dự án</button></li>`
 }
 
 async function loadProject() {
@@ -113,9 +117,13 @@ function marksOf(s, d) {
   if (shots.length) {
     const ready = shots.filter(x => d.shots[x.id] === 'ready').length
     const ph = shots.filter(x => x.source === 'placeholder').length
-    if (ready < shots.length) out.push(['bad', 'x', `Cảnh ${ready}/${shots.length}`])
+    const missing = shots.filter(x => !d.shots[x.id] || d.shots[x.id] === 'missing').length
+    if (missing) out.push(['bad', 'x', `Cảnh ${ready}/${shots.length}`])
+    else if (ready < shots.length) out.push(['warn', 'refresh', `${shots.length - ready} cần quay lại`])
     else if (ph) out.push(['warn', 'alert', `${ph} giữ chỗ`])
     else out.push(['ok', 'check', `Cảnh ${shots.length}`])
+    const still = shots.filter(x => d.health?.[x.id]?.still).length
+    if (still) out.push(['warn', 'alert', `${still} đứng hình?`])
   }
   if (d.studioEdits?.some(x => editOf(x, s.id))) out.push(['ok', 'pen', 'Đã chỉnh tay'])
   return out
@@ -144,12 +152,22 @@ function viWarning(w) {
   if (g) return `Font ${g[1]} thiếu chữ ${g[2]}, các chữ này sẽ hiện bằng font khác.`
   return w
 }
+// validate's warnings, grouped (src/shot-review.js sortWarnings); each links to the segment or shot it names.
+const NOTE_GROUPS = { story: 'Câu chuyện', shots: 'Cảnh quay', titles: 'Chữ', rhythm: 'Nhịp dựng', capture: 'Quay', other: 'Khác' }
 function drawProblems(d) {
-  const notes = [
-    ...d.errors.map(e => `<div class="note bad">${icon('x')}<span><b>Lỗi trong kịch bản:</b> ${esc(e)}</span></div>`),
-    ...d.warnings.filter(w => !CHAPTER_WARN.test(w)).map(w => `<div class="note warn">${icon('alert')}<span>${esc(viWarning(w))}</span></div>`),
-  ]
-  $('#problems').innerHTML = notes.join('')
+  const list = (d.notes ?? d.warnings.map(text => ({ group: 'other', text, targets: [] }))).filter(n => !CHAPTER_WARN.test(n.text))
+  const groups = Object.keys(NOTE_GROUPS).map(g => [g, list.filter(n => n.group === g)]).filter(([, l]) => l.length)
+  const goto = t => `<button type="button" class="goto" data-seg="${esc(t.segment)}"${t.shot ? ` data-shot="${esc(t.shot)}"` : ''} aria-label="Mở đoạn ${esc(t.segment)}${t.shot ? ', cảnh ' + esc(t.shot) : ''}">${esc(t.segment)}</button>`
+  const checks = list.length ? `<details class="gates"${state.checksClosed ? '' : ' open'}><summary>${icon('alert')}<b>Cần xem lại</b><span class="meta">${list.length} lưu ý · ${groups.map(([g, l]) => `${NOTE_GROUPS[g]} ${l.length}`).join(' · ')}</span></summary>
+    ${groups.map(([g, l]) => `<div class="cg"><h4>${NOTE_GROUPS[g]}</h4><ul>${l.map(n => `<li><span>${esc(viWarning(n.text))}</span>${n.targets.map(goto).join('')}</li>`).join('')}</ul></div>`).join('')}</details>` : ''
+  $('#problems').innerHTML = [...d.errors.map(e => `<div class="note bad">${icon('x')}<span><b>Lỗi trong kịch bản:</b> ${esc(e)}</span></div>`), checks].join('')
+  const box = $('#problems .gates')
+  if (box) box.ontoggle = () => { state.checksClosed = !box.open }
+  for (const b of $$('#problems .goto')) b.onclick = () => {
+    select(b.dataset.seg, true)
+    const shot = b.dataset.shot && $(`#detail [data-shot="${CSS.escape(b.dataset.shot)}"]`)
+    if (shot) { shot.scrollIntoView({ block: 'center' }); shot.querySelector('input')?.focus() }
+  }
 }
 
 function drawStrips(p, d) {
@@ -225,6 +243,7 @@ function drawDetail() {
   const s = p.segments[i]
   const [cls, label] = kindOf(s, i, p.segments.length)
   const v = d.voices[s.id]
+  const health = x => d.health?.[x.id] ?? {}
   const shotState = x => x.source === 'placeholder' ? ['warn', 'alert', 'Giữ chỗ'] : d.shots[x.id] === 'ready' ? ['ok', 'check', 'Sẵn sàng'] : d.shots[x.id] === 'stale' ? ['warn', 'refresh', 'Cần quay lại'] : d.shots[x.id] === 'camera' ? ['warn', 'refresh', 'Cần build lại camera'] : ['bad', 'x', 'Chưa có']
   const srcText = x => x.source === 'scene' ? `Cảnh Eclipse “${x.scene}”, ${x.capture === 'frames' ? 'chụp từng khung' : 'quay thời gian thực'}` : x.source === 'file' ? `File ${x.file}` : x.source === 'black' ? 'Màn đen' : 'Giữ chỗ'
   $('#detail').innerHTML = `
@@ -238,23 +257,29 @@ function drawDetail() {
       <fieldset class="sfx"><legend>Hiệu ứng âm thanh</legend><ul id="sfxList" class="shots"></ul>
         <button type="button" id="addSfx" class="ghost">${icon('plus')}Thêm từ thư viện</button></fieldset>
       ${s.shots.some(x => x.source !== 'black') ? `<fieldset class="sfx"><legend>Camera</legend>
-        <ul class="shots">${s.shots.filter(x => x.source !== 'black').map(x => `<li class="cam" data-shot="${esc(x.id)}"><span class="grow" title="${esc(x.label)}">${esc(x.label)}</span>
+        <ul class="shots">${s.shots.filter(x => x.source !== 'black').map(x => `<li class="cam" data-cam="${esc(x.id)}"><span class="grow" title="${esc(x.label)}">${esc(x.label)}</span>
           <select class="camMove" aria-label="Chuyển động camera của ${esc(x.label)}"><option value="">Giữ nguyên</option>${Object.entries(d.cameraMoves).map(([k, v]) => `<option value="${k}"${x.camera?.move === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>
           <input class="camHits" value="${esc(hitText(x.camera))}" placeholder="Trúng đòn: 0.4, 1.2 mạnh" aria-label="Các lúc trúng đòn của ${esc(x.label)}, giây tính từ đầu cảnh"></li>`).join('')}</ul>
         <p class="meta">Giây tính từ đầu cảnh. Thêm “nhẹ” hoặc “mạnh” sau số để đổi lực đòn.</p></fieldset>` : ''}
       <div class="actions"><button type="submit" class="primary-2" aria-keyshortcuts="Control+S Meta+S">Lưu đoạn này</button><span id="segState" class="meta" aria-live="polite"></span></div>
     </form>
-    <div class="block tight"><h3>Cảnh quay</h3><ul class="shots">${s.shots.map(x => { const [c, ic, t] = shotState(x); return `<li>${icon('film')}<span class="grow" title="${esc(srcText(x))}">${esc(x.label)} <span class="meta">· ${esc(srcText(x))} · ${secs(x.length)}</span></span><span class="state ${c}">${icon(ic)}${t}</span></li>` }).join('')}</ul>
+    <div class="block tight"><h3>Cảnh quay</h3><ul class="shots">${s.shots.map(x => {
+      const [c, ic, t] = shotState(x), h = health(x)
+      const still = h.still ? `<span class="state warn" title="Hình gần như không chuyển động (độ chuyển động ${h.motion}, dưới 0.4): tư thế đứng yên hoặc camera kẹt? Xem lại các khung hình.">${icon('alert')}đứng hình?</span>` : ''
+      const hit = x.hit != null ? `<span class="meta">Cú đánh lúc ${secs(x.hit)}</span>` : ''
+      const action = x.source === 'black' ? '' : `<label class="field inline action">Hành động <input class="shotAction" form="segForm" data-id="${esc(x.id)}" value="${esc(x.action ?? '')}" title="${esc(x.action ?? '')}" maxlength="400" placeholder="${x.source === 'scene' ? 'Cái gì chuyển động: clip, phản ứng trúng đòn, VFX' : 'Không bắt buộc'}"></label>${hit}`
+      return `<li class="shot" data-shot="${esc(x.id)}"><div class="row1">${icon('film')}<span class="grow" title="${esc(srcText(x))}">${esc(x.label)} <span class="meta">· ${esc(srcText(x))} · ${secs(x.length)}</span></span>${still}<span class="state ${c}">${icon(ic)}${t}</span></div>${action ? `<div class="row2">${action}</div>` : ''}</li>`
+    }).join('')}</ul>
     <div class="row wrap"><button type="button" id="capSeg" class="ghost">${icon('refresh')}Quay lại đoạn này</button></div></div>
 `
   const form = $('#segForm')
   // Only cameras that were touched are sent, so times written in beats stay in beats.
   const cameras = () => $$('.cam').flatMap(li => {
-    const was = s.shots.find(x => x.id === li.dataset.shot).camera
+    const was = s.shots.find(x => x.id === li.dataset.cam).camera
     const move = li.querySelector('.camMove').value, text = li.querySelector('.camHits').value.trim()
     if (move === (was?.move ?? '') && text === hitText(was)) return []
-    if (!move && !text) return [{ id: li.dataset.shot, camera: null }]
-    return [{ id: li.dataset.shot, camera: { move: move || 'still', hits: readHits(text) } }]
+    if (!move && !text) return [{ id: li.dataset.cam, camera: null }]
+    return [{ id: li.dataset.cam, camera: { move: move || 'still', hits: readHits(text) } }]
   })
   const sfx = s.sfx.map(f => ({ ...f }))
   const drawSfx = () => {
@@ -268,11 +293,12 @@ function drawDetail() {
   drawSfx()
   $('#addSfx').onclick = () => { state.lib = 'audio'; setView('library', true); $('#audTarget').value = s.id; $('#audQ').focus() }
   form.oninput = () => { state.dirty = true; $('#segState').textContent = 'Chưa lưu' }
+  for (const el of $$('.shotAction')) el.oninput = () => form.oninput()
   form.onsubmit = async e => {
     e.preventDefault()
     $('#segState').textContent = 'Đang lưu…'
     try {
-      const r = await api('/ts/api/segment', { method: 'PUT', body: { p: state.project, id: s.id, vo: $('#fVo').value.trim(), title: $('#fTitle').value.trim(), kicker: $('#fKicker').value.trim(), sfx, shots: cameras() } })
+      const r = await api('/ts/api/segment', { method: 'PUT', body: { p: state.project, id: s.id, vo: $('#fVo').value.trim(), title: $('#fTitle').value.trim(), kicker: $('#fKicker').value.trim(), sfx, shots: [...cameras(), ...$$('.shotAction').filter(el => el.value.trim() !== (s.shots.find(x => x.id === el.dataset.id)?.action ?? '')).map(el => ({ id: el.dataset.id, action: el.value.trim() }))] } })
       if (!r.saved) { $('#segState').innerHTML = `<span class="err">Chưa lưu: ${esc(r.errors.join(' · '))}</span>`; return }
       state.dirty = false
       await loadProject()
